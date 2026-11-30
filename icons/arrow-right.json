@@ -1,0 +1,26 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "next",
+    "forward",
+    "navigate",
+    "direction"
+  ],
+  "description": "Right arrow with taut inward-swept head",
+  "notes": {
+    "approved": [
+      "Taut inward-swept arrowhead curves meeting at a crisp outward point (signature style reference)"
+    ],
+    "rejected": [
+      "Vertical stop bar at the left tail, which alters semantics and makes the arrow ambiguous"
+    ],
+    "keywords": [
+      "inward curve",
+      "outward sharp point",
+      "semantic clarity"
+    ]
+  }
+}

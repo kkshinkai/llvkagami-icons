@@ -1,0 +1,24 @@
+{
+  "status": "stable",
+  "categories": [
+    "files"
+  ],
+  "tags": [
+    "directory",
+    "folio",
+    "open",
+    "archive",
+    "expanded"
+  ],
+  "description": "Open archival folio sharing the same backplate silhouette as folder",
+  "notes": {
+    "approved": [
+      "Reuses the folder backplate silhouette and S-curve tab",
+      "Front-flap left edge stops short before the bottom-left corner to avoid acute-angle clotting"
+    ],
+    "keywords": [
+      "intentional gap",
+      "clarity in tight space"
+    ]
+  }
+}

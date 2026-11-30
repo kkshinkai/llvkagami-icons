@@ -1,0 +1,33 @@
+{
+  "status": "stable",
+  "categories": [
+    "files"
+  ],
+  "tags": [
+    "document",
+    "page",
+    "manuscript",
+    "sheet"
+  ],
+  "description": "Manuscript sheet with non-45-degree softly curved corner fold",
+  "notes": {
+    "approved": [
+      "Near-45-degree (non-45-degree) fold angle with gently curved fold edges",
+      "Generous open upper whitespace anchored by two equal-length bottom lines"
+    ],
+    "rejected": [
+      "Crossed overshoot lines at the fold corner that looked misaligned",
+      "Inner fold curve placed too close to the diagonal edge, causing an accidental solid black bar",
+      "Excessively steep fold angle that looked tilted",
+      "Mechanically centered three-line layout that made the upper half feel heavy next to the fold",
+      "Unequal lengths on the two bottom lines"
+    ],
+    "keywords": [
+      "top-down paper fold",
+      "non-45-degree angle",
+      "no accidental solid fill",
+      "optical counterweight",
+      "bottom-anchored lines"
+    ]
+  }
+}

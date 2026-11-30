@@ -1,7 +1,7 @@
 export const SVG_NS = 'http://www.w3.org/2000/svg';
 
 export const DEFAULT_ICON_SIZE = 24;
-export const DEFAULT_STROKE_WIDTH = 2;
+export const DEFAULT_STROKE_WIDTH = 1.5;
 export const DEFAULT_COLOR = 'currentColor';
 
 export const DEFAULT_SVG_ATTRS = {

@@ -1,0 +1,23 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "done",
+    "confirm",
+    "approve",
+    "tick"
+  ],
+  "description": "Single-stroke checkmark with taut curved lift",
+  "notes": {
+    "approved": [
+      "Restrained curved tension across a single stroke with clear checkmark semantics"
+    ],
+    "keywords": [
+      "subtle curve",
+      "outward sharp point",
+      "semantic clarity"
+    ]
+  }
+}

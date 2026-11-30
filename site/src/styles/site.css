@@ -602,7 +602,7 @@ a:hover {
   max-width: calc(100% - 8px);
   max-height: calc(100% - 8px);
   flex: none;
-  stroke-width: var(--preview-stroke, 2);
+  stroke-width: var(--preview-stroke, 1.5);
 }
 
 .icon-dot-exp {
@@ -706,6 +706,7 @@ a:hover {
   border-radius: 14px;
   background: var(--site-bg);
   box-shadow: var(--site-shadow-drawer);
+  outline: none;
   touch-action: auto;
   transform: translateY(var(--drawer-swipe-movement-y, 0px));
   transition:
@@ -772,7 +773,7 @@ a:hover {
 .drawer-glyph svg {
   width: 148px;
   height: 148px;
-  stroke-width: var(--preview-stroke, 2);
+  stroke-width: var(--preview-stroke, 1.5);
 }
 
 .drawer-body {

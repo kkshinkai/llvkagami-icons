@@ -11,7 +11,7 @@ const validSvg = `<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
-  stroke-width="2"
+  stroke-width="1.5"
   stroke-linecap="round"
   stroke-linejoin="round"
 >
@@ -42,22 +42,46 @@ describe('build-icons', () => {
     expect(() => parseIconSvg(withStyle, 'bad.svg')).toThrow(/inline style/);
   });
 
-  it('validates metadata status and categories', () => {
+  it('validates metadata status, categories, and optional review notes', () => {
     expect(
-      parseIconMetadata(JSON.stringify({ status: 'experimental', categories: ['actions'], tags: ['test'] }), 'a.json'),
+      parseIconMetadata(
+        JSON.stringify({
+          status: 'experimental',
+          categories: ['actions'],
+          tags: ['test'],
+          notes: {
+            approved: ['taut inward curve'],
+            rejected: ['extra tail tick'],
+            keywords: ['outer sharp point'],
+          },
+        }),
+        'a.json',
+      ),
     ).toEqual({
       status: 'experimental',
       categories: ['actions'],
       tags: ['test'],
       description: undefined,
+      notes: {
+        approved: ['taut inward curve'],
+        rejected: ['extra tail tick'],
+        keywords: ['outer sharp point'],
+      },
     });
 
     expect(() =>
       parseIconMetadata(JSON.stringify({ status: 'draft', categories: ['actions'], tags: [] }), 'a.json'),
     ).toThrow(/status/);
+
+    expect(() =>
+      parseIconMetadata(
+        JSON.stringify({ status: 'stable', categories: ['actions'], tags: [], notes: { rejected: [123] } }),
+        'a.json',
+      ),
+    ).toThrow(/notes\.rejected/);
   });
 
-  it('exports only stable icons and detects stale generated files', () => {
+  it('exports both stable and experimental icons and detects stale generated files', () => {
     const root = mkdtempSync(join(tmpdir(), 'llvkagami-icons-test-'));
     tempDirs.push(root);
     mkdirSync(join(root, 'icons'), { recursive: true });
@@ -78,14 +102,22 @@ describe('build-icons', () => {
     expect(first).toEqual({ total: 2, stable: 1, experimental: 1 });
     expect(buildIcons(root, true)).toEqual({ total: 2, stable: 1, experimental: 1 });
 
-    // Changing status to stable should fail --check until regenerated.
+    // Promoting an experimental icon to stable keeps code exports unchanged.
     writeFileSync(
       join(root, 'icons/sample-exp.json'),
       JSON.stringify({ status: 'stable', categories: ['shapes'], tags: ['draft'] }),
     );
+    expect(buildIcons(root, true)).toEqual({ total: 2, stable: 2, experimental: 0 });
+
+    // Adding a new icon fails --check until regenerated.
+    writeFileSync(join(root, 'icons/sample-third.svg'), validSvg);
+    writeFileSync(
+      join(root, 'icons/sample-third.json'),
+      JSON.stringify({ status: 'experimental', categories: ['shapes'], tags: ['new'] }),
+    );
     expect(() => buildIcons(root, true)).toThrow(/out of sync/);
 
     const second = buildIcons(root, false);
-    expect(second).toEqual({ total: 2, stable: 2, experimental: 0 });
+    expect(second).toEqual({ total: 3, stable: 2, experimental: 1 });
   });
 });

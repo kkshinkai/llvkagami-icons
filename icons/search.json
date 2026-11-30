@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "find",
+    "query",
+    "filter",
+    "magnifier",
+    "lens"
+  ],
+  "description": "Reading glass with subtle lens glint",
+  "notes": {
+    "approved": [
+      "Handle connected directly to the circular lens rim",
+      "Clean circular rim paired with a subtle upper-left lens glint"
+    ],
+    "rejected": [
+      "Handle extending inside the lens with an upturned tail hook",
+      "Detached gap between the handle and the circular rim"
+    ],
+    "keywords": [
+      "semantic clarity",
+      "physical plausibility"
+    ]
+  }
+}

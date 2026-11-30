@@ -31,7 +31,7 @@ const themeStorageKey = 'llvkagami-icons-theme';
 /** Fine 2px steps across the common 16-32px UI range, 4px steps up to 48px so tiles never overflow. */
 const SIZE_STOPS = [16, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48] as const;
 const DEFAULT_SIZE_INDEX = SIZE_STOPS.indexOf(24);
-const DEFAULT_STROKE_WIDTH = 2;
+const DEFAULT_STROKE_WIDTH = 1.5;
 const DEFAULT_STATUS: StatusFilter = 'stable';
 
 function applyDarkTheme(dark: boolean): void {

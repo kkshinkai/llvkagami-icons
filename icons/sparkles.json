@@ -1,0 +1,22 @@
+{
+  "status": "stable",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "star",
+    "highlight",
+    "ornament",
+    "fleuret"
+  ],
+  "description": "Taut four-point fleuret star with cross sparkle and dot",
+  "notes": {
+    "approved": [
+      "Four taut inward arcs forming four outward sharp star points with balanced companion marks"
+    ],
+    "keywords": [
+      "inward curve",
+      "outward sharp point"
+    ]
+  }
+}

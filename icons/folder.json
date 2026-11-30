@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "files"
+  ],
+  "tags": [
+    "directory",
+    "folio",
+    "archive",
+    "collection"
+  ],
+  "description": "Archival folio with low S-curve tab and open-left divider",
+  "notes": {
+    "approved": [
+      "Lowered, restrained upper-left S-curve tab shoulder",
+      "Intentional gap on the left side of the inner divider line"
+    ],
+    "rejected": [
+      "Inner divider poking out past the left border like a drawing mistake",
+      "Overly tall upper-left tab protrusion"
+    ],
+    "keywords": [
+      "archival folio",
+      "intentional gap",
+      "semantic clarity"
+    ]
+  }
+}

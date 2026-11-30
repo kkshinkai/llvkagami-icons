@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "save",
+    "ribbon",
+    "reading",
+    "mark"
+  ],
+  "description": "Slender bookmark with overhanging top bar and high optically curved notch",
+  "notes": {
+    "approved": [
+      "Symmetric overhanging top bar",
+      "Slender body with a high bottom notch",
+      "Barely perceptible inward curve along the notch diagonals to optically counter the acute-angle skew illusion"
+    ],
+    "rejected": [
+      "Pure straight diagonals on the acute notch, which created an optical illusion making the bottom tips look misaligned",
+      "Shallow bottom notch that lacked a slender silhouette"
+    ],
+    "keywords": [
+      "symmetric top bar",
+      "slender proportion",
+      "high notch",
+      "optical curve compensation"
+    ]
+  }
+}

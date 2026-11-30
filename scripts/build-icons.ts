@@ -22,7 +22,7 @@ const ROOT_ATTRIBUTES: Readonly<Record<string, string>> = {
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: '2',
+  strokeWidth: '1.5',
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
 };
@@ -48,11 +48,18 @@ const RESERVED_EXPORTS = new Set([
   'useIconContext',
 ]);
 
+export interface IconReviewNotes {
+  readonly approved?: readonly string[];
+  readonly rejected?: readonly string[];
+  readonly keywords?: readonly string[];
+}
+
 export interface IconMetadata {
   readonly status: IconStatus;
   readonly categories: readonly string[];
   readonly tags: readonly string[];
   readonly description?: string;
+  readonly notes?: IconReviewNotes;
 }
 
 export interface ParsedIconRecord {
@@ -124,6 +131,21 @@ export function parseIconSvg(source: string, file: string): IconNode {
   });
 }
 
+function parseOptionalStringList(
+  value: unknown,
+  fieldPath: string,
+  file: string,
+): readonly string[] | undefined {
+  if (value === undefined) return undefined;
+  if (
+    !Array.isArray(value) ||
+    !value.every(item => typeof item === 'string' && item.trim().length > 0)
+  ) {
+    throw new Error(`${file}: ${fieldPath} must be an array of non-empty strings`);
+  }
+  return value as string[];
+}
+
 export function parseIconMetadata(raw: string, file: string): IconMetadata {
   let parsed: unknown;
   try {
@@ -154,11 +176,26 @@ export function parseIconMetadata(raw: string, file: string): IconMetadata {
   if (record.description !== undefined && typeof record.description !== 'string') {
     throw new Error(`${file}: description must be a string when provided`);
   }
+
+  let notes: IconReviewNotes | undefined;
+  if (record.notes !== undefined) {
+    if (typeof record.notes !== 'object' || record.notes === null || Array.isArray(record.notes)) {
+      throw new Error(`${file}: notes must be an object when provided`);
+    }
+    const notesObj = record.notes as Record<string, unknown>;
+    notes = {
+      approved: parseOptionalStringList(notesObj.approved, 'notes.approved', file),
+      rejected: parseOptionalStringList(notesObj.rejected, 'notes.rejected', file),
+      keywords: parseOptionalStringList(notesObj.keywords, 'notes.keywords', file),
+    };
+  }
+
   return {
     status: record.status,
     categories: record.categories as string[],
     tags: record.tags as string[],
     description: record.description,
+    notes,
   };
 }
 
@@ -221,14 +258,14 @@ export function buildIcons(packageRoot: string, check = false): BuildIconsResult
   const srcDirectory = join(packageRoot, 'src');
   const records = readIconSources(iconsDirectory);
 
-  const stableRecords = records.filter(record => record.metadata.status === 'stable');
+  const stableCount = records.filter(record => record.metadata.status === 'stable').length;
   const output = new Map<string, string>();
 
   const domIconExports: string[] = [];
   const reactIconExports: string[] = [];
   const dynamicEntries: string[] = [];
 
-  for (const record of stableRecords) {
+  for (const record of records) {
     const { name, exportName, nodes } = record;
     const serializedNodes = JSON.stringify(nodes, null, 2);
 
@@ -312,8 +349,8 @@ export function buildIcons(packageRoot: string, check = false): BuildIconsResult
 
   return {
     total: records.length,
-    stable: stableRecords.length,
-    experimental: records.length - stableRecords.length,
+    stable: stableCount,
+    experimental: records.length - stableCount,
   };
 }
 

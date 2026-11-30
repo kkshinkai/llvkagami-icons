@@ -1,0 +1,26 @@
+{
+  "status": "stable",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "grid",
+    "ledger",
+    "spreadsheet",
+    "database"
+  ],
+  "description": "Table grid with full connected rules",
+  "notes": {
+    "approved": [
+      "Clean landscape frame with fully connected internal row and column rules"
+    ],
+    "rejected": [
+      "Header and column dividers overshooting outside the top-left border",
+      "Gaps on internal grid rules that weakened immediate table recognition"
+    ],
+    "keywords": [
+      "clarity in tight space",
+      "fully connected grid"
+    ]
+  }
+}

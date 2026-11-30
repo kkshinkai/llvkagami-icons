@@ -1,0 +1,31 @@
+{
+  "status": "stable",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "house",
+    "main",
+    "start",
+    "index",
+    "residence"
+  ],
+  "description": "House with elongated curved eaves, tall arched doorway, and small chimney",
+  "notes": {
+    "approved": [
+      "Longer eaves with a more pronounced inward roof curve and outward ridge point",
+      "Narrower, taller rounded-arch doorway",
+      "Small single-line vertical chimney on the right roof slope"
+    ],
+    "rejected": [
+      "Shorter, flatter roof eaves and wider, shorter doorway"
+    ],
+    "keywords": [
+      "inward curve",
+      "outward sharp point",
+      "extended eaves",
+      "tall arched door",
+      "small chimney"
+    ]
+  }
+}
