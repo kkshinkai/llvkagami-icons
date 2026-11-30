@@ -1,0 +1,75 @@
+{
+  "name": "@llvkagami/icons",
+  "version": "0.0.0",
+  "description": "Minimal icon library with native DOM and React bindings.",
+  "license": "MIT",
+  "author": "Kk Shinkai <i@shinkai.moe>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kkshinkai/llvkagami-icons.git"
+  },
+  "bugs": "https://github.com/kkshinkai/llvkagami-icons/issues",
+  "homepage": "https://github.com/kkshinkai/llvkagami-icons#readme",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./dynamic": {
+      "types": "./dist/dynamic/index.d.ts",
+      "import": "./dist/dynamic/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./react/dynamic": {
+      "types": "./dist/react/dynamic/index.d.ts",
+      "import": "./dist/react/dynamic/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "generate": "tsx scripts/build-icons.ts",
+    "check:generated": "tsx scripts/build-icons.ts --check",
+    "build": "pnpm generate && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm check:generated && tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepack": "pnpm build",
+    "site:dev": "pnpm --dir site dev",
+    "site:build": "pnpm --dir site build",
+    "site:preview": "pnpm --dir site preview",
+    "site:typecheck": "pnpm --dir site typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "happy-dom": "^17.4.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "svgson": "^5.3.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

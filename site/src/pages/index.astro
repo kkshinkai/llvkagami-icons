@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { IconGallery } from '../components/IconGallery.js';
+import { loadIconCatalog } from '../data/catalog.js';
+import { withBase } from '../utils/url.js';
+
+const icons = loadIconCatalog();
+---
+
+<BaseLayout
+  title="Llvkagami Icons"
+  description="Minimal icon library with native DOM and React bindings."
+  activeNav="icons"
+  isHome={true}
+  customShell={true}
+>
+  <IconGallery
+    client:load
+    icons={icons}
+    homeHref={withBase('/')}
+    usageHref={withBase('/usage/')}
+  />
+</BaseLayout>

@@ -1,0 +1,91 @@
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { buildIcons, parseIconMetadata, parseIconSvg } from '../scripts/build-icons.js';
+
+const validSvg = `<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+</svg>
+`;
+
+const tempDirs: string[] = [];
+
+afterEach(() => {
+  while (tempDirs.length > 0) {
+    const dir = tempDirs.pop();
+    if (dir) rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+describe('build-icons', () => {
+  it('parses valid flat SVG primitives', () => {
+    const nodes = parseIconSvg(validSvg, 'circle.svg');
+    expect(nodes).toEqual([['circle', { cx: '12', cy: '12', r: '10' }]]);
+  });
+
+  it('rejects nested groups and inline styles', () => {
+    const withGroup = validSvg.replace('<circle cx="12" cy="12" r="10" />', '<g><circle cx="12" cy="12" r="10" /></g>');
+    expect(() => parseIconSvg(withGroup, 'bad.svg')).toThrow(/flat SVG primitives/);
+
+    const withStyle = validSvg.replace('<circle cx="12" cy="12" r="10" />', '<circle cx="12" cy="12" r="10" style="fill:red" />');
+    expect(() => parseIconSvg(withStyle, 'bad.svg')).toThrow(/inline style/);
+  });
+
+  it('validates metadata status and categories', () => {
+    expect(
+      parseIconMetadata(JSON.stringify({ status: 'experimental', categories: ['actions'], tags: ['test'] }), 'a.json'),
+    ).toEqual({
+      status: 'experimental',
+      categories: ['actions'],
+      tags: ['test'],
+      description: undefined,
+    });
+
+    expect(() =>
+      parseIconMetadata(JSON.stringify({ status: 'draft', categories: ['actions'], tags: [] }), 'a.json'),
+    ).toThrow(/status/);
+  });
+
+  it('exports only stable icons and detects stale generated files', () => {
+    const root = mkdtempSync(join(tmpdir(), 'llvkagami-icons-test-'));
+    tempDirs.push(root);
+    mkdirSync(join(root, 'icons'), { recursive: true });
+    mkdirSync(join(root, 'src'), { recursive: true });
+
+    writeFileSync(join(root, 'icons/sample-ok.svg'), validSvg);
+    writeFileSync(
+      join(root, 'icons/sample-ok.json'),
+      JSON.stringify({ status: 'stable', categories: ['shapes'], tags: ['circle'] }),
+    );
+    writeFileSync(join(root, 'icons/sample-exp.svg'), validSvg);
+    writeFileSync(
+      join(root, 'icons/sample-exp.json'),
+      JSON.stringify({ status: 'experimental', categories: ['shapes'], tags: ['draft'] }),
+    );
+
+    const first = buildIcons(root, false);
+    expect(first).toEqual({ total: 2, stable: 1, experimental: 1 });
+    expect(buildIcons(root, true)).toEqual({ total: 2, stable: 1, experimental: 1 });
+
+    // Changing status to stable should fail --check until regenerated.
+    writeFileSync(
+      join(root, 'icons/sample-exp.json'),
+      JSON.stringify({ status: 'stable', categories: ['shapes'], tags: ['draft'] }),
+    );
+    expect(() => buildIcons(root, true)).toThrow(/out of sync/);
+
+    const second = buildIcons(root, false);
+    expect(second).toEqual({ total: 2, stable: 2, experimental: 0 });
+  });
+});

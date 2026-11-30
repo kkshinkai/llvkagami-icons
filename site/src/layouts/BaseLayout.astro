@@ -1,0 +1,108 @@
+---
+import '../styles/site.css';
+import { withBase } from '../utils/url.js';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav?: 'icons' | 'usage';
+  isHome?: boolean;
+  customShell?: boolean;
+}
+
+const { title, description, activeNav, isHome = false, customShell = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f2023" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('llvkagami-icons-theme');
+          const dark =
+            saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    {customShell ? (
+      <slot />
+    ) : (
+      <>
+        <header class="site-header">
+          <div class="site-header-inner">
+            {isHome ? (
+              <h1 class="site-brand"><a href={withBase('/')}>Llvkagami Icons</a></h1>
+            ) : (
+              <a class="site-brand" href={withBase('/')}>Llvkagami Icons</a>
+            )}
+            <nav class="site-nav" aria-label="Main navigation">
+              <a href={withBase('/')} aria-current={activeNav === 'icons' ? 'page' : undefined}>
+                Icons
+              </a>
+              <a
+                href={withBase('/usage/')}
+                aria-current={activeNav === 'usage' ? 'page' : undefined}
+              >
+                Usage
+              </a>
+              <a href="https://github.com/kkshinkai/llvkagami-icons">Code</a>
+              <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Toggle color theme"
+                title="Toggle color theme"
+              >
+                <svg
+                  class="theme-icon-light"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+                <svg
+                  class="theme-icon-dark"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              </button>
+            </nav>
+          </div>
+        </header>
+
+        <main class="site-main">
+          <slot />
+        </main>
+
+        <script>
+          import { initThemeToggle } from '../client/theme.js';
+
+          initThemeToggle();
+        </script>
+      </>
+    )}
+  </body>
+</html>

@@ -1,0 +1,202 @@
+import { act, createRef } from 'react';
+import { createRoot } from 'react-dom/client';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createSvg, defineIcon, type IconNode } from '../src/index.js';
+import { IconProvider, createReactIcon } from '../src/react/index.js';
+
+const dotNodes: IconNode = [['circle', { cx: '12', cy: '12', r: '6' }]];
+const barNodes: IconNode = [
+  ['line', { x1: '4', y1: '12', x2: '20', y2: '12' }],
+  ['circle', { cx: '12', cy: '12', r: '2' }],
+];
+
+vi.mock('../src/dynamic/imports.js', () => ({
+  dynamicIconImports: {
+    dot: () => Promise.resolve({ iconNode: [['circle', { cx: '12', cy: '12', r: '6' }]] }),
+    bar: () =>
+      Promise.resolve({
+        iconNode: [
+          ['line', { x1: '4', y1: '12', x2: '20', y2: '12' }],
+          ['circle', { cx: '12', cy: '12', r: '2' }],
+        ],
+      }),
+  },
+  iconNames: ['dot', 'bar'] as const,
+}));
+
+const { DynamicIcon: NativeDynamicIcon } = await import('../src/dynamic/index.js');
+const { clearIconNodeCache, getCachedIconNode } = await import('../src/dynamic/loader.js');
+const { DynamicIcon: ReactDynamicIcon } = await import('../src/react/dynamic/index.js');
+
+const DotIcon = defineIcon('dot', dotNodes);
+const BarIcon = defineIcon('bar', barNodes);
+const ReactDotIcon = createReactIcon('dot', dotNodes);
+const ReactBarIcon = createReactIcon('bar', barNodes);
+
+beforeEach(() => {
+  clearIconNodeCache();
+});
+
+describe('native DOM icons', () => {
+  it('creates a detached SVG with toElement(options)', () => {
+    const svg = DotIcon.toElement({
+      size: 16,
+      strokeWidth: 2,
+      absoluteStrokeWidth: true,
+      ariaLabel: 'Indicator',
+    });
+
+    expect(svg.parentNode).toBeNull();
+    expect(svg.tagName.toLowerCase()).toBe('svg');
+    expect(svg.getAttribute('width')).toBe('16');
+    expect(svg.getAttribute('stroke-width')).toBe('3');
+    expect(svg.getAttribute('role')).toBe('img');
+    expect(svg.getAttribute('aria-label')).toBe('Indicator');
+    expect(svg.hasAttribute('aria-hidden')).toBe(false);
+  });
+
+  it('mounts with create(parent, options) and cleans up idempotently via dispose()', () => {
+    const host = document.createElement('div');
+    const instance = BarIcon.create(host, {
+      size: 18,
+      strokeWidth: 1.5,
+      className: 'bar-glyph',
+    });
+
+    expect(host.firstElementChild).toBe(instance.element);
+    expect(instance.element.getAttribute('width')).toBe('18');
+    expect(instance.element.getAttribute('stroke-width')).toBe('1.5');
+    expect(instance.element.getAttribute('class')).toBe('bar-glyph');
+    expect(instance.element.getAttribute('aria-hidden')).toBe('true');
+    expect(instance.element.children.length).toBe(2);
+
+    instance.dispose();
+    expect(host.contains(instance.element)).toBe(false);
+    expect(() => instance.dispose()).not.toThrow();
+  });
+
+  it('supports Symbol.dispose and raw createSvg helper', () => {
+    const host = document.createElement('div');
+    const instance = DotIcon.create(host);
+    expect(host.contains(instance.element)).toBe(true);
+    instance[Symbol.dispose]();
+    expect(host.contains(instance.element)).toBe(false);
+
+    const raw = createSvg(dotNodes, { size: 20 });
+    expect(raw.getAttribute('width')).toBe('20');
+  });
+});
+
+describe('native DynamicIcon', () => {
+  it('loads detached SVG via DynamicIcon.toElement and caches subsequent loads', async () => {
+    const name = 'bar' as never;
+    expect(getCachedIconNode(name)).toBeUndefined();
+    const svg = await NativeDynamicIcon.toElement(name, { size: 20 });
+    expect(svg.getAttribute('width')).toBe('20');
+    expect(svg.children.length).toBe(2);
+    expect(getCachedIconNode(name)).toBeDefined();
+  });
+
+  it('preserves DOM sibling order with synchronous placeholder, supports setName, and respects dispose', async () => {
+    const host = document.createElement('div');
+    const instance = NativeDynamicIcon.create(host, 'bar' as never, { size: 16 });
+    const label = document.createElement('span');
+    label.textContent = 'Label';
+    host.appendChild(label);
+
+    expect(host.children[0]).toBe(instance.element);
+    expect(host.children[1]).toBe(label);
+
+    await instance.ready;
+    expect(instance.element.children.length).toBe(2);
+    expect(host.children[0]).toBe(instance.element);
+
+    await instance.setName('dot' as never);
+    expect(instance.element.children.length).toBe(1);
+    expect(host.children[0]).toBe(instance.element);
+
+    instance.dispose();
+    expect(host.contains(instance.element)).toBe(false);
+  });
+
+  it('aborts pending population if disposed before async load completes', async () => {
+    const host = document.createElement('div');
+    const instance = NativeDynamicIcon.create(host, 'dot' as never);
+    instance.dispose();
+    await instance.ready;
+    expect(host.contains(instance.element)).toBe(false);
+    expect(instance.element.children.length).toBe(0);
+  });
+
+  it('rejects unknown icon names cleanly', async () => {
+    await expect(NativeDynamicIcon.toElement('nonexistent' as never)).rejects.toThrow(
+      /Unknown icon name/,
+    );
+  });
+});
+
+describe('React icons', () => {
+  it('renders independent SVG markup without external icon runtime dependencies', () => {
+    const html = renderToStaticMarkup(
+      <ReactBarIcon size={18} strokeWidth={1.5} className="nav-icon" />,
+    );
+    expect(html).toContain('width="18"');
+    expect(html).toContain('height="18"');
+    expect(html).toContain('stroke-width="1.5"');
+    expect(html).toContain('class="nav-icon"');
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain('<circle');
+    expect(ReactBarIcon.displayName).toBe('BarIcon');
+  });
+
+  it('inherits defaults from IconProvider and allows per-icon overrides', () => {
+    const html = renderToStaticMarkup(
+      <IconProvider size={20} strokeWidth={1.65} color="#246bd1">
+        <ReactDotIcon />
+        <ReactBarIcon size={16} aria-label="Status icon" />
+      </IconProvider>,
+    );
+
+    expect(html).toContain('width="20"');
+    expect(html).toContain('stroke-width="1.65"');
+    expect(html).toContain('stroke="#246bd1"');
+    expect(html).toContain('width="16"');
+    expect(html).toContain('aria-label="Status icon"');
+  });
+
+  it('accepts a ref without type errors', () => {
+    const ref = createRef<SVGSVGElement>();
+    const element = <ReactDotIcon ref={ref} />;
+    expect(element.type).toBe(ReactDotIcon);
+  });
+
+  it('renders React DynamicIcon with fallback on cold load and synchronously on cache hit', async () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const container = document.createElement('div');
+    const root = createRoot(container);
+
+    await act(async () => {
+      root.render(
+        <ReactDynamicIcon
+          name={'bar' as never}
+          size={18}
+          fallback={<span data-fallback="true" />}
+        />,
+      );
+    });
+
+    const svg = container.querySelector('svg');
+    expect(svg).not.toBeNull();
+    expect(svg?.getAttribute('width')).toBe('18');
+    expect(svg?.children.length).toBe(2);
+
+    const ssrCached = renderToStaticMarkup(<ReactDynamicIcon name={'bar' as never} size={20} />);
+    expect(ssrCached).toContain('width="20"');
+    expect(ssrCached).toContain('<circle');
+
+    await act(async () => {
+      root.unmount();
+    });
+  });
+});

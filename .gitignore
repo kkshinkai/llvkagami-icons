@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.tsbuildinfo
+site/.astro
+site/dist
+site/node_modules
