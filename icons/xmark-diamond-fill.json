@@ -1,0 +1,20 @@
+{
+  "status": "stable",
+  "categories": [
+    "status",
+    "actions"
+  ],
+  "tags": [
+    "x",
+    "xmark",
+    "close",
+    "cancel",
+    "error",
+    "dismiss",
+    "fail",
+    "solid",
+    "fill",
+    "diamond"
+  ],
+  "description": "Inverted cutout right-angle cross mark inside a solid softened diamond container"
+}

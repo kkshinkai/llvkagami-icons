@@ -120,8 +120,8 @@ All dimensions use a `24 × 24` canvas with centered `stroke-width="1.5"` (exten
   - Concentric corners: `innerRadius = max(0, outerRadius - gap)`.
 - **Caps, joins, and fills**:
   - Uniform `stroke-linecap="round"`, `stroke-linejoin="round"`, and constant `stroke-width="1.5"`.
-  - **No inverted / cutout solid variants** (`fill-rule="evenodd"` cutouts are disallowed).
-  - Keep structures stroked with `stroke="currentColor" fill="none"`; only tiny solid dots (ellipsis dots, list bullets, sparkle companion dots, diameter `2 .. 2.5`) may use `fill="currentColor" stroke="none"`.
+  - **Inverted solid `-fill` cutout variants** (e.g. `checkmark-circle-fill`, `xmark-shield-fill`): Permitted using a single compound `<path fill="currentColor" stroke="none" fill-rule="evenodd" ... />` where the outer silhouette matches the visible outer boundary of its outline sibling (`outline + 0.75`) and the inner symbol is punched out as a clean rounded-cap expanded stroke silhouette (~`1.5` visual width).
+  - Keep standard outline structures stroked with `stroke="currentColor" fill="none"`; only tiny solid dots (ellipsis dots, list bullets, sparkle companion dots, diameter `2 .. 2.5`) or explicit `-fill` variants may use `fill="currentColor" stroke="none"`.
 
 ### 4. SVG Source Constraints (Enforced by `scripts/build-icons.ts`)
 
@@ -146,9 +146,9 @@ Only these flat child primitives and attributes are permitted (each primitive ma
 
 | Element | Allowed attributes |
 |---|---|
-| `path` | `d` |
+| `path` | `d`, `fill-rule` (`evenodd` or `nonzero`) |
 | `line` | `x1`, `y1`, `x2`, `y2` |
-| `polygon`, `polyline` | `points` |
+| `polygon`, `polyline` | `points` (`fill-rule` allowed on `polygon`) |
 | `circle` | `cx`, `cy`, `r` |
 | `ellipse` | `cx`, `cy`, `rx`, `ry` |
 | `rect` | `x`, `y`, `width`, `height`, `rx`, `ry` |

@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "horizontal",
+    "resize",
+    "bidirectional",
+    "range",
+    "span"
+  ],
+  "description": "Single-shaft bidirectional horizontal arrow with taut curved arrowheads"
+}

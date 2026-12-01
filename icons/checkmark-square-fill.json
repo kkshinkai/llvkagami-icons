@@ -1,0 +1,19 @@
+{
+  "status": "stable",
+  "categories": [
+    "status",
+    "actions"
+  ],
+  "tags": [
+    "check",
+    "checkmark",
+    "done",
+    "success",
+    "verified",
+    "confirm",
+    "solid",
+    "fill",
+    "square"
+  ],
+  "description": "Inverted cutout right-angle checkmark inside a solid rounded square container"
+}

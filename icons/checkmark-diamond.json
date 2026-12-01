@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "status",
+    "actions"
+  ],
+  "tags": [
+    "check",
+    "checkmark",
+    "done",
+    "success",
+    "verified",
+    "confirm",
+    "diamond"
+  ],
+  "description": "Right-angle checkmark inside an outline softened diamond container"
+}

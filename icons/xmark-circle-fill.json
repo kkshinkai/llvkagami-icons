@@ -1,0 +1,20 @@
+{
+  "status": "stable",
+  "categories": [
+    "status",
+    "actions"
+  ],
+  "tags": [
+    "x",
+    "xmark",
+    "close",
+    "cancel",
+    "error",
+    "dismiss",
+    "fail",
+    "solid",
+    "fill",
+    "circle"
+  ],
+  "description": "Inverted cutout right-angle cross mark inside a solid circular container"
+}

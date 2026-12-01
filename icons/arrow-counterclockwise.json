@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "rotate",
+    "refresh",
+    "undo",
+    "ccw",
+    "counterclockwise",
+    "reset"
+  ],
+  "description": "Open circular counterclockwise arrow with taut curved arrowhead"
+}

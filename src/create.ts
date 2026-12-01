@@ -28,7 +28,7 @@ export function populateSvgPrimitives(doc: Document, svg: SVGSVGElement, nodes: 
   for (const [tag, attrs] of nodes) {
     const child = doc.createElementNS(SVG_NS, tag);
     for (const [key, value] of Object.entries(attrs)) {
-      child.setAttribute(key, value);
+      child.setAttribute(key === 'fillRule' ? 'fill-rule' : key, value);
     }
     svg.appendChild(child);
   }

@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "vertical",
+    "resize",
+    "bidirectional",
+    "sort",
+    "height"
+  ],
+  "description": "Single-shaft bidirectional vertical arrow with taut curved arrowheads"
+}

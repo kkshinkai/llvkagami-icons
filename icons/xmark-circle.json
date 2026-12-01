@@ -1,0 +1,18 @@
+{
+  "status": "stable",
+  "categories": [
+    "status",
+    "actions"
+  ],
+  "tags": [
+    "x",
+    "xmark",
+    "close",
+    "cancel",
+    "error",
+    "dismiss",
+    "fail",
+    "circle"
+  ],
+  "description": "Right-angle cross mark inside an outline circular container"
+}

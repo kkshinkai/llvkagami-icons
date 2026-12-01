@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "status",
+    "actions"
+  ],
+  "tags": [
+    "check",
+    "checkmark",
+    "done",
+    "success",
+    "verified",
+    "confirm",
+    "circle"
+  ],
+  "description": "Right-angle checkmark inside an outline circular container"
+}

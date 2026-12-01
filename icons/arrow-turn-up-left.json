@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "up",
+    "left",
+    "corner",
+    "turn",
+    "parent"
+  ],
+  "description": "Right-angle arrow travelling up then turning left with taut curved arrowhead"
+}

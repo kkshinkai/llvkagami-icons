@@ -121,6 +121,11 @@ export function parseIconSvg(source: string, file: string): IconNode {
           throw new Error(`${file}: ${key} must be "none" or "currentColor"`);
         }
         cleaned[key] = value;
+      } else if (key === 'fillRule' && (node.name === 'path' || node.name === 'polygon')) {
+        if (value !== 'evenodd' && value !== 'nonzero') {
+          throw new Error(`${file}: fill-rule must be "evenodd" or "nonzero"`);
+        }
+        cleaned[key] = value;
       } else if (!PRIMITIVE_ATTRIBUTES[node.name].includes(key)) {
         throw new Error(`${file}: unsupported <${node.name}> attribute ${key}`);
       } else {

@@ -1,0 +1,27 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "close",
+    "cancel",
+    "dismiss",
+    "remove",
+    "cross",
+    "error",
+    "x"
+  ],
+  "description": "Crisp right-angle straight-line cross mark",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Subtle quadratic calligraphic bow and endpoint asymmetry, replaced with pure straight lines crossing at 90 degrees to pair cleanly with check"
+    ],
+    "keywords": [
+      "straight lines",
+      "exact 90-degree crossing",
+      "balanced 11.5 x 11.5 span"
+    ]
+  }
+}

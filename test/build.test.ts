@@ -32,6 +32,22 @@ describe('build-icons', () => {
   it('parses valid flat SVG primitives', () => {
     const nodes = parseIconSvg(validSvg, 'circle.svg');
     expect(nodes).toEqual([['circle', { cx: '12', cy: '12', r: '10' }]]);
+
+    const cutoutSvg = validSvg.replace(
+      '<circle cx="12" cy="12" r="10" />',
+      '<path d="M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3ZM9 12L11 14L15 10" fill="currentColor" stroke="none" fill-rule="evenodd" />',
+    );
+    expect(parseIconSvg(cutoutSvg, 'cutout.svg')).toEqual([
+      [
+        'path',
+        {
+          d: 'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3ZM9 12L11 14L15 10',
+          fill: 'currentColor',
+          stroke: 'none',
+          fillRule: 'evenodd',
+        },
+      ],
+    ]);
   });
 
   it('rejects nested groups and inline styles', () => {

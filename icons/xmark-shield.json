@@ -1,0 +1,18 @@
+{
+  "status": "stable",
+  "categories": [
+    "security",
+    "status"
+  ],
+  "tags": [
+    "x",
+    "xmark",
+    "close",
+    "cancel",
+    "error",
+    "dismiss",
+    "fail",
+    "shield"
+  ],
+  "description": "Right-angle cross mark inside an outline heraldic shield container"
+}

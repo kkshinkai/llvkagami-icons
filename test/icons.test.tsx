@@ -85,6 +85,14 @@ describe('native DOM icons', () => {
 
     const raw = createSvg(dotNodes, { size: 20 });
     expect(raw.getAttribute('width')).toBe('20');
+
+    const cutoutNodes: IconNode = [
+      ['path', { d: 'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3Z', fill: 'currentColor', stroke: 'none', fillRule: 'evenodd' }],
+    ];
+    const cutoutSvg = createSvg(cutoutNodes, { size: 24 });
+    expect(cutoutSvg.firstElementChild?.getAttribute('fill-rule')).toBe('evenodd');
+    const ReactCutout = createReactIcon('cutout', cutoutNodes);
+    expect(renderToStaticMarkup(<ReactCutout />)).toContain('fill-rule="evenodd"');
   });
 });
 

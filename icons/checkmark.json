@@ -1,0 +1,27 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "check",
+    "done",
+    "confirm",
+    "approve",
+    "tick"
+  ],
+  "description": "Crisp right-angle straight-line checkmark",
+  "notes": {
+    "approved": [
+      "Clean straight 45-degree segments meeting at an exact 90-degree vertex (14 x 9.5 span)"
+    ],
+    "rejected": [
+      "Subtle quadratic curve bow across the two legs, which felt less crisp than straight 90-degree segments when paired with xmark and container badges"
+    ],
+    "keywords": [
+      "straight lines",
+      "exact 90-degree angle",
+      "semantic clarity"
+    ]
+  }
+}
