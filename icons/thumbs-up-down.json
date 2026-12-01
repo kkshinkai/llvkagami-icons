@@ -1,0 +1,32 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "rate",
+    "rating",
+    "feedback",
+    "vote",
+    "review",
+    "like",
+    "dislike"
+  ],
+  "description": "Layered thumbs-up and thumbs-down rating pair built from the continuous wrist-arc silhouette, with the upper-left thumbs-up in front and the lower-right thumbs-down cleanly notched behind",
+  "notes": {
+    "approved": [
+      "Upper-left foreground thumbs-up paired with a lower-right vertically mirrored thumbs-down so both hands display their signature four-finger wave contour clearly",
+      "Background hand mathematically subdivided and trimmed behind the foreground silhouette with a uniform ~1.3-unit clear white breathing gap matching users"
+    ],
+    "rejected": [
+      "180-degree rotated background hand whose wavy fingers were hidden behind the foreground hand, weakening the secondary hand silhouette at 24px"
+    ],
+    "keywords": [
+      "layered rating pair",
+      "upper-left foreground thumbs-up",
+      "cutout background thumbs-down",
+      "continuous curved wrist arc",
+      "uniform breathing gap"
+    ]
+  }
+}

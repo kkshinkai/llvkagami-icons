@@ -1,0 +1,37 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "like",
+    "approve",
+    "good",
+    "upvote",
+    "agree",
+    "hand"
+  ],
+  "description": "Single-contour slender thumbs-up hand with a continuous curved wrist-to-thumb sweep, narrow softly rounded tapered thumb widening toward the base, tight natural saddle, and four subtle wavy curled fingers",
+  "notes": {
+    "approved": [
+      "Single unbroken slender contour (12.1 x 16.25, x = 5.82..17.95, y = 3.6..19.85) with no cuff box or sleeve protrusion",
+      "Continuous sweeping wrist-to-thumb-back arc flowing seamlessly around the palm heel into the base",
+      "Narrow softly rounded thumb tip broadening naturally toward the base (tapered, neither needle-sharp nor balloon-plump) with a tight natural saddle curve",
+      "Four shallow, smooth, non-uniform finger ripples tapering gently from index to pinky"
+    ],
+    "rejected": [
+      "Generic closed rectangular cuff + puffy rounded mitten silhouette with softened fillets everywhere, which looked wide, chubby, and overly smooth",
+      "Open-wrist architectural fist with flat featureless right edge and blunt semicircular thumb",
+      "Overly needle-sharp pointed thumb tip, stray saddle line overhang, and shoulder-bumped or overly slanted left palm wall",
+      "Parallel-sided thumb with a plump rounded arc at the fingertip, which looked chubby instead of tapering gracefully from a wider base to a slender narrow tip"
+    ],
+    "keywords": [
+      "single fluid contour",
+      "continuous curved wrist arc",
+      "narrow-tip wider-base thumb",
+      "tight natural saddle",
+      "four subtle wavy fingers",
+      "no cuff box"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "dislike",
+    "reject",
+    "bad",
+    "downvote",
+    "disagree",
+    "hand"
+  ],
+  "description": "Single-contour slender thumbs-down hand rotated 180 degrees from thumbs-up, with a continuous curved wrist arc, narrow softly rounded tapered thumb, tight natural saddle, and four subtle wavy curled fingers",
+  "notes": {
+    "approved": [
+      "Exact 180-degree rotational counterpart of thumbs-up (fingers left, tapered thumb pointing down-left) for balanced side-by-side rating pairs",
+      "Inherits the continuous wrist arc, narrow-tip wider-base thumb, tight natural saddle, and four subtle finger ripples"
+    ],
+    "rejected": [],
+    "keywords": [
+      "single fluid contour",
+      "180-degree thumbs-up counterpart",
+      "continuous curved wrist arc",
+      "narrow-tip wider-base thumb",
+      "four subtle wavy fingers",
+      "no cuff box"
+    ]
+  }
+}
