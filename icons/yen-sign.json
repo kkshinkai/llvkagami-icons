@@ -1,0 +1,32 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "yen",
+    "jpy",
+    "yuan",
+    "rmb",
+    "cny",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Slender yen and yuan sign with a crisp acute straight V-fork, upper crossbar flush on the fork vertex, upright stem, and tapered lower crossbar",
+  "notes": {
+    "rejected": [
+      "Outward-sagging blunt U-bowl V arms and an unnecessary gap between the Y fork and upper crossbar"
+    ],
+    "keywords": [
+      "crisp acute straight V",
+      "flush upper crossbar on fork vertex",
+      "slender upright stem",
+      "shared yen and renminbi glyph"
+    ],
+    "approved": [
+      "Crisp acute straight V-fork with upper crossbar flush on the fork vertex (zero gap) and tapered lower crossbar"
+    ]
+  }
+}

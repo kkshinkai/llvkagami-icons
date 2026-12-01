@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "ruble",
+    "rub",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Slender ruble sign with a straight vertical stem, subtly tapered needle-eye upper bowl, and double horizontal crossbars",
+  "notes": {
+    "rejected": [
+      "Boxy or vertically flattened right bowl wall that felt blunt at the outer apex"
+    ],
+    "keywords": [
+      "slender vertical stem",
+      "subtly tapered needle-eye bowl",
+      "aligned double crossbars"
+    ],
+    "approved": [
+      "Straight vertical stem with subtly tapered needle-eye upper bowl (avoiding a flat vertical outer wall) and aligned double crossbars"
+    ]
+  }
+}

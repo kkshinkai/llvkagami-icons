@@ -1,0 +1,29 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "dollar",
+    "usd",
+    "money",
+    "price",
+    "finance",
+    "cost"
+  ],
+  "description": "Slender dollar sign with needle-eye tapered S crowns and a tall piercing vertical stroke",
+  "notes": {
+    "rejected": [
+      "Flat-topped, wide-bellied blunt pestle curves at the top and bottom of the S"
+    ],
+    "keywords": [
+      "slender condensed proportion",
+      "needle-eye tapered S crowns",
+      "crisp vertical protrusion"
+    ],
+    "approved": [
+      "Slender needle-eye tapered S crowns (zero flat pestle top/bottom) with tall piercing vertical stroke (y = 3.5..20.5)"
+    ]
+  }
+}

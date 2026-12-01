@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "pound",
+    "gbp",
+    "sterling",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Slender calligraphic pound sterling sign with a needle-eye tapered top hook, sweeping spine, bold S-wave baseline, and single crossbar",
+  "notes": {
+    "rejected": [
+      "Timid 0.3-unit baseline wiggle that read as an unsteady straight line rather than confident calligraphy"
+    ],
+    "keywords": [
+      "slender condensed proportion",
+      "needle-eye tapered top hook",
+      "bold calligraphic S-wave baseline",
+      "single crossbar"
+    ],
+    "approved": [
+      "Slender needle-eye top hook sweeping smoothly down into a crisp lower-left heel and bold calligraphic S-wave baseline"
+    ]
+  }
+}

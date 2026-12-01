@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "euro",
+    "eur",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Slender euro sign with a needle-eye compressed C curve and short equal-length double crossbars",
+  "notes": {
+    "rejected": [
+      "Longer staggered-length crossbars, which added unnecessary quirk where clean equal-length short bars read better"
+    ],
+    "keywords": [
+      "slender needle-eye C curve",
+      "short equal-length double crossbars",
+      "airy bar spacing"
+    ],
+    "approved": [
+      "Slender needle-eye compressed C curve (y = 4.55..19.45) with short equal-length double crossbars (x = 6.4..12.85)"
+    ]
+  }
+}
