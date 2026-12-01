@@ -27,9 +27,9 @@ Read this skill before adding, renaming, or editing any icon under `icons/`. For
    pnpm build && pnpm typecheck && pnpm test
    ```
    Never hand-edit generated files under `src/nodes/`, `src/icons/`, `src/react/icons/`, or `src/dynamic/imports.ts`.
-4. **Mandatory visual self-check**:
+4. **Mandatory visual self-check (hostile blind-read)**:
    - Ensure the Astro review site is running (`pnpm site:dev`, default `http://127.0.0.1:4322/`).
-   - Inspect `http://127.0.0.1:4322/?status=experimental&icon=<name>` (or `?status=all&icon=<name>`) at real 24px/16px size (weight, scale, optical centering against neighbors) and in the magnified 24 × 24 drawer (margins, curve flow, accidental fills, 0.1-second clarity). Fix defects before handing off.
+   - Inspect `http://127.0.0.1:4322/?status=experimental&icon=<name>` (or `?status=all&icon=<name>`) at real 24px/16px size and in the magnified drawer: cover the name and verify 0.1-second blind recognition, verify true 3D projection geometry (e.g. cylinder side walls strictly perpendicular to ellipse major axis), and verify margins, curve flow, and zero clotting. Fix defects before handing off.
 5. **Review, promote, and keep this skill lean**:
    - Record human review feedback in `icons/<name>.json` under `notes`.
    - On approval, switch `"status"` to `"stable"` and run `pnpm check:generated`.

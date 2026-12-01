@@ -1,0 +1,27 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "coins",
+    "money",
+    "cash",
+    "stack",
+    "savings",
+    "payment",
+    "finance"
+  ],
+  "description": "Currency-neutral coin stack paired with a foreground coin in perspective",
+  "notes": {
+    "approved": [
+      "Tall left coin stack cleanly occluded behind a foreground right coin so it reads unmistakably as coins rather than a database cylinder"
+    ],
+    "rejected": [],
+    "keywords": [
+      "stacked coins",
+      "distinct from database",
+      "currency-neutral"
+    ]
+  }
+}

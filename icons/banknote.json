@@ -1,0 +1,31 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "banknote",
+    "bill",
+    "cash",
+    "money",
+    "paper-money",
+    "payment",
+    "finance"
+  ],
+  "description": "Crisp square-corner banknote with a subtle wave contour, four engraved corner arcs, and a central oval medallion",
+  "notes": {
+    "approved": [
+      "Crisp square corners, subtle ~ wave contour, four inward engraved corner arcs touching the wave cleanly, and centered plain oval medallion with no currency glyph"
+    ],
+    "rejected": [
+      "Rounded outer corners that made the bill look floppy",
+      "A lone center oval with no corner engraving cues, which failed to read clearly as money"
+    ],
+    "keywords": [
+      "crisp square corners",
+      "subtle wave contour",
+      "four engraved corner arcs",
+      "currency-neutral"
+    ]
+  }
+}

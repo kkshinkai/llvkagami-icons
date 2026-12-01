@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "coin",
+    "money",
+    "cash",
+    "token",
+    "currency",
+    "payment",
+    "finance"
+  ],
+  "description": "Upright standing coin in 3/4 cylindrical perspective with a perpendicular milled edge",
+  "notes": {
+    "approved": [
+      "True upright 3/4 right-circular cylinder projection with strictly horizontal perpendicular side rim, three milled edge ticks, and clean currency-neutral face"
+    ],
+    "rejected": [
+      "Rotating the front ellipse while extruding the rim horizontally (invalid oblique cylinder / cone shear)",
+      "Drawing a vertical center line inside the coin face that looked like the digit 1"
+    ],
+    "keywords": [
+      "true right-cylinder projection",
+      "perpendicular milled edge",
+      "clean currency-neutral face"
+    ]
+  }
+}

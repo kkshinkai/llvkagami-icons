@@ -1,0 +1,27 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "wallet",
+    "purse",
+    "payment",
+    "money",
+    "account",
+    "balance",
+    "finance"
+  ],
+  "description": "Folded bifold wallet with upper sleeve edge and rounded right clasp pocket",
+  "notes": {
+    "approved": [
+      "Folded upper sleeve, rounded right clasp pocket, and solid snap dot with crisp breathing air"
+    ],
+    "rejected": [],
+    "keywords": [
+      "folded upper sleeve",
+      "rounded clasp pocket",
+      "currency-neutral"
+    ]
+  }
+}

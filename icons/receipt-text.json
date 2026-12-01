@@ -1,0 +1,27 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "receipt",
+    "invoice",
+    "bill",
+    "voucher",
+    "ticket",
+    "statement",
+    "finance"
+  ],
+  "description": "Serrated paper receipt with horizontal text lines and no currency glyph",
+  "notes": {
+    "approved": [
+      "Slender portrait strip with crisp sawtooth top/bottom edges and three horizontal text lines (no currency glyph)"
+    ],
+    "rejected": [],
+    "keywords": [
+      "serrated sawtooth edges",
+      "three horizontal text lines",
+      "currency-neutral"
+    ]
+  }
+}

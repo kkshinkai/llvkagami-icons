@@ -1,0 +1,26 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "bank",
+    "institution",
+    "building",
+    "treasury",
+    "finance",
+    "banking"
+  ],
+  "description": "Classical bank facade with triangular pediment, four slender columns, and stepped base",
+  "notes": {
+    "approved": [
+      "Triangular pediment, four evenly spaced slender columns, and two-step base with generous white air"
+    ],
+    "rejected": [],
+    "keywords": [
+      "classical pediment",
+      "four slender columns",
+      "stepped base"
+    ]
+  }
+}

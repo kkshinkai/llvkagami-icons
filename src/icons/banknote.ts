@@ -1,0 +1,10 @@
+/** Generated from icons/ by scripts/build-icons.ts; do not edit. */
+import { defineIcon } from '../create.js';
+import { iconNode } from '../nodes/banknote.js';
+import type { Icon } from '../types.js';
+
+export { iconNode };
+
+const BanknoteIcon: Icon = /* @__PURE__ */ defineIcon("banknote", iconNode);
+
+export default BanknoteIcon;
