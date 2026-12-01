@@ -98,16 +98,21 @@ All dimensions use a `24 × 24` canvas with centered `stroke-width="1.5"` (exten
 - **Hard outer margin**: Visible ink must stay within `2 .. 22` (path centerlines within `2.75 .. 21.25`), keeping at least `2` units of clear padding on every side.
 - **Standard live area**: Regular silhouettes target a visible span of `18 .. 18.5` (`2.75 .. 3` units of breathing margin per side).
 - **Target ink density**: Regular outline icons should stay airy, roughly `14% .. 21%` ink coverage.
-- **Four optically matched keyline skeletons** (path centerline dimensions; reuse across sibling icons):
-  - **Circle**: Diameter `17` (`r = 8.5`, visible `18.5`)
-  - **Square**: `15 × 15` (visible `16.5 × 16.5`)
+- **Optically matched keyline skeletons** (path centerline dimensions; reuse across sibling icons):
+  - **Circle** (standalone circle, clock, status badges): Diameter `16.5 .. 17` (`r = 8.25 .. 8.5`, visible `18 .. 18.5`)
+  - **Square**: `14.5 × 14.5` to `15 × 15` (visible `16 × 16` to `16.5 × 16.5`)
   - **Landscape frame** (table, folder, window, card): `16.5 × 13.5` (visible `18 × 15`)
-  - **Portrait frame** (file, page, phone): `13.5 × 17` (visible `15 × 18.5`)
-  - **Minimal single-stroke controls** (plus, close, chevron, check): Keep a modest span of `12 .. 14.5` with generous whitespace.
+  - **Portrait frame** (file, page, clipboard, phone): `11.5 × 16` to `12 × 16` (visible `13 × 17.5` to `13.5 × 17.5`, slender ~`0.72 .. 0.75` aspect ratio; avoid boxy `13.5 × 17` proportions)
+  - **Pointed / tapered silhouettes** (sparkles, roof apex, diamond, bookmark tails): Sharp points carry less optical mass than flat edges and may overshoot flat frames by `0.25 .. 0.75` units (e.g. `y = 3.75 .. 20.25`, eaves up to `x = 2.75 .. 21.25`). Conversely, flat-top and flat-bottom frames must stay inside pointed silhouettes (`y ≥ 4`, `y ≤ 20`).
+  - **Minimal single-stroke controls** (plus, close, chevron, check): Keep a modest span of `11 .. 14.5` with generous whitespace.
 
 ### 3. Preventing Accidental Solid Fills and Corner Rules
 
 - **No accidental solid fills**: Any two adjacent non-intersecting strokes must stay well separated relative to the `1.5` stroke width — target at least `1.5` units of clear white gap (centerline distance ≥ `3`), with an absolute floor of `1` unit visible gap (centerline distance ≥ `2.5`). When writing quadratic Bézier curves (`Q`), explicitly verify the curve midpoint `0.25*P0 + 0.5*P1 + 0.25*P2` against neighboring edges so narrow cavities never collapse into a dark blob.
+- **Badge cutouts and `-off` slash knockouts**:
+  - When trimming a base icon around a corner badge (`-dot`, `-plus`, `-minus`, `-check`) or opening a knockout gap for a diagonal disable slash (`-off`), leave **`1.8 .. 2.0` units of visible clear white air** (centerline distance `3.3 .. 3.5`), rather than the tighter `1.0`-unit general floor. Smaller gaps around badges and slashes feel cramped at `24px`.
+  - For `-off` diagonal slashes (`4,4 -> 20,20`), keep the lower-left base strokes meeting the slash cleanly while opening the `~1.9 .. 2.0`-unit knockout gap on the **upper-right** side of the slash (see `bell-off`).
+  - When trimming a curved base stroke for a badge or slash, subdivide the original Bézier curve mathematically (e.g. de Casteljau) so the trimmed segment lies strictly on the base icon's trajectory with zero drift.
 - **Corner radius hierarchy**:
   - Primary outer frames (span ≥ 10): Centerline radius `1.5 .. 1.75`.
   - Secondary inner parts (span 4 .. 9): Centerline radius `1 .. 1.25`.

@@ -1,0 +1,36 @@
+{
+  "status": "stable",
+  "categories": [
+    "people"
+  ],
+  "tags": [
+    "person",
+    "account",
+    "profile",
+    "member",
+    "avatar"
+  ],
+  "description": "Slender upright human silhouette with pure circular head and pure semicircular shoulder cap over straight vertical lines",
+  "notes": {
+    "approved": [
+      "Pure circular head (r = 3, cy = 6.75) with crisp 1.25-unit clear neck air above the shoulders",
+      "Tastefully slender 10 x 16.5 proportion (x = 7..17, y = 3.75..20.25) using a pure semicircular cap (r = 5) over straight vertical open-bottom lines"
+    ],
+    "rejected": [
+      "Closed horizontal base line across the bottom of the shoulders, which made the bust feel heavy and dome-like",
+      "Wide, squat semicircular shoulder dome (width 13..14.5) that felt blunt and dumpy",
+      "Oval head and V-collar neckline, which distorted the universal circular head and assumed clothing details",
+      "Wide outward-sweeping shoulder arch (width 14.5) that lacked vertical slenderness",
+      "Overly narrow width 8..8.5 body that looked uncomfortably skinny next to sibling icons",
+      "Overly tall 17.5-unit height (y = 3.25..20.75) that stretched too close to the canvas edges",
+      "Parabolic blunt-needle top arch, which felt less clean than a pure semicircular cap"
+    ],
+    "keywords": [
+      "pure circle head",
+      "pure semicircular cap",
+      "vertical lines",
+      "balanced slender proportion",
+      "open bottom"
+    ]
+  }
+}

@@ -13,9 +13,11 @@
   "notes": {
     "approved": [
       "Near-45-degree (non-45-degree) fold angle with gently curved fold edges",
-      "Generous open upper whitespace anchored by two equal-length bottom lines"
+      "Generous open upper whitespace anchored by two equal-length bottom lines",
+      "Slender 11.5 x 16 portrait frame (x = 6.25..17.75, y = 4..20) whose flat edges sit inside pointed-tip silhouettes"
     ],
     "rejected": [
+      "Oversized 13.5 x 17 portrait frame (x = 5.25..18.75, y = 3.5..20.5) that looked too wide and visually heavier than neighboring icons",
       "Crossed overshoot lines at the fold corner that looked misaligned",
       "Inner fold curve placed too close to the diagonal edge, causing an accidental solid black bar",
       "Excessively steep fold angle that looked tilted",

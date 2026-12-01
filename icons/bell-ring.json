@@ -1,0 +1,26 @@
+{
+  "status": "stable",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "notification",
+    "alert",
+    "alarm",
+    "active",
+    "sound"
+  ],
+  "description": "Ringing slender bell with concentric sound wave arcs flanking the upper dome",
+  "notes": {
+    "approved": [
+      "Concentric sound wave arcs flanking the upper dome with ~2.3..2.5 units of clear white air"
+    ],
+    "rejected": [],
+    "keywords": [
+      "bell sibling",
+      "concentric sound waves",
+      "narrow elongated clapper",
+      "generous air"
+    ]
+  }
+}

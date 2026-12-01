@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "people"
+  ],
+  "tags": [
+    "group",
+    "team",
+    "members",
+    "people",
+    "contacts"
+  ],
+  "description": "Foreground upright user figure with a same-scale overlapping secondary silhouette tucked cleanly behind on the right",
+  "notes": {
+    "approved": [
+      "Foreground figure matches user at exact 1:1 scale (r = 3 circle head, r = 5 semicircular cap, 2.75 vertical legs)",
+      "Same-scale secondary figure shifted +4.5 units right with partial background head arc and shoulder arc maintaining uniform ~1.25-unit clear breathing gaps"
+    ],
+    "rejected": [
+      "Two fully separated complete circular heads side by side, which broke the overlapping group composition and looked awkward"
+    ],
+    "keywords": [
+      "user sibling",
+      "same-scale overlap",
+      "partial background head arc",
+      "consistent breathing gap",
+      "pure semicircular cap"
+    ]
+  }
+}

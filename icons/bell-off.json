@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "mute",
+    "silent",
+    "notifications-off",
+    "quiet",
+    "disabled"
+  ],
+  "description": "Slender bell crossed by a diagonal slash with crisp open knockout gaps along the upper side of the slash",
+  "notes": {
+    "approved": [
+      "45-degree diagonal slash (4,4 -> 20,20) with lower-left bell strokes meeting the slash and ~1.9-unit clear white knockout gaps along the upper-right side"
+    ],
+    "rejected": [
+      "Tight ~1.0-unit upper-side knockout gaps, which felt cramped at 24px"
+    ],
+    "keywords": [
+      "bell sibling",
+      "diagonal slash",
+      "upper-side knockout gap",
+      "generous 2-unit air"
+    ]
+  }
+}

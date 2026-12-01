@@ -1,0 +1,26 @@
+{
+  "status": "stable",
+  "categories": [
+    "time"
+  ],
+  "tags": [
+    "date",
+    "schedule",
+    "event",
+    "month",
+    "day"
+  ],
+  "description": "Clean calendar frame with two binding pins crossing the top edge and a 1:2 header divider",
+  "notes": {
+    "approved": [
+      "Clean 15 x 13.5 frame (rx = 1.75) with two 1:2:1 binding pins crossing 1 unit into the header strip",
+      "Uncluttered 1:2 header-to-body ratio leaving an open chassis for calendar-days, calendar-plus, and calendar-range"
+    ],
+    "rejected": [],
+    "keywords": [
+      "binding pins through top edge",
+      "clean 1:2 header ratio",
+      "reusable calendar chassis"
+    ]
+  }
+}

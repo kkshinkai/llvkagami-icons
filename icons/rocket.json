@@ -1,0 +1,36 @@
+{
+  "status": "stable",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "launch",
+    "ship",
+    "deploy",
+    "fast",
+    "boost",
+    "space"
+  ],
+  "description": "Large straight-sided diagonal rocket with curved nose cone, open-back parallel swept fins with gentle rounded corners, solid-dot porthole, and compact three-line exhaust",
+  "notes": {
+    "approved": [
+      "Large commanding straight-sided cylindrical hull (5.5 x 15.9) with curved ogive nose cone only and flat rear base",
+      "Open-back swept fins attached directly at the front, turning through a gentle 0.9-unit curve into extended parallel outer legs (1.25-unit clear channel) extending slightly past the tail",
+      "Compact three-line pure exhaust trails subordinate to the rocket body, paired with a centered r = 1.15 solid-dot porthole"
+    ],
+    "rejected": [
+      "Wider all-curved fuselage with cramped curved crescent fins and closed teardrop flame",
+      "Small miniature rocket body dwarfed by oversized exhaust lines",
+      "Detached floating bracket fins that broke visual connection with the hull",
+      "Overly sharp fin elbow with too wide a 1.6-unit fin-to-hull channel"
+    ],
+    "keywords": [
+      "long straight-sided hull",
+      "curved nose cone only",
+      "open-back parallel fins",
+      "gentle rounded fin bend",
+      "compact three-line exhaust",
+      "solid dot porthole"
+    ]
+  }
+}

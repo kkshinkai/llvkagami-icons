@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "notification",
+    "unread",
+    "badge",
+    "alert",
+    "inbox"
+  ],
+  "description": "Slender bell with an outlined circular notification badge nestled in a trimmed top-right cutout",
+  "notes": {
+    "approved": [
+      "Outlined circular notification badge (r = 2.15 at 18.25, 6.25) with ~1.9..2.0 units of clear white cutout air around it"
+    ],
+    "rejected": [
+      "Tight ~0.7..1.0-unit cutout gap around the badge, which felt crowded at 24px"
+    ],
+    "keywords": [
+      "bell sibling",
+      "top-right badge slot",
+      "outlined notification dot",
+      "generous 2-unit air"
+    ]
+  }
+}

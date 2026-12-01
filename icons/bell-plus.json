@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "notification",
+    "add",
+    "subscribe",
+    "alert",
+    "plus"
+  ],
+  "description": "Slender bell with a plus sign nestled in a trimmed top-right cutout",
+  "notes": {
+    "approved": [
+      "Plus badge centered at (18, 6.5) aligned with bell-minus with ~1.85..2.0 units of clear cutout air"
+    ],
+    "rejected": [
+      "Tight ~0.85-unit cutout gap below the vertical arm of the plus badge"
+    ],
+    "keywords": [
+      "bell sibling",
+      "top-right badge slot",
+      "plus action",
+      "generous 2-unit air"
+    ]
+  }
+}

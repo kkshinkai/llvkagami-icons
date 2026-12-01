@@ -1,0 +1,31 @@
+{
+  "status": "stable",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "notification",
+    "alert",
+    "alarm",
+    "ring",
+    "chime"
+  ],
+  "description": "Slender cast bell with small top suspension pin, taut concave flared rim points, and narrow elongated elliptical clapper",
+  "notes": {
+    "approved": [
+      "Slender waist flaring cleanly into outward sharp rim points with a tiny vertical top pin",
+      "Narrow elongated elliptical clapper (width 3.3, depth 3.25) attached cleanly beneath the rim"
+    ],
+    "rejected": [
+      "Wide shallow semicircular clapper (width 5, depth 2.5) that felt stubby under the slender flared bell",
+      "Detached solid dot below the bell rim, which felt less natural than the narrow elongated clapper"
+    ],
+    "keywords": [
+      "slender waist",
+      "concave flared skirt",
+      "outward sharp rim points",
+      "narrow elongated clapper",
+      "tiny top pin"
+    ]
+  }
+}

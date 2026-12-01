@@ -1,0 +1,27 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "import",
+    "share",
+    "publish",
+    "arrow",
+    "tray"
+  ],
+  "description": "Upward taut-curved arrow rising from a clean U-shaped tray",
+  "notes": {
+    "approved": [
+      "Exact upward sibling of download reusing the identical 15-unit U-shaped tray and mirror-image inward-swept arrowhead",
+      "Shaft recesses 0.5 units behind the tip and anchors 0.5 units inside the tray rim with generous floor clearance"
+    ],
+    "rejected": [],
+    "keywords": [
+      "inward-swept arrowhead",
+      "outward sharp point",
+      "download sibling",
+      "receiving tray"
+    ]
+  }
+}

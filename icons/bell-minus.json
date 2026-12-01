@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "notification",
+    "remove",
+    "unsubscribe",
+    "alert",
+    "minus"
+  ],
+  "description": "Slender bell with a minus sign nestled in a trimmed top-right cutout",
+  "notes": {
+    "approved": [
+      "Minus badge aligned at y = 6.5 (x = 15.75..20.25) matching bell-plus with ~1.85..1.95 units of clear cutout air"
+    ],
+    "rejected": [
+      "Tight ~1.1-unit cutout gap between the crown and minus bar"
+    ],
+    "keywords": [
+      "bell sibling",
+      "top-right badge slot",
+      "minus action",
+      "generous 2-unit air"
+    ]
+  }
+}
