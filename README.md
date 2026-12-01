@@ -18,7 +18,7 @@ export function Example() {
   return (
     <IconProvider size={18} strokeWidth={2}>
       <SearchIcon />
-      <DynamicIcon name="check" />
+      <DynamicIcon name="checkmark" />
     </IconProvider>
   );
 }
@@ -39,9 +39,13 @@ icon.dispose();
 
 // On-demand dynamic loading
 const dynamic = DynamicIcon.create(container, 'search', { size: 16 });
-await dynamic.setName('check');
+await dynamic.setName('checkmark');
 dynamic.dispose();
 ```
+
+## Naming Policy
+
+**Even in stable releases, `@llvkagami/icons` never guarantees that icon names will remain unchanged.** Icon names may be renamed whenever naming consistency or taxonomy improves, without maintaining permanent legacy aliases. Consumers that persist icon names should treat upgrades as explicit migrations.
 
 ## Development
 

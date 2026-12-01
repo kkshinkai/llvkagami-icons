@@ -2,7 +2,12 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildIcons, parseIconMetadata, parseIconSvg } from '../scripts/build-icons.js';
+import {
+  buildIcons,
+  parseIconMetadata,
+  parseIconSvg,
+  validateIconName,
+} from '../scripts/build-icons.js';
 
 const validSvg = `<svg
   xmlns="http://www.w3.org/2000/svg"
@@ -135,5 +140,17 @@ describe('build-icons', () => {
 
     const second = buildIcons(root, false);
     expect(second).toEqual({ total: 3, stable: 2, experimental: 1 });
+  });
+
+  it('enforces lightweight naming conventions', () => {
+    expect(() => validateIconName('bell-slash')).not.toThrow();
+    expect(() => validateIconName('bell-badge-plus')).not.toThrow();
+    expect(() => validateIconName('checkmark-circle-fill')).not.toThrow();
+    expect(() => validateIconName('arrow-uturn-up-right-down')).not.toThrow();
+
+    expect(() => validateIconName('bell-off')).toThrow(/slash/);
+    expect(() => validateIconName('check')).toThrow(/checkmark/);
+    expect(() => validateIconName('folder-fill-badge-plus')).toThrow(/final segment/);
+    expect(() => validateIconName('bell-badge')).toThrow(/between a subject and a modifier/);
   });
 });

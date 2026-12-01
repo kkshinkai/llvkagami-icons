@@ -204,6 +204,35 @@ export function parseIconMetadata(raw: string, file: string): IconMetadata {
   };
 }
 
+const BANNED_SYNONYM_TOKENS: Readonly<Record<string, string>> = {
+  off: 'slash',
+  check: 'checkmark',
+  x: 'xmark',
+  close: 'xmark',
+  cross: 'xmark',
+  doc: 'file',
+  person: 'user',
+  house: 'home',
+};
+
+export function validateIconName(name: string): void {
+  const tokens = name.split('-');
+  for (const token of tokens) {
+    const preferred = BANNED_SYNONYM_TOKENS[token];
+    if (preferred) {
+      throw new Error(`${name}.svg: disallowed token "${token}"; use "${preferred}" instead`);
+    }
+  }
+  const fillIndex = tokens.indexOf('fill');
+  if (fillIndex !== -1 && fillIndex !== tokens.length - 1) {
+    throw new Error(`${name}.svg: "fill" must always be the final segment`);
+  }
+  const badgeIndex = tokens.indexOf('badge');
+  if (badgeIndex !== -1 && (badgeIndex === 0 || badgeIndex === tokens.length - 1)) {
+    throw new Error(`${name}.svg: "badge" must sit between a subject and a modifier`);
+  }
+}
+
 export function readIconSources(iconsDirectory: string): ParsedIconRecord[] {
   const entries = readdirSync(iconsDirectory).sort();
   const svgFiles = entries.filter(file => file.endsWith('.svg'));
@@ -225,6 +254,7 @@ export function readIconSources(iconsDirectory: string): ParsedIconRecord[] {
     if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name) || name === 'index') {
       throw new Error(`${svgFile}: use a lowercase kebab-case filename other than index`);
     }
+    validateIconName(name);
     const jsonFile = `${name}.json`;
     if (!jsonFiles.has(jsonFile)) {
       throw new Error(`${svgFile}: missing companion metadata file ${jsonFile}`);

@@ -6,9 +6,8 @@
   "tags": [
     "arrow",
     "uturn",
-    "redo",
     "forward",
     "return"
   ],
-  "description": "Right-pointing U-turn arrow with semicircular bend and taut curved arrowhead"
+  "description": "U-turn arrow travelling left, curving down, and pointing right"
 }

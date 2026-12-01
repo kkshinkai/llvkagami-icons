@@ -15,6 +15,7 @@ Before adding, modifying, self-checking, or reviewing any icon in `icons/`, read
 **Treat the drawing skill as a living specification and actively encourage discussion.** Whenever the user introduces a new aesthetic rule, uncovers an underlying geometric pattern, or runs into a case where an existing rule breaks down or feels awkward in practice, surface the trade-off, discuss it openly with the user, and update `.agents/skills/draw-icon/SKILL.md` once aligned rather than following a failing rule blindly.
 
 Key conventions:
+- **No permanent name-stability guarantee**: Even in stable releases, this repository never guarantees that icon names will not be renamed. Prefer clean, consistent renames over keeping legacy aliases or preserving awkward historical names.
 - `icons/<name>.svg` and `icons/<name>.json` are the single source of truth.
 - Both `experimental` and `stable` icons are exported identically as `XxxIcon` across all package entries; `status` is used only for filtering and review in the Astro site.
 - Per-icon human review feedback (approved details, rejected details, and design keywords) is recorded in English under the optional `notes` field of `icons/<name>.json`.

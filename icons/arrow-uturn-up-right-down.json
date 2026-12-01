@@ -6,9 +6,9 @@
   "tags": [
     "arrow",
     "uturn",
-    "up",
+    "down",
     "return",
     "loop"
   ],
-  "description": "Upward-pointing U-turn arrow with semicircular bottom bend and taut curved arrowhead"
+  "description": "U-turn arrow travelling up, curving right, and pointing down"
 }
