@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "rupee",
+    "inr",
+    "india",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Indian rupee sign with a two-segment G2 continuous shoulder, two level bars, and a crisp diagonal leg",
+  "notes": {
+    "rejected": [
+      "Shortened vertical handles creating a bent-wire crease at the right shoulder apex",
+      "Single-cubic H + arc splice along the lower horizontal turn"
+    ],
+    "keywords": [
+      "two-segment G2 continuous shoulder",
+      "level double bars",
+      "crisp diagonal leg"
+    ],
+    "approved": [
+      "Two-segment G2-continuous bowl gliding smoothly off the top bar into the lower return and straight diagonal leg"
+    ]
+  }
+}

@@ -14,15 +14,17 @@
   "description": "Slender ruble sign with a straight vertical stem, subtly tapered needle-eye upper bowl, and double horizontal crossbars",
   "notes": {
     "rejected": [
-      "Boxy or vertically flattened right bowl wall that felt blunt at the outer apex"
+      "Boxy or vertically flattened right bowl wall that felt blunt at the outer apex",
+      "Shortened vertical cubic handles (v < 0.55) that flattened the bowl shoulders into a bent-wire crease at the right apex",
+      "Single-cubic H + arc splice (G1 curvature jump) or single-cubic stem-to-apex oval (insufficient degrees of freedom)"
     ],
     "keywords": [
       "slender vertical stem",
-      "subtly tapered needle-eye bowl",
+      "two-segment G2 continuous bowl",
       "aligned double crossbars"
     ],
     "approved": [
-      "Straight vertical stem with subtly tapered needle-eye upper bowl (avoiding a flat vertical outer wall) and aligned double crossbars"
+      "Straight vertical stem with a horizontal shoulder transitioning via a two-segment G2-continuous cubic bowl (curvature ramps smoothly from 0.000 to a focused apex without a weld seam) and aligned double crossbars"
     ]
   }
 }

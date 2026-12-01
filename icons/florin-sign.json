@@ -1,0 +1,32 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "florin",
+    "guilder",
+    "awg",
+    "ang",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Florin sign with sweeping open terminals, a slanted center stem, and a mid-height crossbar",
+  "notes": {
+    "rejected": [
+      "Over-curled fishhook terminals with an almost vertical stem that read like an integral sign",
+      "Overly narrow, tall proportion with a high crossbar that read like an ordinary italic letter f rather than florin"
+    ],
+    "keywords": [
+      "unmistakable florin identity",
+      "wide open terminals",
+      "slanted center waist",
+      "near-center crossbar"
+    ],
+    "approved": [
+      "Generous horizontal reach (x = 6.6 .. 17.4), ~10.7-degree slanted waist, and mid-height crossbar (y = 11.65) so it immediately reads as florin"
+    ]
+  }
+}

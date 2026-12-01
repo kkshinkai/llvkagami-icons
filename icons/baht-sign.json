@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "baht",
+    "thb",
+    "thailand",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Thai baht sign with two-segment G2 continuous bowls and a continuous vertical stroke",
+  "notes": {
+    "rejected": [
+      "Shortened cubic handles causing bent-wire folds on the upper and lower bowls",
+      "Single-cubic H + arc splice or pinched no-H waist"
+    ],
+    "keywords": [
+      "symmetric horizontal waist bar",
+      "two-segment G2 continuous bowls",
+      "single vertical stroke"
+    ],
+    "approved": [
+      "Matched bitcoin-sign twin-bowl two-segment G2 geometry with a clean horizontal waist and continuous central vertical bar"
+    ]
+  }
+}

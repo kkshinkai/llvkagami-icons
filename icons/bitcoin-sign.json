@@ -1,0 +1,31 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "bitcoin",
+    "btc",
+    "crypto",
+    "cryptocurrency",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Bitcoin sign with two-segment G2 continuous B bowls and paired vertical marks above and below",
+  "notes": {
+    "rejected": [
+      "Shortened cubic handles (v < 0.55) that produced bent-wire folds at the bowl noses",
+      "Single-cubic H + arc splice (visible G1 seam) and single-cubic no-H waist (pinched middle)"
+    ],
+    "keywords": [
+      "symmetric horizontal waist bar",
+      "two-segment G2 continuous bowls",
+      "exact-touch vertical ticks"
+    ],
+    "approved": [
+      "Clean horizontal top, waist, and bottom shoulders transitioning via two-segment G2-continuous curves into full, poised twin bowls"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "stable",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "peso",
+    "php",
+    "philippines",
+    "money",
+    "price",
+    "finance"
+  ],
+  "description": "Philippine peso sign with two level bars crossing a two-segment G2 continuous P bowl",
+  "notes": {
+    "rejected": [
+      "Shortened cubic handles (u = 0.42, v = 0.30) creating a three-cornered bent-wire bowl",
+      "Single-cubic H + arc splice with a visible curvature jump"
+    ],
+    "keywords": [
+      "two-segment G2 continuous P bowl",
+      "symmetric double crossbars"
+    ],
+    "approved": [
+      "Short horizontal shoulder transitioning via two-segment G2-continuous curves into a clean P bowl crossed by symmetric bars"
+    ]
+  }
+}
