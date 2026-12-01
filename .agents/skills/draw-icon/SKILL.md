@@ -71,7 +71,7 @@ Read this skill before adding, renaming, or editing any icon under `icons/`. For
 Three qualities define the library's voice:
 - **Living, nuanced curvature**: Prefer organic, calligraphic curves over mechanical circles or blunt pestle ends (`thumbs-up`, `dollar-sign`, `sterling-sign`, `bell`). Remember that *nuanced* is not *timid* — calligraphic waves need bold, confident sweeps.
 - **Deliberate sharpness amidst curves**: Taut curves meeting crisp outward points, clean right angles, or restrained structural overhangs (`arrow-right`, `home`, `bookmark`, `sparkles`, `rocket`, `shield`).
-- **Slender, pared-back poise**: Favor lean, airy silhouettes with generous negative space over squat or boxy forms (`user`, `file`, `bell`, `thumbs-up`, `shield`).
+- **Slender, pared-back poise**: Favor lean, airy silhouettes with generous negative space over squat or boxy forms (`user`, `file-text`, `bell`, `thumbs-up`, `shield`).
 
 Apply that voice under five firm rules:
 1. **Identity and instant clarity come first**: Every icon must read unmistakably as itself within 0.1 seconds. Never distort a symbol's defining proportion or crossbar position just to force slenderness (`florin-sign` must read as `ƒ`, not a narrow `f`), and choose plain geometry when tight controls leave no room for stylization (`checkmark`, `xmark`, `table`, `search`).
@@ -87,7 +87,7 @@ All icons use a `24 × 24` canvas with centered `stroke-width="1.5"` (`0.75` uni
 - **Margins & density**: Visible ink stays inside `2 .. 22` (centerlines `2.75 .. 21.25`); regular live area `18 .. 18.5`; airy ink coverage `~14% .. 21%`.
 - **Keyline centerlines**:
   - Circle `16.5 .. 17` (`r = 8.25 .. 8.5`); Square `14.5 .. 15` (`rx = 1.5 .. 1.75`).
-  - Landscape frame `16.5 × 13.5` (`table`, `folder`); Portrait frame `11.5 × 16` to `13.5 × 16.5` (`file`, `shield`).
+  - Landscape frame `16.5 × 13.5` (`table`, `folder`); Portrait frame `11.5 × 16` to `13.5 × 16.5` (`file-text`, `shield`).
   - Pointed/tapered peaks may extend to `y = 3.5 .. 20.5`; flat frames stay in `y = 4 .. 20`; minimal controls span `11 .. 14.5`.
 - **Clearance & knockouts**:
   - Keep adjacent strokes ≥ `1.5` visible white air (centerline ≥ `3`, hard floor `2.5`).

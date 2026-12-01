@@ -60,7 +60,7 @@ export { default as DollarSignIcon } from './dollar-sign.js';
 export { default as DongSignIcon } from './dong-sign.js';
 export { default as DownloadIcon } from './download.js';
 export { default as EuroSignIcon } from './euro-sign.js';
-export { default as FileIcon } from './file.js';
+export { default as FileTextIcon } from './file-text.js';
 export { default as FlorinSignIcon } from './florin-sign.js';
 export { default as FolderOpenIcon } from './folder-open.js';
 export { default as FolderIcon } from './folder.js';
