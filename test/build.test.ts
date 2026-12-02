@@ -108,15 +108,15 @@ describe('build-icons', () => {
     mkdirSync(join(root, 'icons'), { recursive: true });
     mkdirSync(join(root, 'src'), { recursive: true });
 
-    writeFileSync(join(root, 'icons/sample-ok.svg'), validSvg);
+    writeFileSync(join(root, 'icons/bell.svg'), validSvg);
     writeFileSync(
-      join(root, 'icons/sample-ok.json'),
-      JSON.stringify({ status: 'stable', categories: ['shapes'], tags: ['circle'] }),
+      join(root, 'icons/bell.json'),
+      JSON.stringify({ status: 'stable', categories: ['alerts'], tags: ['bell'] }),
     );
-    writeFileSync(join(root, 'icons/sample-exp.svg'), validSvg);
+    writeFileSync(join(root, 'icons/bell-slash.svg'), validSvg);
     writeFileSync(
-      join(root, 'icons/sample-exp.json'),
-      JSON.stringify({ status: 'experimental', categories: ['shapes'], tags: ['draft'] }),
+      join(root, 'icons/bell-slash.json'),
+      JSON.stringify({ status: 'experimental', categories: ['alerts'], tags: ['mute'] }),
     );
 
     const first = buildIcons(root, false);
@@ -125,16 +125,16 @@ describe('build-icons', () => {
 
     // Promoting an experimental icon to stable keeps code exports unchanged.
     writeFileSync(
-      join(root, 'icons/sample-exp.json'),
-      JSON.stringify({ status: 'stable', categories: ['shapes'], tags: ['draft'] }),
+      join(root, 'icons/bell-slash.json'),
+      JSON.stringify({ status: 'stable', categories: ['alerts'], tags: ['mute'] }),
     );
     expect(buildIcons(root, true)).toEqual({ total: 2, stable: 2, experimental: 0 });
 
     // Adding a new icon fails --check until regenerated.
-    writeFileSync(join(root, 'icons/sample-third.svg'), validSvg);
+    writeFileSync(join(root, 'icons/bell-badge.svg'), validSvg);
     writeFileSync(
-      join(root, 'icons/sample-third.json'),
-      JSON.stringify({ status: 'experimental', categories: ['shapes'], tags: ['new'] }),
+      join(root, 'icons/bell-badge.json'),
+      JSON.stringify({ status: 'experimental', categories: ['alerts'], tags: ['unread'] }),
     );
     expect(() => buildIcons(root, true)).toThrow(/out of sync/);
 
@@ -142,15 +142,57 @@ describe('build-icons', () => {
     expect(second).toEqual({ total: 3, stable: 2, experimental: 1 });
   });
 
-  it('enforces lightweight naming conventions', () => {
+  it('enforces closed lexicon and structural naming grammar', () => {
+    // Valid canonical names
     expect(() => validateIconName('bell-slash')).not.toThrow();
+    expect(() => validateIconName('bell-badge')).not.toThrow();
     expect(() => validateIconName('bell-badge-plus')).not.toThrow();
     expect(() => validateIconName('checkmark-circle-fill')).not.toThrow();
+    expect(() => validateIconName('arrow-up-left')).not.toThrow();
+    expect(() => validateIconName('arrow-up-and-down')).not.toThrow();
+    expect(() => validateIconName('arrow-up-arrow-down')).not.toThrow();
+    expect(() => validateIconName('arrow-right-arrow-left')).not.toThrow();
     expect(() => validateIconName('arrow-uturn-up-right-down')).not.toThrow();
+    expect(() => validateIconName('text-file')).not.toThrow();
+    expect(() => validateIconName('text-receipt')).not.toThrow();
+    expect(() => validateIconName('hand-thumbsup')).not.toThrow();
 
+    // Closed lexicon blocks unregistered tokens
+    expect(() => validateIconName('foo-bar')).toThrow(/icon-lexicon/);
+    expect(() => validateIconName('flask-erlenmeyer')).toThrow(/icon-lexicon/);
+
+    // Content-before-container blocks reversed container-content names
+    expect(() => validateIconName('file-text')).toThrow(/must precede container/);
+    expect(() => validateIconName('receipt-text')).toThrow(/must precede container/);
+    expect(() => validateIconName('circle-checkmark')).toThrow(/must precede container/);
+    expect(() => validateIconName('shield-xmark')).toThrow(/must precede container/);
+
+    // Banned synonyms, abstract UI actions, and reserved tokens
     expect(() => validateIconName('bell-off')).toThrow(/slash/);
+    expect(() => validateIconName('bell-ring')).toThrow(/waves-left-and-right/);
     expect(() => validateIconName('check')).toThrow(/checkmark/);
+    expect(() => validateIconName('bank')).toThrow(/building-classical-columns/);
+    expect(() => validateIconName('download')).toThrow(/abstract UI action/);
+    expect(() => validateIconName('upload')).toThrow(/abstract UI action/);
+    expect(() => validateIconName('delete')).toThrow(/abstract UI action/);
+    expect(() => validateIconName('text-page')).toThrow(/reserved/);
+
+    // Tail slot order and badge rules
     expect(() => validateIconName('folder-fill-badge-plus')).toThrow(/final segment/);
-    expect(() => validateIconName('bell-badge')).toThrow(/between a subject and a modifier/);
+    expect(() => validateIconName('bell-badge-slash')).toThrow(/must precede "badge"/);
+    expect(() => validateIconName('badge-plus')).toThrow(/follow a subject/);
+    expect(() => validateIconName('bell-badge-dot')).toThrow(/dot/);
+
+    // Compound subject integrity
+    expect(() => validateIconName('thumbsup')).toThrow(/preceded by "hand"/);
+
+    // Arrow grammar
+    expect(() => validateIconName('arrow-down-up')).toThrow(/ambiguous opposite arrow/);
+    expect(() => validateIconName('arrow-down-arrow-up')).toThrow(/non-canonical parallel arrow/);
+    expect(() => validateIconName('arrow-left-arrow-right')).toThrow(/non-canonical parallel arrow/);
+    expect(() => validateIconName('arrow-down-and-up')).toThrow(/non-canonical double-headed arrow/);
+    expect(() => validateIconName('arrow-left-up')).toThrow(/vertical before horizontal/);
+    expect(() => validateIconName('arrow-turn-up-down')).toThrow(/perpendicular/);
+    expect(() => validateIconName('arrow-uturn-up-right-left')).toThrow(/entry and exit are opposite/);
   });
 });

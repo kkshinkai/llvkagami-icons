@@ -12,6 +12,15 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseSync } from 'svgson';
 import type { IconNode, IconPrimitiveTag, IconStatus } from '../src/types.js';
+import {
+  APPROVED_LEXICON_TOKENS,
+  BADGE_MODIFIER_TOKENS,
+  BANNED_ABSTRACT_UI_TOKENS,
+  BANNED_SYNONYM_TOKENS,
+  CONTAINER_TOKENS,
+  CONTENT_TOKENS,
+  RESERVED_TOKENS,
+} from './icon-lexicon.js';
 
 const GENERATED_HEADER = '/** Generated from icons/ by scripts/build-icons.ts; do not edit. */\n';
 
@@ -204,33 +213,205 @@ export function parseIconMetadata(raw: string, file: string): IconMetadata {
   };
 }
 
-const BANNED_SYNONYM_TOKENS: Readonly<Record<string, string>> = {
-  off: 'slash',
-  check: 'checkmark',
-  x: 'xmark',
-  close: 'xmark',
-  cross: 'xmark',
-  doc: 'file',
-  person: 'user',
-  house: 'home',
-};
+const VERTICAL_DIRECTIONS = new Set(['up', 'down']);
+const HORIZONTAL_DIRECTIONS = new Set(['left', 'right']);
+const CARDINAL_DIRECTIONS = new Set(['up', 'down', 'left', 'right']);
+
+function isOppositeCardinal(a: string, b: string): boolean {
+  return (
+    (a === 'up' && b === 'down') ||
+    (a === 'down' && b === 'up') ||
+    (a === 'left' && b === 'right') ||
+    (a === 'right' && b === 'left')
+  );
+}
+
+function isPerpendicularCardinal(a: string, b: string): boolean {
+  return (
+    (VERTICAL_DIRECTIONS.has(a) && HORIZONTAL_DIRECTIONS.has(b)) ||
+    (HORIZONTAL_DIRECTIONS.has(a) && VERTICAL_DIRECTIONS.has(b))
+  );
+}
+
+function validateArrowGrammar(name: string, tokens: readonly string[]): void {
+  if (tokens[0] !== 'arrow') return;
+
+  // Strip optional trailing container/fill/slash/badge slots to inspect the arrow core.
+  const coreEnd = tokens.findIndex(
+    (token, index) =>
+      index > 0 &&
+      (CONTAINER_TOKENS.has(token) ||
+        token === 'slash' ||
+        token === 'badge' ||
+        token === 'fill'),
+  );
+  const core = coreEnd === -1 ? tokens : tokens.slice(0, coreEnd);
+
+  if (core.length === 3 && CARDINAL_DIRECTIONS.has(core[1]) && CARDINAL_DIRECTIONS.has(core[2])) {
+    const [, first, second] = core;
+    if (isOppositeCardinal(first, second)) {
+      throw new Error(
+        `${name}.svg: ambiguous opposite arrow "${core.join('-')}"; use "arrow-up-and-down" / "arrow-left-and-right" for double-headed or "arrow-up-arrow-down" / "arrow-right-arrow-left" for parallel arrows`,
+      );
+    }
+    if (HORIZONTAL_DIRECTIONS.has(first) && VERTICAL_DIRECTIONS.has(second)) {
+      throw new Error(
+        `${name}.svg: diagonal arrows must put vertical before horizontal (use "arrow-${second}-${first}")`,
+      );
+    }
+  }
+
+  if (core.length === 4 && core[2] === 'and' && CARDINAL_DIRECTIONS.has(core[1]) && CARDINAL_DIRECTIONS.has(core[3])) {
+    const joined = core.join('-');
+    if (joined !== 'arrow-up-and-down' && joined !== 'arrow-left-and-right') {
+      throw new Error(
+        `${name}.svg: non-canonical double-headed arrow "${joined}"; use "arrow-up-and-down" or "arrow-left-and-right"`,
+      );
+    }
+  }
+
+  if (core.length === 4 && core[2] === 'arrow' && CARDINAL_DIRECTIONS.has(core[1]) && CARDINAL_DIRECTIONS.has(core[3])) {
+    const joined = core.join('-');
+    if (joined !== 'arrow-up-arrow-down' && joined !== 'arrow-right-arrow-left') {
+      throw new Error(
+        `${name}.svg: non-canonical parallel arrow "${joined}"; use "arrow-up-arrow-down" or "arrow-right-arrow-left"`,
+      );
+    }
+  }
+
+  if (core[1] === 'turn') {
+    if (core.length !== 4 || !isPerpendicularCardinal(core[2], core[3])) {
+      throw new Error(
+        `${name}.svg: "arrow-turn" must use two perpendicular cardinal directions (<from>-<to>)`,
+      );
+    }
+  }
+
+  if (core[1] === 'uturn') {
+    if (
+      core.length !== 5 ||
+      !isOppositeCardinal(core[2], core[4]) ||
+      !isPerpendicularCardinal(core[2], core[3])
+    ) {
+      throw new Error(
+        `${name}.svg: "arrow-uturn" must use <entry>-<bend>-<exit> where entry and exit are opposite and bend is perpendicular`,
+      );
+    }
+  }
+
+  if (core.includes('to') || core.includes('line')) {
+    if (core.length !== 4 || !CARDINAL_DIRECTIONS.has(core[1]) || core[2] !== 'to' || core[3] !== 'line') {
+      throw new Error(`${name}.svg: boundary arrows must use "arrow-<direction>-to-line"`);
+    }
+  }
+}
 
 export function validateIconName(name: string): void {
   const tokens = name.split('-');
+
+  // 1. Check reserved tokens, banned synonyms, and abstract UI action words first.
   for (const token of tokens) {
+    const reservedReason = RESERVED_TOKENS[token];
+    if (reservedReason) {
+      throw new Error(`${name}.svg: ${reservedReason}`);
+    }
     const preferred = BANNED_SYNONYM_TOKENS[token];
     if (preferred) {
       throw new Error(`${name}.svg: disallowed token "${token}"; use "${preferred}" instead`);
     }
+    if (BANNED_ABSTRACT_UI_TOKENS.has(token)) {
+      throw new Error(
+        `${name}.svg: disallowed abstract UI action "${token}"; name the concrete physical form instead`,
+      );
+    }
   }
+
+  // 2. Check badge-dot before closed-lexicon check so the error message is specific.
+  const badgeIndex = tokens.indexOf('badge');
+  if (badgeIndex === 0) {
+    throw new Error(`${name}.svg: "badge" must follow a subject`);
+  }
+  if (badgeIndex !== -1 && tokens[badgeIndex + 1] === 'dot') {
+    throw new Error(`${name}.svg: omit redundant "-dot" after "badge"`);
+  }
+
+  // 3. Enforce closed-world lexicon: every token must be explicitly registered.
+  for (const token of tokens) {
+    if (!APPROVED_LEXICON_TOKENS.has(token)) {
+      throw new Error(
+        `${name}.svg: unknown token "${token}" is not in scripts/icon-lexicon.ts; use an approved canonical token or register it in scripts/icon-lexicon.ts for review`,
+      );
+    }
+  }
+
+  // 4. Enforce connector placement.
+  if (tokens[0] === 'and' || tokens[tokens.length - 1] === 'and') {
+    throw new Error(`${name}.svg: connector "and" cannot be the first or last segment`);
+  }
+  for (let i = 1; i < tokens.length; i += 1) {
+    if (tokens[i] === 'and' && tokens[i - 1] === 'and') {
+      throw new Error(`${name}.svg: duplicate consecutive connector "and"`);
+    }
+  }
+
+  // 5. Enforce content-before-container order (<content>-<container>).
+  let lastContentIndex = -1;
+  let firstContainerIndex = -1;
+  for (let i = 0; i < tokens.length; i += 1) {
+    if (CONTENT_TOKENS.has(tokens[i])) {
+      lastContentIndex = i;
+    }
+    if (CONTAINER_TOKENS.has(tokens[i]) && firstContainerIndex === -1) {
+      firstContainerIndex = i;
+    }
+  }
+  if (lastContentIndex !== -1 && firstContainerIndex !== -1 && lastContentIndex > firstContainerIndex) {
+    throw new Error(
+      `${name}.svg: content "${tokens[lastContentIndex]}" must precede container "${tokens[firstContainerIndex]}" (<content>-<container>)`,
+    );
+  }
+
+  // 6. Enforce canonical tail slot order: <open> -> <slash> -> <badge(-mod)> -> <fill>.
   const fillIndex = tokens.indexOf('fill');
   if (fillIndex !== -1 && fillIndex !== tokens.length - 1) {
     throw new Error(`${name}.svg: "fill" must always be the final segment`);
   }
-  const badgeIndex = tokens.indexOf('badge');
-  if (badgeIndex !== -1 && (badgeIndex === 0 || badgeIndex === tokens.length - 1)) {
-    throw new Error(`${name}.svg: "badge" must sit between a subject and a modifier`);
+  const slashIndex = tokens.indexOf('slash');
+  if (slashIndex === 0) {
+    throw new Error(`${name}.svg: "slash" must follow a subject`);
   }
+  if (slashIndex !== -1 && badgeIndex !== -1 && slashIndex > badgeIndex) {
+    throw new Error(`${name}.svg: "slash" must precede "badge"`);
+  }
+  const openIndex = tokens.indexOf('open');
+  if (openIndex === 0) {
+    throw new Error(`${name}.svg: "open" must follow a subject`);
+  }
+  if (
+    openIndex !== -1 &&
+    ((slashIndex !== -1 && openIndex > slashIndex) ||
+      (badgeIndex !== -1 && openIndex > badgeIndex))
+  ) {
+    throw new Error(`${name}.svg: "open" must precede "slash" and "badge"`);
+  }
+  if (badgeIndex !== -1) {
+    const afterBadge = tokens.slice(badgeIndex + 1, fillIndex === -1 ? tokens.length : fillIndex);
+    if (afterBadge.length > 1 || (afterBadge.length === 1 && !BADGE_MODIFIER_TOKENS.has(afterBadge[0]))) {
+      throw new Error(
+        `${name}.svg: "badge" may only be followed by an approved badge modifier (${[...BADGE_MODIFIER_TOKENS].join(', ')}) and optional trailing "fill"`,
+      );
+    }
+  }
+
+  // 7. Enforce compound subject integrity.
+  for (let i = 0; i < tokens.length; i += 1) {
+    if ((tokens[i] === 'thumbsup' || tokens[i] === 'thumbsdown') && tokens[i - 1] !== 'hand') {
+      throw new Error(`${name}.svg: "${tokens[i]}" must be preceded by "hand"`);
+    }
+  }
+
+  // 8. Enforce arrow direction and pairing grammar.
+  validateArrowGrammar(name, tokens);
 }
 
 export function readIconSources(iconsDirectory: string): ParsedIconRecord[] {

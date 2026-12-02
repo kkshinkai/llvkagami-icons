@@ -39,28 +39,38 @@ Read this skill before adding, renaming, or editing any icon under `icons/`. For
 
 ## Part 2: Naming Policy and Vocabulary
 
+Every name must be **bijective with what is visibly drawn**: given a name, you can sketch the same icon; given a drawing, this grammar yields one unique name.
+
+**Hard build-time enforcement**: `scripts/build-icons.ts` validates every icon name against the closed-world token registry in `scripts/icon-lexicon.ts` and the structural grammar rules below. Never invent unregistered tokens or work around validation errors — if a genuinely new physical object or modifier is needed, register it explicitly in `scripts/icon-lexicon.ts` so it is reviewed in the diff.
+
 ### Core Rules
-- **Lowercase `kebab-case` English only**: Describe what is visibly drawn; keep names concise and put secondary search concepts in `tags`.
+- **Closed lexicon and concrete visual forms**: Use only lowercase `kebab-case` tokens registered in `scripts/icon-lexicon.ts`. Name concrete visual forms, never abstract UI actions (`magnifyingglass`, not `search`; `house`, not `home`; `person`, not `user`; `tablecells`, not `table`; `tray-and-arrow-down`, not `download`). Put functional/domain synonyms in `tags`.
 - **No permanent name-stability guarantee**: Even in stable releases, prefer clean, consistent renames over keeping legacy aliases or awkward historical names.
-- **`-fill` is always final**: Never place `fill` in the middle (`checkmark-circle-fill`, `bell-badge-plus-fill`, `bell-slash-fill`).
-- **`-badge-<modifier>` is strictly for detachable corner badges**: Use only when removing the corner symbol and restoring the cutout leaves an intact standalone icon and the modifier is reusable (`bell-badge-dot`, `bell-badge-plus`, `bell-badge-minus`). Never label intrinsic parts (page fold, chimney, sparkles, sound waves, centered emblems) as `badge`.
-- **Containers follow the inner symbol**: `<symbol>-<container>` (`checkmark-circle`, `xmark-shield-fill`).
-- **Currency signs use `*-sign`**: Name standalone currency glyphs `<currency>-sign` (`dollar-sign`, `euro-sign`, `bitcoin-sign`).
+- **Inner content before container (`<content>-<container>`)**: What sits inside comes before the carrier (`text-file`, `text-receipt`, `checkmark-circle`, `xmark-shield-fill`). Reversed names (`file-text`, `receipt-text`, `circle-checkmark`) are rejected by `scripts/build-icons.ts`.
+- **Root noun before subtype or state (`<subject>-<subtype>`, `<subject>-<state>`)**: Structural sub-types and states follow the base object (`flask-conical`, `condenser-coil`, `funnel-separatory`, `wallet-bifold`, `building-classical-columns`, `folder-open`, `bell-slash`). Standalone natural compound nouns keep natural English order (`evaporating-dish`, `graduated-cylinder`, `wash-bottle`, `crucible-tongs`, `test-tube`).
+- **Paired objects and dual vs. double-headed arrows**: Join distinct side-by-side objects with `and` (`mortar-and-pestle`, `tray-and-arrow-down`). Separate parallel opposite arrows (`arrow-up-arrow-down`, `arrow-right-arrow-left`) from a single shaft with two heads (`arrow-up-and-down`, `arrow-left-and-right`).
+- **Standard corner badges omit `-dot`**: An unadorned corner notification dot uses `-badge` directly (`bell-badge`), never `-badge-dot`. `-badge-<modifier>` applies strictly to detachable corner badges where removing the symbol and restoring the cutout leaves an intact standalone icon (`bell-badge-plus`, `bell-badge-minus`). Never label intrinsic parts (page fold, chimney, sparkles, sound waves, centered emblems) as `badge`.
+- **Canonical slot order (inner to outer)**: `<content>-<subject/container>-<on/and ...>-<open>-<slash>-<badge-*>-<fill>`. `-fill` is always final (`checkmark-circle-fill`, `xmark-shield-fill`).
+- **Reserved and preserved roots**:
+  - Keep `file` (not `document`) for the folded-sheet root (`text-file`).
+  - Keep `receipt` for the serrated paper slip root (`receipt` for the empty container, `text-receipt` for the text-filled variant).
+  - **Reserve `page`**: Do not occupy `page` yet; it is reserved for a separate future icon set.
+- **Currency signs use `*-sign`**: Name standalone currency glyphs `<currency>-sign` (`dollar-sign`, `euro-sign`, `bitcoin-sign`, `colon-currency-sign`).
 - **Directional arrows**:
   - Diagonals put vertical first: `arrow-up-left`, `arrow-down-right`.
   - Right-angle turns follow travel order `<from>-<to>`: `arrow-turn-down-left`.
   - U-turns spell all three segments `<entry>-<bend>-<exit>` across all 8 orientations: `arrow-uturn-right-up-left`, `arrow-uturn-down-left-up`.
   - Boundary arrows use `arrow-<direction>-to-line`.
 
-### Canonical Vocabulary (One Word per Concept)
+### Canonical Vocabulary Summary (Authoritative List: `scripts/icon-lexicon.ts`)
 
 | Group | Canonical tokens | Do not use |
 |---|---|---|
-| Styles & states | `fill`, `slash`, `badge`, `open`, `ring` | `off` (use `slash`) |
-| Marks & symbols | `checkmark`, `xmark`, `plus`, `minus`, `dot`, `sign` | `check`, `tick`, `x`, `close`, `cross` |
-| Containers | `circle`, `square`, `diamond`, `triangle`, `octagon`, `shield` | — |
-| Directions & motion | `up`, `down`, `left`, `right`, `clockwise`, `counterclockwise`, `uturn`, `turn`, `to-line` | `counter-clockwise`, `u-turn` |
-| Established subjects | `arrow`, `bell`, `bookmark`, `calendar`, `download`, `file`, `folder`, `home`, `rocket`, `search`, `sparkles`, `table`, `thumbs-up`, `thumbs-down`, `thumbs-up-down`, `upload`, `user`, `users` | `doc` (`file`), `person` (`user`), `house` (`home`) |
+| Styles & states | `fill`, `slash`, `badge`, `open` | `off` (`slash`), `badge-dot` (`badge`), `ring` (`waves-left-and-right`) |
+| Marks & symbols | `checkmark`, `xmark`, `plus`, `minus`, `sign`, `text` | `check`, `tick`, `x`, `close`, `cross` |
+| Containers | `circle`, `square`, `diamond`, `triangle`, `octagon`, `shield`, `file`, `receipt`, `tray` | `document` (`file`), `page` (reserved for a future icon family) |
+| Directions & motion | `up`, `down`, `left`, `right`, `clockwise`, `counterclockwise`, `uturn`, `turn`, `to-line`, `and` | `counter-clockwise`, `u-turn` |
+| Physical subjects | `arrow`, `bell`, `bookmark`, `calendar`, `folder`, `house`, `magnifyingglass`, `person`, `rocket`, `sparkles`, `tablecells`, `hand-thumbsup`, `hand-thumbsdown`, `building-classical-columns`, `wallet-bifold` | `search`, `home`, `user`, `doc`, `table`, `bank`, `thumbs-up`, `download`, `upload` |
 
 ---
 
@@ -69,16 +79,16 @@ Read this skill before adding, renaming, or editing any icon under `icons/`. For
 ### 1. Aesthetic Voice & Five Design Principles
 
 Three qualities define the library's voice:
-- **Living, nuanced curvature**: Prefer organic, calligraphic curves over mechanical circles or blunt pestle ends (`thumbs-up`, `dollar-sign`, `sterling-sign`, `bell`). Remember that *nuanced* is not *timid* — calligraphic waves need bold, confident sweeps.
-- **Deliberate sharpness amidst curves**: Taut curves meeting crisp outward points, clean right angles, or restrained structural overhangs (`arrow-right`, `home`, `bookmark`, `sparkles`, `rocket`, `shield`).
-- **Slender, pared-back poise**: Favor lean, airy silhouettes with generous negative space over squat or boxy forms (`user`, `file-text`, `bell`, `thumbs-up`, `shield`).
+- **Living, nuanced curvature**: Prefer organic, calligraphic curves over mechanical circles or blunt pestle ends (`hand-thumbsup`, `dollar-sign`, `sterling-sign`, `bell`). Remember that *nuanced* is not *timid* — calligraphic waves need bold, confident sweeps.
+- **Deliberate sharpness amidst curves**: Taut curves meeting crisp outward points, clean right angles, or restrained structural overhangs (`arrow-right`, `house`, `bookmark`, `sparkles`, `rocket`, `shield`).
+- **Slender, pared-back poise**: Favor lean, airy silhouettes with generous negative space over squat or boxy forms (`person`, `text-file`, `bell`, `hand-thumbsup`, `shield`).
 
 Apply that voice under five firm rules:
-1. **Identity and instant clarity come first**: Every icon must read unmistakably as itself within 0.1 seconds. Never distort a symbol's defining proportion or crossbar position just to force slenderness (`florin-sign` must read as `ƒ`, not a narrow `f`), and choose plain geometry when tight controls leave no room for stylization (`checkmark`, `xmark`, `table`, `search`).
+1. **Identity and instant clarity come first**: Every icon must read unmistakably as itself within 0.1 seconds. Never distort a symbol's defining proportion or crossbar position just to force slenderness (`florin-sign` must read as `ƒ`, not a narrow `f`), and choose plain geometry when tight controls leave no room for stylization (`checkmark`, `xmark`, `tablecells`, `magnifyingglass`).
 2. **Smooth, curvature-continuous curves**: Never shrink cubic handles below `0.55` to fake sharpness (causes a bent-wire saddle and apex fold), and never splice a straight `H` directly into a single-cubic bowl (causes a visible G1 weld seam). For `P`/`B`-style bowls, keep clean horizontal shoulders (including `B`'s symmetric waist) and use two-segment G2-continuous curves via `scripts/curve-tools.py` — see [references/curve-geometry.md](references/curve-geometry.md).
 3. **Optical balance over mechanical symmetry**: Compensate acute notches (`bookmark`) with a subtle inward bow (`~0.2 .. 0.4` units) to prevent ink-pooling illusion, and center asymmetric icons by visual mass rather than raw bounding boxes.
-4. **Physical plausibility and selective breathing gaps**: Ground shapes in real structure (`rocket`, `thumbs-up`, `home`), avoid stray overshoots, and open short breathing gaps only where converging strokes would clot (`folder`, `users`).
-5. **Pure physical form on currency-neutral objects**: Never stamp `$`, `€`, `¥`, `£`, or any other currency glyph onto non-currency financial objects (`coin`, `coins`, `banknote`, `wallet`, `bank`, `receipt-text`). Express meaning strictly through physical silhouette.
+4. **Physical plausibility and selective breathing gaps**: Ground shapes in real structure (`rocket`, `hand-thumbsup`, `house`), avoid stray overshoots, and open short breathing gaps only where converging strokes would clot (`folder`, `person-2`).
+5. **Pure physical form on currency-neutral objects**: Never stamp `$`, `€`, `¥`, `£`, or any other currency glyph onto non-currency financial objects (`coin`, `coins`, `banknote`, `wallet-bifold`, `building-classical-columns`, `receipt`, `text-receipt`). Express meaning strictly through physical silhouette.
 
 ### 2. Canvas, Keylines, Spacing, and Fills
 
@@ -87,12 +97,12 @@ All icons use a `24 × 24` canvas with centered `stroke-width="1.5"` (`0.75` uni
 - **Margins & density**: Visible ink stays inside `2 .. 22` (centerlines `2.75 .. 21.25`); regular live area `18 .. 18.5`; airy ink coverage `~14% .. 21%`.
 - **Keyline centerlines**:
   - Circle `16.5 .. 17` (`r = 8.25 .. 8.5`); Square `14.5 .. 15` (`rx = 1.5 .. 1.75`).
-  - Landscape frame `16.5 × 13.5` (`table`, `folder`); Portrait frame `11.5 × 16` to `13.5 × 16.5` (`file-text`, `shield`).
+  - Landscape frame `16.5 × 13.5` (`tablecells`, `folder`); Portrait frame `11.5 × 16` to `13.5 × 16.5` (`text-file`, `shield`).
   - Pointed/tapered peaks may extend to `y = 3.5 .. 20.5`; flat frames stay in `y = 4 .. 20`; minimal controls span `11 .. 14.5`.
 - **Clearance & knockouts**:
   - Keep adjacent strokes ≥ `1.5` visible white air (centerline ≥ `3`, hard floor `2.5`).
   - Corner `-badge-*` and diagonal `-slash` (`4,4 -> 20,20`) knockouts leave **`1.8 .. 2.0` visible air** (centerline `3.3 .. 3.5`); `-slash` opens the gap on the upper-right side and trims curves mathematically (de Casteljau).
-  - Layered overlaps (`users`, `thumbs-up-down`) keep the foreground intact and trim the background by `~1.25 .. 1.4` visible air.
+  - Layered overlaps (`person-2`, `hand-thumbsup-hand-thumbsdown`) keep the foreground intact and trim the background by `~1.25 .. 1.4` visible air.
 - **Corners & `-fill` variants**:
   - Radii: outer frames `1.5 .. 1.75`, inner parts `1 .. 1.25`, concentric `max(0, outerRadius - gap)`.
   - Outline icons use `stroke="currentColor" fill="none"` (only small `2 .. 2.5` dots may use solid `fill`).
