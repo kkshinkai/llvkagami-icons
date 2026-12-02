@@ -1,0 +1,26 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "reagent-bottle",
+    "bottle",
+    "chemical",
+    "reagent",
+    "solvent",
+    "catalyst",
+    "lab",
+    "science"
+  ],
+  "description": "Laboratory reagent bottle with screw cap, sloped shoulders, and wrap-around label panel",
+  "notes": {
+    "approved": [],
+    "rejected": [],
+    "keywords": [
+      "screw cap and neck collar",
+      "smooth S-curve shoulders",
+      "reagent label panel"
+    ]
+  }
+}

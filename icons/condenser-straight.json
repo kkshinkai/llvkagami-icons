@@ -1,0 +1,31 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "condenser",
+    "liebig",
+    "straight-condenser",
+    "distillation",
+    "reflux",
+    "cooling",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Straight Liebig condenser set at a natural 25-degree distillation slope with outer cooling jacket, end-mounted counter-current water nozzles, and straight inner vapor tube",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Stubby vertical jacket that resembled an electronic component",
+      "Standard 45-degree diagonal tilt spanning the full corner-to-corner margin that read like a generic badge and felt oversized"
+    ],
+    "keywords": [
+      "liebig condenser",
+      "natural 25-degree distillation angle",
+      "counter-current water nozzles",
+      "straight inner tube"
+    ]
+  }
+}

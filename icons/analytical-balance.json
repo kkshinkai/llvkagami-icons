@@ -1,0 +1,27 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "analytical-balance",
+    "balance",
+    "weigh",
+    "mass",
+    "precision",
+    "scale",
+    "lab",
+    "chemistry",
+    "science"
+  ],
+  "description": "Electronic analytical balance with glass draft shield enclosure, internal weighing pan, and digital console base",
+  "notes": {
+    "approved": [],
+    "rejected": [],
+    "keywords": [
+      "glass draft shield",
+      "internal weighing pan",
+      "electronic readout base"
+    ]
+  }
+}

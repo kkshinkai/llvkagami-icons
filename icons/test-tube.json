@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "test-tube",
+    "tube",
+    "sample",
+    "chemistry",
+    "lab",
+    "laboratory",
+    "assay",
+    "science"
+  ],
+  "description": "Angled round-bottom glass test tube with flared rim lip and horizontal gravity-level liquid line",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Short, wide capsule-like proportion (aspect ratio ~2.7) that felt too stubby for a glass test tube"
+    ],
+    "keywords": [
+      "long slender 45-degree tube",
+      "gravity-accurate horizontal liquid",
+      "flared rim lip"
+    ]
+  }
+}

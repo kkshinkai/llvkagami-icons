@@ -1,0 +1,26 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "flask",
+    "round-bottom",
+    "boiling-flask",
+    "chemistry",
+    "lab",
+    "laboratory",
+    "synthesis",
+    "science"
+  ],
+  "description": "Round-bottom laboratory flask with spherical bulb, narrow neck, rim lip, and liquid wave",
+  "notes": {
+    "approved": [],
+    "rejected": [],
+    "keywords": [
+      "true spherical bottom",
+      "matched flask-conical rim",
+      "subtle liquid wave"
+    ]
+  }
+}

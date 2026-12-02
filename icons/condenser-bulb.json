@@ -1,0 +1,31 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "condenser",
+    "allihn",
+    "bulb-condenser",
+    "reflux",
+    "distillation",
+    "cooling",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Allihn bulb condenser set at a natural 25-degree distillation slope with outer cooling jacket, counter-current water nozzles, and continuous undulating three-bulb hollow inner glass tube",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Stubby vertical jacket that resembled an electronic component",
+      "Separate circles skewered on a straight center rod that looked like candied hawthorn beads at 45 degrees"
+    ],
+    "keywords": [
+      "allihn condenser",
+      "continuous hollow three-bulb inner tube",
+      "natural 25-degree distillation angle",
+      "shared cooling jacket"
+    ]
+  }
+}

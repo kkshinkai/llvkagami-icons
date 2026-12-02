@@ -1,0 +1,28 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "crucible-tongs",
+    "tongs",
+    "clamp",
+    "grip",
+    "heating",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Full-diagonal crucible tongs with finger loops, pivot cross, curved crucible bow, and long straight front gripping jaws",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Terminating the jaws directly at the top of the curved bow without the straight front gripping section"
+    ],
+    "keywords": [
+      "full-diagonal proportions",
+      "curved crucible bow",
+      "long straight front jaws"
+    ]
+  }
+}

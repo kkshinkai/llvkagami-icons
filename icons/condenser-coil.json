@@ -1,0 +1,32 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "condenser",
+    "graham",
+    "dimroth",
+    "coil-condenser",
+    "spiral",
+    "reflux",
+    "distillation",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Graham coil condenser set at a natural 25-degree distillation slope with outer cooling jacket, counter-current water nozzles, and dense five-turn asymmetric helical inner coil with crisp bends",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Stubby vertical jacket that resembled an electronic component",
+      "Sparse symmetric 45-degree sinusoidal squiggle whose equal opposite slopes read like a flat 2D wave instead of a 3D helical coil"
+    ],
+    "keywords": [
+      "graham coil condenser",
+      "dense five-turn asymmetric helical coil",
+      "crisp side-view coil bends",
+      "natural 25-degree distillation angle"
+    ]
+  }
+}

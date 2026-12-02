@@ -1,0 +1,26 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "microscope",
+    "optics",
+    "magnify",
+    "inspection",
+    "materials",
+    "lab",
+    "chemistry",
+    "science"
+  ],
+  "description": "Laboratory microscope with tilted optical tube, curved C-arm, horizontal stage, and flat base",
+  "notes": {
+    "approved": [],
+    "rejected": [],
+    "keywords": [
+      "tilted optical barrel",
+      "curved C-arm",
+      "specimen stage"
+    ]
+  }
+}

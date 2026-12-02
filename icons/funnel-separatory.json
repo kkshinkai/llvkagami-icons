@@ -1,0 +1,31 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "separatory-funnel",
+    "separating-funnel",
+    "funnel",
+    "extraction",
+    "liquid-liquid",
+    "stopcock",
+    "organic",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Pear-shaped Squibb separatory funnel with glass rim, two immiscible liquid phase lines, slender delivery stem, and stopcock valve handle",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Chunky double-wall stem and blocky stopcock that clotted into a spinning-top silhouette at 24px",
+      "Double horizontal neck collar lines too close together that merged at 24px"
+    ],
+    "keywords": [
+      "tangent pear-cone Squibb profile",
+      "two-phase liquid interface",
+      "slender single-line stem with T-handle stopcock"
+    ]
+  }
+}

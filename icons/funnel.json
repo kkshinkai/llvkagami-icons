@@ -1,0 +1,25 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "funnel",
+    "filtration",
+    "pour",
+    "chemistry",
+    "lab",
+    "laboratory",
+    "science"
+  ],
+  "description": "Conical laboratory glass funnel with overhanging top rim and beveled drip-tip stem",
+  "notes": {
+    "approved": [],
+    "rejected": [],
+    "keywords": [
+      "overhanging top rim",
+      "beveled glass stem tip",
+      "distinct from filter UI icon"
+    ]
+  }
+}

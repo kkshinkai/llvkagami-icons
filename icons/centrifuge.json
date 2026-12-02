@@ -1,0 +1,31 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "centrifuge",
+    "microcentrifuge",
+    "rotor",
+    "separation",
+    "spin",
+    "lab",
+    "chemistry",
+    "science"
+  ],
+  "description": "Benchtop laboratory centrifuge with a sleek face-free trapezoidal base, central vertical rotor spindle, horizontal rotor bracket arms, and two slender outward-swung conical centrifuge tubes",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Boxy benchtop lid housing that read like a toaster or rice cooker",
+      "Top-down 3-tube symbolic rotor that lacked immediate lab-centrifuge recognition",
+      "Face-like symmetrical base buttons and disconnected floating chunky capped tubes"
+    ],
+    "keywords": [
+      "benchtop trapezoidal base",
+      "central spindle and connected rotor crossbar",
+      "slender outward-swung conical centrifuge tubes",
+      "minimal control bar and indicator dot"
+    ]
+  }
+}

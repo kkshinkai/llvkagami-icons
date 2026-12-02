@@ -1,0 +1,33 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "retort",
+    "distillation",
+    "alembic",
+    "glassware",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Classical glass retort with an undistorted spherical bulb, radial symmetric fill port on the back-left shoulder clear of the crown, smooth tangent gooseneck arch, and long slender downward tapering spout",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Oversized wide bulb-to-spout junction and near-touching double spout walls",
+      "Closed circle with a separate single-line wire stuck on the outside",
+      "Low side-mounted neck with open parallel straw spout and noisy liquid wave that read like a watering can",
+      "Downward saddle dip between fill neck and spout arch that obstructs natural rising vapor airflow",
+      "Asymmetric fill neck bridging two mismatched bulb and dome circles with a hidden step underneath",
+      "Rightward-sheared dome cubic with high top-left neck and wide short duck-bill spout that looked pushed out of shape"
+    ],
+    "keywords": [
+      "undistorted spherical bulb",
+      "back-shoulder radial symmetric fill port",
+      "smooth tangent gooseneck arch",
+      "long slender downward spout"
+    ]
+  }
+}
