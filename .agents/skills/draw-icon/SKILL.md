@@ -53,7 +53,7 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 - **Canonical slot order (inner to outer)**: `<content>-<subject/container>-<on/and ...>-<open>-<slash>-<badge-*>-<fill>`. `-fill` is always final (`checkmark-circle-fill`, `xmark-shield-fill`).
 - **Reserved and preserved roots**:
   - Keep `file` (not `document`) for the folded-sheet root (`text-file`).
-  - Keep `receipt` for the serrated paper slip root (`receipt` for the empty container, `text-receipt` for the text-filled variant).
+  - Keep `receipt` for the serrated paper slip container (`text-receipt`, `dollar-sign-receipt`, `yen-sign-receipt`, `sterling-sign-receipt`, `euro-sign-receipt`).
   - **Reserve `page`**: Do not occupy `page` yet; it is reserved for a separate future icon set.
 - **Currency signs use `*-sign`**: Name standalone currency glyphs `<currency>-sign` (`dollar-sign`, `euro-sign`, `bitcoin-sign`, `colon-currency-sign`).
 - **Directional arrows**:
@@ -88,7 +88,7 @@ Apply that voice under five firm rules:
 2. **Smooth, curvature-continuous curves**: Never shrink cubic handles below `0.55` to fake sharpness (causes a bent-wire saddle and apex fold), and never splice a straight `H` directly into a single-cubic bowl (causes a visible G1 weld seam). For `P`/`B`-style bowls, keep clean horizontal shoulders (including `B`'s symmetric waist) and use two-segment G2-continuous curves via `scripts/curve-tools.py` — see [references/curve-geometry.md](references/curve-geometry.md).
 3. **Optical balance over mechanical symmetry**: Compensate acute notches (`bookmark`) with a subtle inward bow (`~0.2 .. 0.4` units) to prevent ink-pooling illusion, and center asymmetric icons by visual mass rather than raw bounding boxes.
 4. **Physical plausibility and selective breathing gaps**: Ground shapes in real structure (`rocket`, `hand-thumbsup`, `house`), avoid stray overshoots, and open short breathing gaps only where converging strokes would clot (`folder`, `person-2`).
-5. **Pure physical form on currency-neutral objects**: Never stamp `$`, `€`, `¥`, `£`, or any other currency glyph onto non-currency financial objects (`coin`, `coins`, `banknote`, `wallet-bifold`, `building-classical-columns`, `receipt`, `text-receipt`). Express meaning strictly through physical silhouette.
+5. **Pure physical form on currency-neutral objects**: Never stamp `$`, `€`, `¥`, `£`, or any other currency glyph onto currency-neutral financial objects (`coin`, `coins`, `banknote`, `wallet-bifold`, `building-classical-columns`, `text-receipt`). When a currency-specific variant is needed, name it explicitly with `<currency>-sign-<container>` (`dollar-sign-receipt`, `euro-sign-receipt`).
 
 ### 2. Canvas, Keylines, Spacing, and Fills
 
