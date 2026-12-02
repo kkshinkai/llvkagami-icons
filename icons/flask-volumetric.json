@@ -1,0 +1,29 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "flask-volumetric",
+    "volumetric-flask",
+    "titration",
+    "solution",
+    "measurement",
+    "glassware",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Volumetric flask with a tall slender straight neck, single calibration mark across the neck, rim lip, and broad flat-bottomed pear-shaped bulb",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Protruding calibration line extending past the neck walls that looked like a flange or bottle cap"
+    ],
+    "keywords": [
+      "tall slender neck",
+      "single calibration ring mark",
+      "flat-bottomed pear bulb"
+    ]
+  }
+}

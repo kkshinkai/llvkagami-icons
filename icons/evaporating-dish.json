@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "evaporating-dish",
+    "porcelain",
+    "evaporation",
+    "heating",
+    "crystallization",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Hemispherical porcelain evaporating dish in three-quarter view with an integrated left pouring lip and two matching equal-height upward single-barb chemistry harpoon arrows indicating vapor escape",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Detached pan-handle-like spout with flattened pancake bottom and steam caps touching the rim",
+      "Side-elevation bowl with three steam curls that read like claypot rice",
+      "Two-sided upward chevrons that formed heavy ink tips and resembled smiling eyes or UI upload arrows"
+    ],
+    "keywords": [
+      "true hemispherical round bottom",
+      "integrated left pouring lip",
+      "equal-height single-barb chemistry harpoon vapor arrows"
+    ]
+  }
+}

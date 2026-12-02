@@ -1,0 +1,30 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "flask-three-neck",
+    "three-neck-flask",
+    "round-bottom-flask",
+    "synthesis",
+    "organic-chemistry",
+    "glassware",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Three-neck round-bottom synthesis flask with a subtly horizontally compensated optical sphere body, balanced center and angled side ground-glass necks with rim lips, and a gentle liquid wave",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Disproportionately tall center neck paired with stubby undersized side necks"
+    ],
+    "keywords": [
+      "optically compensated round-bottom body",
+      "balanced three ground-glass necks",
+      "radial symmetric angled side necks",
+      "liquid meniscus wave"
+    ]
+  }
+}

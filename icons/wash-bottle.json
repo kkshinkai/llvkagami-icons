@@ -1,0 +1,29 @@
+{
+  "status": "stable",
+  "categories": [
+    "science"
+  ],
+  "tags": [
+    "wash-bottle",
+    "squeeze-bottle",
+    "rinse",
+    "solvent",
+    "water",
+    "chemistry",
+    "lab",
+    "science"
+  ],
+  "description": "Laboratory squeeze wash bottle with cylindrical rounded-shoulder body, screw cap, internal dip tube stopping clearly above the base, wavy liquid level, and long arched downward-pointing rinsing nozzle",
+  "notes": {
+    "approved": [],
+    "rejected": [
+      "Straight horizontal liquid line crossing the vertical dip tube like a cross, with the dip tube ending too close to the bottle bottom"
+    ],
+    "keywords": [
+      "cylindrical squeeze bottle",
+      "wavy liquid meniscus",
+      "dip tube with clear bottom gap",
+      "long arched downward rinsing spout"
+    ]
+  }
+}
