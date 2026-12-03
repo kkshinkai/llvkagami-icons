@@ -1,0 +1,10 @@
+/** Generated from icons/ by scripts/build-icons.ts; do not edit. */
+import { defineIcon } from '../create.js';
+import { iconNode } from '../nodes/info-square.js';
+import type { Icon } from '../types.js';
+
+export { iconNode };
+
+const InfoSquareIcon: Icon = /* @__PURE__ */ defineIcon("info-square", iconNode);
+
+export default InfoSquareIcon;

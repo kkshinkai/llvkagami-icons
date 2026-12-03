@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "exclamationmark",
+    "octagon",
+    "caution",
+    "danger",
+    "stop",
+    "critical",
+    "error",
+    "fill"
+  ]
+}

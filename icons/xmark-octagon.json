@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "xmark",
+    "octagon",
+    "error",
+    "stop",
+    "forbidden",
+    "critical",
+    "cancel",
+    "close"
+  ]
+}
