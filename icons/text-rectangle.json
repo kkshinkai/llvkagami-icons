@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "files"
+  ],
+  "tags": [
+    "text",
+    "rectangle",
+    "note",
+    "callout",
+    "card",
+    "caption",
+    "summary",
+    "box"
+  ]
+}
