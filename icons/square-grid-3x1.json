@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "square",
+    "grid",
+    "row",
+    "horizontal",
+    "layout",
+    "3x1"
+  ],
+  "description": "Grid of rounded squares arranged in three columns by one row"
+}

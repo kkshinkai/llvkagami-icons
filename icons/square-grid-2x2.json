@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "square",
+    "grid",
+    "matrix",
+    "tiles",
+    "apps",
+    "dashboard",
+    "layout",
+    "2x2"
+  ],
+  "description": "Grid of rounded squares arranged in two columns by two rows"
+}

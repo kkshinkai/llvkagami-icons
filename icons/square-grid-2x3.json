@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "square",
+    "grid",
+    "matrix",
+    "tiles",
+    "layout",
+    "2x3"
+  ],
+  "description": "Grid of rounded squares arranged in two columns by three rows"
+}

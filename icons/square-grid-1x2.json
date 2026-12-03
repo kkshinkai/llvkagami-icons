@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "square",
+    "grid",
+    "column",
+    "vertical",
+    "stack",
+    "layout",
+    "1x2"
+  ],
+  "description": "Grid of rounded squares arranged in one column by two rows"
+}
