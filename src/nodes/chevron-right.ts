@@ -5,7 +5,7 @@ export const iconNode: IconNode = [
   [
     "path",
     {
-      "d": "M9 6Q11.35 10.25 15.5 12Q11.35 13.75 9 18"
+      "d": "M9.25 6L15.25 12L9.25 18"
     }
   ]
 ];
