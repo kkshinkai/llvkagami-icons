@@ -51,10 +51,10 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 - **Paired objects and dual vs. double-headed arrows**: Join distinct side-by-side objects with `and` (`mortar-and-pestle`, `tray-and-arrow-down`). Separate parallel opposite arrows (`arrow-up-arrow-down`, `arrow-right-arrow-left`) from a single shaft with two heads (`arrow-up-and-down`, `arrow-left-and-right`).
 - **Standard corner badges omit `-dot`**: An unadorned corner notification dot uses `-badge` directly (`bell-badge`), never `-badge-dot`. `-badge-<modifier>` applies strictly to detachable corner badges where removing the symbol and restoring the cutout leaves an intact standalone icon (`bell-badge-plus`, `bell-badge-minus`). Never label intrinsic parts (page fold, chimney, sparkles, sound waves, centered emblems) as `badge`.
 - **Canonical slot order (inner to outer)**: `<content>-<subject/container>-<on/and ...>-<open>-<slash>-<badge-*>-<fill>`. `-fill` is always final (`checkmark-circle-fill`, `xmark-shield-fill`).
-- **Reserved and preserved roots**:
-  - Keep `file` (not `document`) for the folded-sheet root (`text-file`).
+- **Preserved sheet roots**:
+  - Keep `file` (not `document`) for the folded dog-ear sheet root (`file`, `text-file`).
+  - Keep `page` / `pages` for the clean rounded sheet and turning-page stack (`text-page`, `pages`).
   - Keep `receipt` for the serrated paper slip container (`text-receipt`, `dollar-sign-receipt`, `yen-sign-receipt`, `sterling-sign-receipt`, `euro-sign-receipt`).
-  - **Reserve `page`**: Do not occupy `page` yet; it is reserved for a separate future icon set.
 - **Currency signs use `*-sign`**: Name standalone currency glyphs `<currency>-sign` (`dollar-sign`, `euro-sign`, `bitcoin-sign`, `colon-currency-sign`).
 - **Directional arrows**:
   - Diagonals put vertical first: `arrow-up-left`, `arrow-down-right`.
@@ -68,7 +68,7 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 |---|---|---|
 | Styles & states | `fill`, `slash`, `badge`, `open` | `off` (`slash`), `badge-dot` (`badge`), `ring` (`waves-left-and-right`) |
 | Marks & symbols | `checkmark`, `xmark`, `plus`, `minus`, `sign`, `text` | `check`, `tick`, `x`, `close`, `cross` |
-| Containers | `circle`, `square`, `diamond`, `triangle`, `octagon`, `shield`, `file`, `receipt`, `tray` | `document` (`file`), `page` (reserved for a future icon family) |
+| Containers | `circle`, `square`, `diamond`, `triangle`, `octagon`, `shield`, `file`, `page`, `pages`, `receipt`, `tray` | `document` (`file`) |
 | Directions & motion | `up`, `down`, `left`, `right`, `clockwise`, `counterclockwise`, `uturn`, `turn`, `to-line`, `and` | `counter-clockwise`, `u-turn` |
 | Physical subjects | `arrow`, `bell`, `bookmark`, `calendar`, `folder`, `house`, `magnifyingglass`, `person`, `rocket`, `sparkles`, `tablecells`, `hand-thumbsup`, `hand-thumbsdown`, `building-classical-columns`, `wallet-bifold` | `search`, `home`, `user`, `doc`, `table`, `bank`, `thumbs-up`, `download`, `upload` |
 

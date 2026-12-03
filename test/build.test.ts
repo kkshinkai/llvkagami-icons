@@ -153,7 +153,10 @@ describe('build-icons', () => {
     expect(() => validateIconName('arrow-up-arrow-down')).not.toThrow();
     expect(() => validateIconName('arrow-right-arrow-left')).not.toThrow();
     expect(() => validateIconName('arrow-uturn-up-right-down')).not.toThrow();
+    expect(() => validateIconName('file')).not.toThrow();
     expect(() => validateIconName('text-file')).not.toThrow();
+    expect(() => validateIconName('text-page')).not.toThrow();
+    expect(() => validateIconName('pages')).not.toThrow();
     expect(() => validateIconName('text-receipt')).not.toThrow();
     expect(() => validateIconName('hand-thumbsup')).not.toThrow();
 
@@ -163,11 +166,12 @@ describe('build-icons', () => {
 
     // Content-before-container blocks reversed container-content names
     expect(() => validateIconName('file-text')).toThrow(/must precede container/);
+    expect(() => validateIconName('page-text')).toThrow(/must precede container/);
     expect(() => validateIconName('receipt-text')).toThrow(/must precede container/);
     expect(() => validateIconName('circle-checkmark')).toThrow(/must precede container/);
     expect(() => validateIconName('shield-xmark')).toThrow(/must precede container/);
 
-    // Banned synonyms, abstract UI actions, and reserved tokens
+    // Banned synonyms and abstract UI actions
     expect(() => validateIconName('bell-off')).toThrow(/slash/);
     expect(() => validateIconName('bell-ring')).toThrow(/waves-left-and-right/);
     expect(() => validateIconName('check')).toThrow(/checkmark/);
@@ -175,7 +179,6 @@ describe('build-icons', () => {
     expect(() => validateIconName('download')).toThrow(/abstract UI action/);
     expect(() => validateIconName('upload')).toThrow(/abstract UI action/);
     expect(() => validateIconName('delete')).toThrow(/abstract UI action/);
-    expect(() => validateIconName('text-page')).toThrow(/reserved/);
 
     // Tail slot order and badge rules
     expect(() => validateIconName('folder-fill-badge-plus')).toThrow(/final segment/);

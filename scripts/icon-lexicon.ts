@@ -34,14 +34,17 @@ export const ICON_LEXICON: IconLexicon = {
     'crucible',
     'cylinder',
     'dish',
+    'envelope',
     'evaporating',
     'flask',
     'folder',
     'funnel',
+    'gavel',
     'graduated',
     'hand',
     'house',
     'magnifyingglass',
+    'megaphone',
     'microscope',
     'mortar',
     'person',
@@ -83,6 +86,8 @@ export const ICON_LEXICON: IconLexicon = {
     'diamond',
     'file',
     'octagon',
+    'page',
+    'pages',
     'receipt',
     'shield',
     'square',
@@ -134,7 +139,7 @@ export const ICON_LEXICON: IconLexicon = {
     'uturn',
   ],
   connectors: ['and'],
-  badgeModifiers: ['minus', 'plus'],
+  badgeModifiers: ['minus', 'plus', 'shield'],
   statesAndStyles: ['badge', 'fill', 'open', 'slash'],
 } as const;
 
@@ -154,9 +159,7 @@ export const CONTENT_TOKENS: ReadonlySet<string> = new Set(ICON_LEXICON.contents
 export const CONTAINER_TOKENS: ReadonlySet<string> = new Set(ICON_LEXICON.containers);
 export const BADGE_MODIFIER_TOKENS: ReadonlySet<string> = new Set(ICON_LEXICON.badgeModifiers);
 
-export const RESERVED_TOKENS: Readonly<Record<string, string>> = {
-  page: '"page" is reserved for a separate future icon set',
-};
+export const RESERVED_TOKENS: Readonly<Record<string, string>> = {};
 
 export const BANNED_SYNONYM_TOKENS: Readonly<Record<string, string>> = {
   bank: 'building-classical-columns',
