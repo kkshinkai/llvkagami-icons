@@ -1,4 +1,4 @@
-export { createSvg, defineIcon } from './create.js';
+export { Icon, createSVG, defineIcon } from './create.js';
 export {
   DEFAULT_COLOR,
   DEFAULT_ICON_SIZE,
@@ -8,7 +8,7 @@ export {
   resolveStrokeWidth,
 } from './defaults.js';
 export type {
-  Icon,
+  IconConstructor,
   IconInstance,
   IconNode,
   IconOptions,

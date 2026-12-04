@@ -1039,6 +1039,18 @@ a:hover {
   font-size: inherit;
 }
 
+.prose pre.astro-code {
+  background: var(--site-surface) !important;
+}
+
+.astro-code span {
+  color: var(--shiki-light);
+}
+
+.dark .astro-code span {
+  color: var(--shiki-dark);
+}
+
 .site-note {
   margin: 16px 0;
   padding: 12px 15px;

@@ -44,13 +44,13 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 **Hard build-time enforcement**: `scripts/build-icons.ts` validates every icon name against the closed-world token registry in `scripts/icon-lexicon.ts` and the structural grammar rules below. Never invent unregistered tokens or work around validation errors — if a genuinely new physical object or modifier is needed, register it explicitly in `scripts/icon-lexicon.ts` so it is reviewed in the diff.
 
 ### Core Rules
-- **Closed lexicon and concrete visual forms**: Use only lowercase `kebab-case` tokens registered in `scripts/icon-lexicon.ts`. Name concrete visual forms, never abstract UI actions (`magnifyingglass`, not `search`; `house`, not `home`; `person`, not `user`; `tablecells`, not `table`; `tray-and-arrow-down`, not `download`). Put functional/domain synonyms in `tags`.
+- **Closed lexicon and concrete visual forms**: Use only lowercase `kebab-case` tokens registered in `scripts/icon-lexicon.ts`, separating every English word faithfully with `-` (never fusing multi-word terms). Name concrete visual forms, never abstract UI actions (`magnifying-glass`, not `search`; `house`, not `home`; `person`, not `user`; `table-cells`, not `table`; `tray-and-arrow-down`, not `download`). Put functional/domain synonyms in `tags`.
 - **No permanent name-stability guarantee**: Even in stable releases, prefer clean, consistent renames over keeping legacy aliases or awkward historical names.
-- **Inner content before container (`<content>-<container>`)**: What sits inside comes before the carrier (`text-file`, `text-receipt`, `checkmark-circle`, `xmark-shield-fill`). Reversed names (`file-text`, `receipt-text`, `circle-checkmark`) are rejected by `scripts/build-icons.ts`.
+- **Inner content before container (`<content>-<container>`)**: What sits inside comes before the carrier (`text-file`, `text-receipt`, `checkmark-circle`, `x-mark-shield-fill`). Reversed names (`file-text`, `receipt-text`, `circle-checkmark`) are rejected by `scripts/build-icons.ts`.
 - **Root noun before subtype or state (`<subject>-<subtype>`, `<subject>-<state>`)**: Structural sub-types and states follow the base object (`flask-conical`, `condenser-coil`, `funnel-separatory`, `wallet-bifold`, `building-classical-columns`, `folder-open`, `bell-slash`). Standalone natural compound nouns keep natural English order (`evaporating-dish`, `graduated-cylinder`, `wash-bottle`, `crucible-tongs`, `test-tube`).
 - **Paired objects and dual vs. double-headed arrows**: Join distinct side-by-side objects with `and` (`mortar-and-pestle`, `tray-and-arrow-down`). Separate parallel opposite arrows (`arrow-up-arrow-down`, `arrow-right-arrow-left`) from a single shaft with two heads (`arrow-up-and-down`, `arrow-left-and-right`).
 - **Standard corner badges omit `-dot`**: An unadorned corner notification dot uses `-badge` directly (`bell-badge`), never `-badge-dot`. `-badge-<modifier>` applies strictly to detachable corner badges where removing the symbol and restoring the cutout leaves an intact standalone icon (`bell-badge-plus`, `bell-badge-minus`). Never label intrinsic parts (page fold, chimney, sparkles, sound waves, centered emblems) as `badge`.
-- **Canonical slot order (inner to outer)**: `<content>-<subject/container>-<on/and ...>-<open>-<slash>-<badge-*>-<fill>`. `-fill` is always final (`checkmark-circle-fill`, `xmark-shield-fill`).
+- **Canonical slot order (inner to outer)**: `<content>-<subject/container>-<on/and ...>-<open>-<slash>-<badge-*>-<fill>`. `-fill` is always final (`checkmark-circle-fill`, `x-mark-shield-fill`).
 - **Preserved sheet roots**:
   - Keep `file` (not `document`) for the folded dog-ear sheet root (`file`, `text-file`).
   - Keep `page` / `pages` for the clean rounded sheet and turning-page stack (`text-page`, `pages`).
@@ -59,7 +59,7 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 - **Directional arrows**:
   - Diagonals put vertical first: `arrow-up-left`, `arrow-down-right`.
   - Right-angle turns follow travel order `<from>-<to>`: `arrow-turn-down-left`.
-  - U-turns spell all three segments `<entry>-<bend>-<exit>` across all 8 orientations: `arrow-uturn-right-up-left`, `arrow-uturn-down-left-up`.
+  - U-turns spell all three segments `<entry>-<bend>-<exit>` across all 8 orientations: `arrow-u-turn-right-up-left`, `arrow-u-turn-down-left-up`.
   - Boundary arrows use `arrow-<direction>-to-line`.
 
 ### Canonical Vocabulary Summary (Authoritative List: `scripts/icon-lexicon.ts`)
@@ -67,10 +67,10 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 | Group | Canonical tokens | Do not use |
 |---|---|---|
 | Styles & states | `fill`, `slash`, `badge`, `open` | `off` (`slash`), `badge-dot` (`badge`), `ring` (`waves-left-and-right`) |
-| Marks & symbols | `checkmark`, `xmark`, `plus`, `minus`, `sign`, `text` | `check`, `tick`, `x`, `close`, `cross` |
+| Marks & symbols | `checkmark`, `x-mark`, `exclamation-mark`, `question-mark`, `plus`, `minus`, `sign`, `text` | `check`, `tick`, `close`, `cross` |
 | Containers | `circle`, `square`, `diamond`, `triangle`, `octagon`, `shield`, `file`, `page`, `pages`, `receipt`, `tray` | `document` (`file`) |
-| Directions & motion | `up`, `down`, `left`, `right`, `clockwise`, `counterclockwise`, `uturn`, `turn`, `to-line`, `and` | `counter-clockwise`, `u-turn` |
-| Physical subjects | `arrow`, `bell`, `bookmark`, `calendar`, `folder`, `house`, `magnifyingglass`, `person`, `rocket`, `sparkles`, `tablecells`, `hand-thumbsup`, `hand-thumbsdown`, `building-classical-columns`, `wallet-bifold` | `search`, `home`, `user`, `doc`, `table`, `bank`, `thumbs-up`, `download`, `upload` |
+| Directions & motion | `up`, `down`, `left`, `right`, `clockwise`, `counterclockwise`, `u-turn`, `turn`, `to-line`, `and` | `counter-clockwise` |
+| Physical subjects | `arrow`, `bell`, `bookmark`, `calendar`, `folder`, `house`, `magnifying-glass`, `person`, `rocket`, `sparkles`, `table-cells`, `hand-thumbs-up`, `hand-thumbs-down`, `building-classical-columns`, `wallet-bifold` | `search`, `home`, `user`, `doc`, `bank`, `download`, `upload` |
 
 ---
 
@@ -79,15 +79,15 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 ### 1. Aesthetic Voice & Five Design Principles
 
 Three qualities define the library's voice:
-- **Living, nuanced curvature**: Prefer organic, calligraphic curves over mechanical circles or blunt pestle ends (`hand-thumbsup`, `dollar-sign`, `sterling-sign`, `bell`). Remember that *nuanced* is not *timid* — calligraphic waves need bold, confident sweeps.
+- **Living, nuanced curvature**: Prefer organic, calligraphic curves over mechanical circles or blunt pestle ends (`hand-thumbs-up`, `dollar-sign`, `sterling-sign`, `bell`). Remember that *nuanced* is not *timid* — calligraphic waves need bold, confident sweeps.
 - **Deliberate sharpness amidst curves**: Taut curves meeting crisp outward points, clean right angles, or restrained structural overhangs (`arrow-right`, `house`, `bookmark`, `sparkles`, `rocket`, `shield`).
-- **Slender, pared-back poise**: Favor lean, airy silhouettes with generous negative space over squat or boxy forms (`person`, `text-file`, `bell`, `hand-thumbsup`, `shield`).
+- **Slender, pared-back poise**: Favor lean, airy silhouettes with generous negative space over squat or boxy forms (`person`, `text-file`, `bell`, `hand-thumbs-up`, `shield`).
 
 Apply that voice under five firm rules:
-1. **Identity and instant clarity come first**: Every icon must read unmistakably as itself within 0.1 seconds. Never distort a symbol's defining proportion or crossbar position just to force slenderness (`florin-sign` must read as `ƒ`, not a narrow `f`), and choose plain geometry when tight controls leave no room for stylization (`checkmark`, `xmark`, `tablecells`, `magnifyingglass`).
+1. **Identity and instant clarity come first**: Every icon must read unmistakably as itself within 0.1 seconds. Never distort a symbol's defining proportion or crossbar position just to force slenderness (`florin-sign` must read as `ƒ`, not a narrow `f`), and choose plain geometry when tight controls leave no room for stylization (`checkmark`, `x-mark`, `table-cells`, `magnifying-glass`).
 2. **Smooth, curvature-continuous curves**: Never shrink cubic handles below `0.55` to fake sharpness (causes a bent-wire saddle and apex fold), and never splice a straight `H` directly into a single-cubic bowl (causes a visible G1 weld seam). For `P`/`B`-style bowls, keep clean horizontal shoulders (including `B`'s symmetric waist) and use two-segment G2-continuous curves via `scripts/curve-tools.py` — see [references/curve-geometry.md](references/curve-geometry.md).
 3. **Optical balance over mechanical symmetry**: Compensate acute notches (`bookmark`) with a subtle inward bow (`~0.2 .. 0.4` units) to prevent ink-pooling illusion, and center asymmetric icons by visual mass rather than raw bounding boxes.
-4. **Physical plausibility and selective breathing gaps**: Ground shapes in real structure (`rocket`, `hand-thumbsup`, `house`), avoid stray overshoots, and open short breathing gaps only where converging strokes would clot (`folder`, `person-2`).
+4. **Physical plausibility and selective breathing gaps**: Ground shapes in real structure (`rocket`, `hand-thumbs-up`, `house`), avoid stray overshoots, and open short breathing gaps only where converging strokes would clot (`folder`, `person-2`).
 5. **Pure physical form on currency-neutral objects**: Never stamp `$`, `€`, `¥`, `£`, or any other currency glyph onto currency-neutral financial objects (`coin`, `coins`, `banknote`, `wallet-bifold`, `building-classical-columns`, `text-receipt`). When a currency-specific variant is needed, name it explicitly with `<currency>-sign-<container>` (`dollar-sign-receipt`, `euro-sign-receipt`).
 
 ### 2. Canvas, Keylines, Spacing, and Fills
@@ -97,16 +97,16 @@ All icons use a `24 × 24` canvas with centered `stroke-width="1.5"` (`0.75` uni
 - **Margins & density**: Visible ink stays inside `2 .. 22` (centerlines `2.75 .. 21.25`); regular live area `18 .. 18.5`; airy ink coverage `~14% .. 21%`.
 - **Keyline centerlines**:
   - Circle `16.5 .. 17` (`r = 8.25 .. 8.5`); Square `14.5 .. 15` (`rx = 1.5 .. 1.75`).
-  - Landscape frame `16.5 × 13.5` (`tablecells`, `folder`); Portrait frame `11.5 × 16` to `13.5 × 16.5` (`text-file`, `shield`).
+  - Landscape frame `16.5 × 13.5` (`table-cells`, `folder`); Portrait frame `11.5 × 16` to `13.5 × 16.5` (`text-file`, `shield`).
   - Pointed/tapered peaks may extend to `y = 3.5 .. 20.5`; flat frames stay in `y = 4 .. 20`; minimal controls span `11 .. 14.5`.
 - **Clearance & knockouts**:
   - Keep adjacent strokes ≥ `1.5` visible white air (centerline ≥ `3`, hard floor `2.5`).
   - Corner `-badge-*` and diagonal `-slash` (`4,4 -> 20,20`) knockouts leave **`1.8 .. 2.0` visible air** (centerline `3.3 .. 3.5`); `-slash` opens the gap on the upper-right side and trims curves mathematically (de Casteljau).
-  - Layered overlaps (`person-2`, `hand-thumbsup-hand-thumbsdown`) keep the foreground intact and trim the background by `~1.25 .. 1.4` visible air.
+  - Layered overlaps (`person-2`, `hand-thumbs-up-hand-thumbs-down`) keep the foreground intact and trim the background by `~1.25 .. 1.4` visible air.
 - **Corners & `-fill` variants**:
   - Radii: outer frames `1.5 .. 1.75`, inner parts `1 .. 1.25`, concentric `max(0, outerRadius - gap)`.
   - Outline icons use `stroke="currentColor" fill="none"` (only small `2 .. 2.5` dots may use solid `fill`).
-  - Inverted `-fill` variants (`checkmark-circle-fill`, `xmark-shield-fill`) use a single compound `<path fill="currentColor" stroke="none" fill-rule="evenodd" ... />` matching the outline sibling's outer visual edge (`outline + 0.75`) with a `~1.5`-wide rounded inner punch-out.
+  - Inverted `-fill` variants (`checkmark-circle-fill`, `x-mark-shield-fill`) use a single compound `<path fill="currentColor" stroke="none" fill-rule="evenodd" ... />` matching the outline sibling's outer visual edge (`outline + 0.75`) with a `~1.5`-wide rounded inner punch-out.
 
 ### 3. SVG Source Constraints (Enforced by `scripts/build-icons.ts`)
 

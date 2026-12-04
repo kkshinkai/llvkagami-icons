@@ -1,10 +1,10 @@
 /** Generated from icons/ by scripts/build-icons.ts; do not edit. */
 import { defineIcon } from '../create.js';
 import { iconNode } from '../nodes/test-tube.js';
-import type { Icon } from '../types.js';
+import type { IconConstructor } from '../types.js';
 
 export { iconNode };
 
-const TestTubeIcon: Icon = /* @__PURE__ */ defineIcon("test-tube", iconNode);
+const TestTubeIcon: IconConstructor = /* @__PURE__ */ defineIcon("test-tube", iconNode);
 
 export default TestTubeIcon;

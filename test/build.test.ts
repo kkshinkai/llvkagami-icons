@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   buildIcons,
   parseIconMetadata,
-  parseIconSvg,
+  parseIconSVG,
   validateIconName,
 } from '../scripts/build-icons.js';
 
@@ -35,14 +35,14 @@ afterEach(() => {
 
 describe('build-icons', () => {
   it('parses valid flat SVG primitives', () => {
-    const nodes = parseIconSvg(validSvg, 'circle.svg');
+    const nodes = parseIconSVG(validSvg, 'circle.svg');
     expect(nodes).toEqual([['circle', { cx: '12', cy: '12', r: '10' }]]);
 
     const cutoutSvg = validSvg.replace(
       '<circle cx="12" cy="12" r="10" />',
       '<path d="M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3ZM9 12L11 14L15 10" fill="currentColor" stroke="none" fill-rule="evenodd" />',
     );
-    expect(parseIconSvg(cutoutSvg, 'cutout.svg')).toEqual([
+    expect(parseIconSVG(cutoutSvg, 'cutout.svg')).toEqual([
       [
         'path',
         {
@@ -57,10 +57,10 @@ describe('build-icons', () => {
 
   it('rejects nested groups and inline styles', () => {
     const withGroup = validSvg.replace('<circle cx="12" cy="12" r="10" />', '<g><circle cx="12" cy="12" r="10" /></g>');
-    expect(() => parseIconSvg(withGroup, 'bad.svg')).toThrow(/flat SVG primitives/);
+    expect(() => parseIconSVG(withGroup, 'bad.svg')).toThrow(/flat SVG primitives/);
 
     const withStyle = validSvg.replace('<circle cx="12" cy="12" r="10" />', '<circle cx="12" cy="12" r="10" style="fill:red" />');
-    expect(() => parseIconSvg(withStyle, 'bad.svg')).toThrow(/inline style/);
+    expect(() => parseIconSVG(withStyle, 'bad.svg')).toThrow(/inline style/);
   });
 
   it('validates metadata status, categories, and optional review notes', () => {
@@ -152,13 +152,13 @@ describe('build-icons', () => {
     expect(() => validateIconName('arrow-up-and-down')).not.toThrow();
     expect(() => validateIconName('arrow-up-arrow-down')).not.toThrow();
     expect(() => validateIconName('arrow-right-arrow-left')).not.toThrow();
-    expect(() => validateIconName('arrow-uturn-up-right-down')).not.toThrow();
+    expect(() => validateIconName('arrow-u-turn-up-right-down')).not.toThrow();
     expect(() => validateIconName('file')).not.toThrow();
     expect(() => validateIconName('text-file')).not.toThrow();
     expect(() => validateIconName('text-page')).not.toThrow();
     expect(() => validateIconName('pages')).not.toThrow();
     expect(() => validateIconName('text-receipt')).not.toThrow();
-    expect(() => validateIconName('hand-thumbsup')).not.toThrow();
+    expect(() => validateIconName('hand-thumbs-up')).not.toThrow();
 
     // Closed lexicon blocks unregistered tokens
     expect(() => validateIconName('foo-bar')).toThrow(/icon-lexicon/);
@@ -169,7 +169,7 @@ describe('build-icons', () => {
     expect(() => validateIconName('page-text')).toThrow(/must precede container/);
     expect(() => validateIconName('receipt-text')).toThrow(/must precede container/);
     expect(() => validateIconName('circle-checkmark')).toThrow(/must precede container/);
-    expect(() => validateIconName('shield-xmark')).toThrow(/must precede container/);
+    expect(() => validateIconName('shield-x-mark')).toThrow(/must precede container/);
 
     // Banned synonyms and abstract UI actions
     expect(() => validateIconName('bell-off')).toThrow(/slash/);
@@ -187,7 +187,7 @@ describe('build-icons', () => {
     expect(() => validateIconName('bell-badge-dot')).toThrow(/dot/);
 
     // Compound subject integrity
-    expect(() => validateIconName('thumbsup')).toThrow(/preceded by "hand"/);
+    expect(() => validateIconName('thumbs-up')).toThrow(/hand-thumbs-up/);
 
     // Arrow grammar
     expect(() => validateIconName('arrow-down-up')).toThrow(/ambiguous opposite arrow/);
@@ -196,6 +196,6 @@ describe('build-icons', () => {
     expect(() => validateIconName('arrow-down-and-up')).toThrow(/non-canonical double-headed arrow/);
     expect(() => validateIconName('arrow-left-up')).toThrow(/vertical before horizontal/);
     expect(() => validateIconName('arrow-turn-up-down')).toThrow(/perpendicular/);
-    expect(() => validateIconName('arrow-uturn-up-right-left')).toThrow(/entry and exit are opposite/);
+    expect(() => validateIconName('arrow-u-turn-up-right-left')).toThrow(/entry and exit are opposite/);
   });
 });

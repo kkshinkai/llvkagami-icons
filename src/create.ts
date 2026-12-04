@@ -5,7 +5,7 @@ import {
   SVG_NS,
   resolveStrokeWidth,
 } from './defaults.js';
-import type { Icon, IconInstance, IconNode, IconOptions } from './types.js';
+import type { IconConstructor, IconInstance, IconNode, IconOptions } from './types.js';
 
 export function resolveDocument(parent?: ParentNode | null, explicit?: Document): Document {
   if (explicit) return explicit;
@@ -23,7 +23,7 @@ export function resolveDocument(parent?: ParentNode | null, explicit?: Document)
   throw new Error('Cannot create an SVG icon without a parent node or Document.');
 }
 
-export function populateSvgPrimitives(doc: Document, svg: SVGSVGElement, nodes: IconNode): void {
+export function populateSVGPrimitives(doc: Document, svg: SVGSVGElement, nodes: IconNode): void {
   svg.replaceChildren();
   for (const [tag, attrs] of nodes) {
     const child = doc.createElementNS(SVG_NS, tag);
@@ -34,7 +34,7 @@ export function populateSvgPrimitives(doc: Document, svg: SVGSVGElement, nodes: 
   }
 }
 
-export function buildSvgElement(
+export function buildSVGElement(
   doc: Document,
   nodes: IconNode,
   options: IconOptions = {},
@@ -81,42 +81,51 @@ export function buildSvgElement(
     svg.setAttribute('aria-hidden', 'true');
   }
 
-  populateSvgPrimitives(doc, svg, nodes);
+  populateSVGPrimitives(doc, svg, nodes);
   return svg;
 }
 
 /** Create a standalone `<svg>` element from raw `IconNode` primitives. */
-export function createSvg(nodes: IconNode, options: IconOptions = {}): SVGSVGElement {
+export function createSVG(nodes: IconNode, options: IconOptions = {}): SVGSVGElement {
   const doc = resolveDocument(null, options.document);
-  return buildSvgElement(doc, nodes, options);
+  return buildSVGElement(doc, nodes, options);
 }
 
-/** Define an immutable icon object supporting `toElement(options)` and `create(parent, options)`. */
-export function defineIcon(name: string, nodes: IconNode): Icon {
-  return Object.freeze({
-    name,
-    nodes,
-    toElement(options: IconOptions = {}): SVGSVGElement {
+/** Base class for mounted DOM icon instances. */
+export class Icon implements IconInstance {
+  readonly element: SVGSVGElement;
+  #disposed = false;
+
+  constructor(parent: ParentNode, nodes: IconNode, options: IconOptions = {}) {
+    const doc = resolveDocument(parent, options.document);
+    this.element = buildSVGElement(doc, nodes, options);
+    parent.appendChild(this.element);
+  }
+
+  dispose(): void {
+    if (this.#disposed) return;
+    this.#disposed = true;
+    this.element.remove();
+  }
+
+  [Symbol.dispose](): void {
+    this.dispose();
+  }
+}
+
+/** Define an icon class supporting `new XxxIcon(parent, options)` and `XxxIcon.toElement(options)`. */
+export function defineIcon(id: string, nodes: IconNode): IconConstructor {
+  return class extends Icon {
+    static readonly id = id;
+    static readonly nodes = nodes;
+
+    static toElement(options: IconOptions = {}): SVGSVGElement {
       const doc = resolveDocument(null, options.document);
-      return buildSvgElement(doc, nodes, options);
-    },
-    create(parent: ParentNode, options: IconOptions = {}): IconInstance {
-      const doc = resolveDocument(parent, options.document);
-      const element = buildSvgElement(doc, nodes, options);
-      parent.appendChild(element);
+      return buildSVGElement(doc, nodes, options);
+    }
 
-      let disposed = false;
-      const dispose = () => {
-        if (disposed) return;
-        disposed = true;
-        element.remove();
-      };
-
-      return {
-        element,
-        dispose,
-        [Symbol.dispose]: dispose,
-      };
-    },
-  });
+    constructor(parent: ParentNode, options: IconOptions = {}) {
+      super(parent, nodes, options);
+    }
+  };
 }

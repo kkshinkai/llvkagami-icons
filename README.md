@@ -1,46 +1,46 @@
 # `@llvkagami/icons`
 
-Independent icon library providing native DOM bindings and React components from a single package with zero runtime dependencies.
+Independent SVG icon library for the DOM and React from a single package with zero runtime dependencies.
 
 ## Install
 
 ```bash
-pnpm add @llvkagami/icons
+npm install @llvkagami/icons@alpha
+```
+
+## DOM
+
+```ts
+import { MagnifyingGlassIcon } from '@llvkagami/icons';
+import { DynamicIcon } from '@llvkagami/icons/dynamic';
+
+// Mounted into a parent with dispose()
+const icon = new MagnifyingGlassIcon(container, { size: 16 });
+icon.dispose();
+
+// Detached <svg>
+const svg = MagnifyingGlassIcon.toElement({ size: 16 });
+
+// On-demand dynamic loading
+const dynamic = new DynamicIcon(container, 'magnifying-glass', { size: 16 });
+await dynamic.setName('checkmark');
+dynamic.dispose();
 ```
 
 ## React
 
 ```tsx
-import { IconProvider, MagnifyingglassIcon } from '@llvkagami/icons/react';
+import { IconProvider, MagnifyingGlassIcon } from '@llvkagami/icons/react';
 import { DynamicIcon } from '@llvkagami/icons/react/dynamic';
 
 export function Example() {
   return (
-    <IconProvider size={18} strokeWidth={2}>
-      <MagnifyingglassIcon />
+    <IconProvider size={18} strokeWidth={1.5}>
+      <MagnifyingGlassIcon />
       <DynamicIcon name="checkmark" />
     </IconProvider>
   );
 }
-```
-
-## Native DOM
-
-```ts
-import { MagnifyingglassIcon } from '@llvkagami/icons';
-import { DynamicIcon } from '@llvkagami/icons/dynamic';
-
-// Detached <svg>
-const svg = MagnifyingglassIcon.toElement({ size: 16 });
-
-// Mounted into a parent with dispose()
-const icon = MagnifyingglassIcon.create(container, { size: 16 });
-icon.dispose();
-
-// On-demand dynamic loading
-const dynamic = DynamicIcon.create(container, 'magnifyingglass', { size: 16 });
-await dynamic.setName('checkmark');
-dynamic.dispose();
 ```
 
 ## Naming Policy

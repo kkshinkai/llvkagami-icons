@@ -51,7 +51,7 @@ const RESERVED_EXPORTS = new Set([
   'DynamicIcon',
   'IconProvider',
   'IconContext',
-  'createSvg',
+  'createSVG',
   'defineIcon',
   'createReactIcon',
   'useIconContext',
@@ -96,7 +96,7 @@ export function toExportName(name: string): string {
   return `${pascal}Icon`;
 }
 
-export function parseIconSvg(source: string, file: string): IconNode {
+export function parseIconSVG(source: string, file: string): IconNode {
   const svg = parseSync(source, { camelcase: true });
   if (svg.name !== 'svg' || svg.attributes.viewBox !== ROOT_ATTRIBUTES.viewBox) {
     throw new Error(`${file}: expected an <svg> with viewBox="0 0 24 24"`);
@@ -287,14 +287,14 @@ function validateArrowGrammar(name: string, tokens: readonly string[]): void {
     }
   }
 
-  if (core[1] === 'uturn') {
+  if (core[1] === 'u' && core[2] === 'turn') {
     if (
-      core.length !== 5 ||
-      !isOppositeCardinal(core[2], core[4]) ||
-      !isPerpendicularCardinal(core[2], core[3])
+      core.length !== 6 ||
+      !isOppositeCardinal(core[3], core[5]) ||
+      !isPerpendicularCardinal(core[3], core[4])
     ) {
       throw new Error(
-        `${name}.svg: "arrow-uturn" must use <entry>-<bend>-<exit> where entry and exit are opposite and bend is perpendicular`,
+        `${name}.svg: "arrow-u-turn" must use <entry>-<bend>-<exit> where entry and exit are opposite and bend is perpendicular`,
       );
     }
   }
@@ -376,7 +376,7 @@ export function validateIconName(name: string): void {
   if (fillIndex !== -1 && fillIndex !== tokens.length - 1) {
     throw new Error(`${name}.svg: "fill" must always be the final segment`);
   }
-  const slashIndex = tokens.indexOf('slash');
+  const slashIndex = tokens.findIndex((token, index) => token === 'slash' && tokens[index - 1] !== 'forward');
   if (slashIndex === 0) {
     throw new Error(`${name}.svg: "slash" must follow a subject`);
   }
@@ -405,8 +405,10 @@ export function validateIconName(name: string): void {
 
   // 7. Enforce compound subject integrity.
   for (let i = 0; i < tokens.length; i += 1) {
-    if ((tokens[i] === 'thumbsup' || tokens[i] === 'thumbsdown') && tokens[i - 1] !== 'hand') {
-      throw new Error(`${name}.svg: "${tokens[i]}" must be preceded by "hand"`);
+    if (tokens[i] === 'thumbs') {
+      if (tokens[i - 1] !== 'hand' || (tokens[i + 1] !== 'up' && tokens[i + 1] !== 'down')) {
+        throw new Error(`${name}.svg: "thumbs" must be written as "hand-thumbs-up" or "hand-thumbs-down"`);
+      }
     }
   }
 
@@ -446,7 +448,7 @@ export function readIconSources(iconsDirectory: string): ParsedIconRecord[] {
     }
     seenExports.add(exportName);
 
-    const nodes = parseIconSvg(readFileSync(join(iconsDirectory, svgFile), 'utf8'), svgFile);
+    const nodes = parseIconSVG(readFileSync(join(iconsDirectory, svgFile), 'utf8'), svgFile);
     const metadata = parseIconMetadata(
       readFileSync(join(iconsDirectory, jsonFile), 'utf8'),
       jsonFile,
@@ -493,7 +495,7 @@ export function buildIcons(packageRoot: string, check = false): BuildIconsResult
 
     output.set(
       `icons/${name}.ts`,
-      `${GENERATED_HEADER}import { defineIcon } from '../create.js';\nimport { iconNode } from '../nodes/${name}.js';\nimport type { Icon } from '../types.js';\n\nexport { iconNode };\n\nconst ${exportName}: Icon = /* @__PURE__ */ defineIcon(${JSON.stringify(name)}, iconNode);\n\nexport default ${exportName};\n`,
+      `${GENERATED_HEADER}import { defineIcon } from '../create.js';\nimport { iconNode } from '../nodes/${name}.js';\nimport type { IconConstructor } from '../types.js';\n\nexport { iconNode };\n\nconst ${exportName}: IconConstructor = /* @__PURE__ */ defineIcon(${JSON.stringify(name)}, iconNode);\n\nexport default ${exportName};\n`,
     );
     domIconExports.push(`export { default as ${exportName} } from './${name}.js';`);
 

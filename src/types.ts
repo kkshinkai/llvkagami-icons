@@ -20,7 +20,7 @@ export interface IconOptions {
   size?: number | string;
   /** Stroke color. Defaults to 'currentColor'. */
   color?: string;
-  /** Stroke width in viewBox units, or in CSS px when `absoluteStrokeWidth` is true. Defaults to 2. */
+  /** Stroke width in viewBox units, or in CSS px when `absoluteStrokeWidth` is true. Defaults to 1.5. */
   strokeWidth?: number | string;
   /** Keep visual stroke width constant regardless of rendered size. */
   absoluteStrokeWidth?: boolean;
@@ -41,11 +41,11 @@ export interface IconInstance {
   [Symbol.dispose](): void;
 }
 
-export interface Icon {
-  readonly name: string;
+export interface IconConstructor {
+  readonly id: string;
   readonly nodes: IconNode;
   /** Create a detached `<svg>` element for this icon. */
   toElement(options?: IconOptions): SVGSVGElement;
-  /** Create an `<svg>` element, mount it into `parent`, and return a disposable handle. */
-  create(parent: ParentNode, options?: IconOptions): IconInstance;
+  /** Create an `<svg>` element and mount it into `parent`. */
+  new (parent: ParentNode, options?: IconOptions): IconInstance;
 }

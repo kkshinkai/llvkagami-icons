@@ -1,10 +1,10 @@
 /** Generated from icons/ by scripts/build-icons.ts; do not edit. */
 import { defineIcon } from '../create.js';
 import { iconNode } from '../nodes/hryvnia-sign.js';
-import type { Icon } from '../types.js';
+import type { IconConstructor } from '../types.js';
 
 export { iconNode };
 
-const HryvniaSignIcon: Icon = /* @__PURE__ */ defineIcon("hryvnia-sign", iconNode);
+const HryvniaSignIcon: IconConstructor = /* @__PURE__ */ defineIcon("hryvnia-sign", iconNode);
 
 export default HryvniaSignIcon;

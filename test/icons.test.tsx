@@ -2,7 +2,7 @@ import { act, createRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createSvg, defineIcon, type IconNode } from '../src/index.js';
+import { Icon, createSVG, defineIcon, type IconNode } from '../src/index.js';
 import { IconProvider, createReactIcon } from '../src/react/index.js';
 
 const dotNodes: IconNode = [['circle', { cx: '12', cy: '12', r: '6' }]];
@@ -25,7 +25,7 @@ vi.mock('../src/dynamic/imports.js', () => ({
   iconNames: ['dot', 'bar'] as const,
 }));
 
-const { DynamicIcon: NativeDynamicIcon } = await import('../src/dynamic/index.js');
+const { DynamicIcon } = await import('../src/dynamic/index.js');
 const { clearIconNodeCache, getCachedIconNode } = await import('../src/dynamic/loader.js');
 const { DynamicIcon: ReactDynamicIcon } = await import('../src/react/dynamic/index.js');
 
@@ -38,8 +38,9 @@ beforeEach(() => {
   clearIconNodeCache();
 });
 
-describe('native DOM icons', () => {
-  it('creates a detached SVG with toElement(options)', () => {
+describe('DOM icons', () => {
+  it('creates a detached SVG with toElement(options) and exposes static id', () => {
+    expect(DotIcon.id).toBe('dot');
     const svg = DotIcon.toElement({
       size: 16,
       strokeWidth: 2,
@@ -56,14 +57,16 @@ describe('native DOM icons', () => {
     expect(svg.hasAttribute('aria-hidden')).toBe(false);
   });
 
-  it('mounts with create(parent, options) and cleans up idempotently via dispose()', () => {
+  it('mounts with new XxxIcon(parent, options) and cleans up idempotently via dispose()', () => {
     const host = document.createElement('div');
-    const instance = BarIcon.create(host, {
+    const instance = new BarIcon(host, {
       size: 18,
       strokeWidth: 1.5,
       className: 'bar-glyph',
     });
 
+    expect(instance).toBeInstanceOf(Icon);
+    expect(instance).toBeInstanceOf(BarIcon);
     expect(host.firstElementChild).toBe(instance.element);
     expect(instance.element.getAttribute('width')).toBe('18');
     expect(instance.element.getAttribute('stroke-width')).toBe('1.5');
@@ -76,31 +79,31 @@ describe('native DOM icons', () => {
     expect(() => instance.dispose()).not.toThrow();
   });
 
-  it('supports Symbol.dispose and raw createSvg helper', () => {
+  it('supports Symbol.dispose and raw createSVG helper', () => {
     const host = document.createElement('div');
-    const instance = DotIcon.create(host);
+    const instance = new DotIcon(host);
     expect(host.contains(instance.element)).toBe(true);
     instance[Symbol.dispose]();
     expect(host.contains(instance.element)).toBe(false);
 
-    const raw = createSvg(dotNodes, { size: 20 });
+    const raw = createSVG(dotNodes, { size: 20 });
     expect(raw.getAttribute('width')).toBe('20');
 
     const cutoutNodes: IconNode = [
       ['path', { d: 'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3Z', fill: 'currentColor', stroke: 'none', fillRule: 'evenodd' }],
     ];
-    const cutoutSvg = createSvg(cutoutNodes, { size: 24 });
-    expect(cutoutSvg.firstElementChild?.getAttribute('fill-rule')).toBe('evenodd');
+    const cutoutSVG = createSVG(cutoutNodes, { size: 24 });
+    expect(cutoutSVG.firstElementChild?.getAttribute('fill-rule')).toBe('evenodd');
     const ReactCutout = createReactIcon('cutout', cutoutNodes);
     expect(renderToStaticMarkup(<ReactCutout />)).toContain('fill-rule="evenodd"');
   });
 });
 
-describe('native DynamicIcon', () => {
+describe('DynamicIcon', () => {
   it('loads detached SVG via DynamicIcon.toElement and caches subsequent loads', async () => {
     const name = 'bar' as never;
     expect(getCachedIconNode(name)).toBeUndefined();
-    const svg = await NativeDynamicIcon.toElement(name, { size: 20 });
+    const svg = await DynamicIcon.toElement(name, { size: 20 });
     expect(svg.getAttribute('width')).toBe('20');
     expect(svg.children.length).toBe(2);
     expect(getCachedIconNode(name)).toBeDefined();
@@ -108,11 +111,12 @@ describe('native DynamicIcon', () => {
 
   it('preserves DOM sibling order with synchronous placeholder, supports setName, and respects dispose', async () => {
     const host = document.createElement('div');
-    const instance = NativeDynamicIcon.create(host, 'bar' as never, { size: 16 });
+    const instance = new DynamicIcon(host, 'bar' as never, { size: 16 });
     const label = document.createElement('span');
     label.textContent = 'Label';
     host.appendChild(label);
 
+    expect(instance).toBeInstanceOf(DynamicIcon);
     expect(host.children[0]).toBe(instance.element);
     expect(host.children[1]).toBe(label);
 
@@ -130,7 +134,7 @@ describe('native DynamicIcon', () => {
 
   it('aborts pending population if disposed before async load completes', async () => {
     const host = document.createElement('div');
-    const instance = NativeDynamicIcon.create(host, 'dot' as never);
+    const instance = new DynamicIcon(host, 'dot' as never);
     instance.dispose();
     await instance.ready;
     expect(host.contains(instance.element)).toBe(false);
@@ -138,7 +142,7 @@ describe('native DynamicIcon', () => {
   });
 
   it('rejects unknown icon names cleanly', async () => {
-    await expect(NativeDynamicIcon.toElement('nonexistent' as never)).rejects.toThrow(
+    await expect(DynamicIcon.toElement('nonexistent' as never)).rejects.toThrow(
       /Unknown icon name/,
     );
   });

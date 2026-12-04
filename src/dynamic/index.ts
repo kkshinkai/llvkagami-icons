@@ -1,7 +1,7 @@
 import {
-  buildSvgElement,
-  createSvg,
-  populateSvgPrimitives,
+  buildSVGElement,
+  createSVG,
+  populateSVGPrimitives,
   resolveDocument,
 } from '../create.js';
 import type { IconInstance, IconOptions } from '../types.js';
@@ -18,50 +18,48 @@ export interface DynamicIconInstance extends IconInstance {
   setName(name: IconName): Promise<void>;
 }
 
-export const DynamicIcon = Object.freeze({
-  async toElement(name: IconName, options: IconOptions = {}): Promise<SVGSVGElement> {
+export class DynamicIcon implements DynamicIconInstance {
+  readonly element: SVGSVGElement;
+  readonly ready: Promise<void>;
+  readonly #doc: Document;
+  #disposed = false;
+  #requestId = 0;
+
+  static async toElement(name: IconName, options: IconOptions = {}): Promise<SVGSVGElement> {
     const nodes = await loadIconNode(name);
-    return createSvg(nodes, options);
-  },
+    return createSVG(nodes, options);
+  }
 
-  create(parent: ParentNode, name: IconName, options: IconOptions = {}): DynamicIconInstance {
-    const doc = resolveDocument(parent, options.document);
+  constructor(parent: ParentNode, name: IconName, options: IconOptions = {}) {
+    this.#doc = resolveDocument(parent, options.document);
     const cached = getCachedIconNode(name);
-    const element = buildSvgElement(doc, cached ?? [], options);
-    parent.appendChild(element);
+    this.element = buildSVGElement(this.#doc, cached ?? [], options);
+    parent.appendChild(this.element);
+    this.ready = cached ? Promise.resolve() : this.setName(name);
+  }
 
-    let disposed = false;
-    let requestId = 0;
+  setName(name: IconName): Promise<void> {
+    if (this.#disposed) return Promise.resolve();
+    const currentId = ++this.#requestId;
+    const hit = getCachedIconNode(name);
+    if (hit) {
+      populateSVGPrimitives(this.#doc, this.element, hit);
+      return Promise.resolve();
+    }
+    return loadIconNode(name).then(nodes => {
+      if (this.#disposed || currentId !== this.#requestId) return;
+      populateSVGPrimitives(this.#doc, this.element, nodes);
+    });
+  }
 
-    const loadIntoElement = (targetName: IconName): Promise<void> => {
-      if (disposed) return Promise.resolve();
-      const currentId = ++requestId;
-      const hit = getCachedIconNode(targetName);
-      if (hit) {
-        populateSvgPrimitives(doc, element, hit);
-        return Promise.resolve();
-      }
-      return loadIconNode(targetName).then(nodes => {
-        if (disposed || currentId !== requestId) return;
-        populateSvgPrimitives(doc, element, nodes);
-      });
-    };
+  dispose(): void {
+    if (this.#disposed) return;
+    this.#disposed = true;
+    this.#requestId += 1;
+    this.element.remove();
+  }
 
-    const ready = cached ? Promise.resolve() : loadIntoElement(name);
-
-    const dispose = () => {
-      if (disposed) return;
-      disposed = true;
-      requestId += 1;
-      element.remove();
-    };
-
-    return {
-      element,
-      ready,
-      setName: loadIntoElement,
-      dispose,
-      [Symbol.dispose]: dispose,
-    };
-  },
-});
+  [Symbol.dispose](): void {
+    this.dispose();
+  }
+}

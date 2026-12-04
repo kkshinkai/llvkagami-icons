@@ -1,80 +1,97 @@
 ---
+import { Code } from 'astro:components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const shikiThemes = {
+  light: 'github-light',
+  dark: 'github-dark',
+} as const;
+
+const installCode = `npm install @llvkagami/icons@alpha`;
+
+const domCode = `import { MagnifyingGlassIcon, CheckmarkIcon } from '@llvkagami/icons';
+
+// Mount into a parent element and clean up with dispose()
+const icon = new MagnifyingGlassIcon(container, {
+  size: 18,
+  className: 'toolbar-icon',
+});
+
+icon.element; // SVGSVGElement
+icon.dispose();
+
+// Create a detached <svg> element without mounting
+const svg = CheckmarkIcon.toElement({
+  size: 16,
+  strokeWidth: 1.5,
+  ariaLabel: 'Saved',
+});`;
+
+const domDynamicCode = `import { DynamicIcon } from '@llvkagami/icons/dynamic';
+
+// Mounted with lifecycle handle
+const icon = new DynamicIcon(container, 'magnifying-glass', { size: 18 });
+await icon.setName('checkmark');
+icon.dispose();
+
+// Detached element
+const svg = await DynamicIcon.toElement('magnifying-glass', { size: 18 });`;
+
+const reactCode = `import { IconProvider, MagnifyingGlassIcon, CheckmarkIcon } from '@llvkagami/icons/react';
+
+export function Toolbar() {
+  return (
+    <IconProvider size={18} strokeWidth={1.5}>
+      <MagnifyingGlassIcon />
+      <CheckmarkIcon size={16} aria-label="Saved" />
+    </IconProvider>
+  );
+}`;
+
+const reactDynamicCode = `import { DynamicIcon } from '@llvkagami/icons/react/dynamic';
+
+<DynamicIcon name="magnifying-glass" size={18} fallback={<span />} />`;
 ---
 
 <BaseLayout
   title="Usage — Llvkagami Icons"
-  description="Using @llvkagami/icons in React and native DOM."
+  description="Using @llvkagami/icons in the DOM and React."
   activeNav="usage"
 >
   <article class="page-column prose">
     <h1>Usage</h1>
-    <pre><code>pnpm add @llvkagami/icons</code></pre>
+    <Code code={installCode} lang="bash" themes={shikiThemes} defaultColor={false} />
+
+    <h2>DOM</h2>
+    <p>
+      Every icon exported from <code>@llvkagami/icons</code> is a class with a static{' '}
+      <code>toElement</code> factory: <code>new XxxIcon(parent, options)</code> mounts an{' '}
+      <code>SVGSVGElement</code> into <code>parent</code> and returns a disposable instance, while{' '}
+      <code>XxxIcon.toElement(options)</code> creates a detached <code>SVGSVGElement</code>.
+    </p>
+    <Code code={domCode} lang="ts" themes={shikiThemes} defaultColor={false} />
+
+    <h3>Dynamic loading</h3>
+    <p>
+      Import <code>DynamicIcon</code> from <code>@llvkagami/icons/dynamic</code> to load icon
+      geometry on demand. <code>new DynamicIcon(parent, name, options)</code> inserts a placeholder{' '}
+      <code>&lt;svg&gt;</code> synchronously to preserve DOM order and populates it once loaded.
+    </p>
+    <Code code={domDynamicCode} lang="ts" themes={shikiThemes} defaultColor={false} />
 
     <h2>React</h2>
     <p>
       Import icons by their <code>XxxIcon</code> name from <code>@llvkagami/icons/react</code>.
       Wrap a subtree in <code>IconProvider</code> to share default size, color, or stroke width.
     </p>
-    <pre><code>{`import { IconProvider, MagnifyingglassIcon, CheckmarkIcon } from '@llvkagami/icons/react';
-
-export function Toolbar() {
-  return (
-    <IconProvider size={18} strokeWidth={2}>
-      <MagnifyingglassIcon />
-      <CheckmarkIcon size={16} aria-label="Saved" />
-    </IconProvider>
-  );
-}`}</code></pre>
+    <Code code={reactCode} lang="tsx" themes={shikiThemes} defaultColor={false} />
 
     <h3>Dynamic loading</h3>
     <p>
       When the icon name is only known at runtime, import <code>DynamicIcon</code> from{' '}
       <code>@llvkagami/icons/react/dynamic</code> so icons stay split into on-demand chunks.
     </p>
-    <pre><code>{`import { DynamicIcon } from '@llvkagami/icons/react/dynamic';
-
-<DynamicIcon name="magnifyingglass" size={18} fallback={<span />} />`}</code></pre>
-
-    <h2>Native</h2>
-    <p>
-      Every icon exported from <code>@llvkagami/icons</code> provides two methods with identical
-      options: <code>toElement</code> creates a detached <code>SVGSVGElement</code>, and{' '}
-      <code>create</code> appends it to a parent node and returns a disposable handle.
-    </p>
-    <pre><code>{`import { MagnifyingglassIcon, CheckmarkIcon } from '@llvkagami/icons';
-
-// Create a detached <svg> element
-const svg = CheckmarkIcon.toElement({
-  size: 16,
-  strokeWidth: 2,
-  ariaLabel: 'Saved',
-});
-
-// Mount into a parent element and clean up with dispose()
-const icon = MagnifyingglassIcon.create(container, {
-  size: 18,
-  className: 'toolbar-icon',
-});
-
-icon.element; // SVGSVGElement
-icon.dispose();`}</code></pre>
-
-    <h3>Dynamic loading</h3>
-    <p>
-      Import <code>DynamicIcon</code> from <code>@llvkagami/icons/dynamic</code> to load icon
-      geometry on demand. <code>create</code> inserts a placeholder <code>&lt;svg&gt;</code>{' '}
-      synchronously to preserve DOM order and populates it once loaded.
-    </p>
-    <pre><code>{`import { DynamicIcon } from '@llvkagami/icons/dynamic';
-
-// Detached element
-const svg = await DynamicIcon.toElement('magnifyingglass', { size: 18 });
-
-// Mounted with lifecycle handle
-const icon = DynamicIcon.create(container, 'magnifyingglass', { size: 18 });
-await icon.setName('checkmark');
-icon.dispose();`}</code></pre>
+    <Code code={reactDynamicCode} lang="tsx" themes={shikiThemes} defaultColor={false} />
 
     <h2>Naming Policy</h2>
     <p>

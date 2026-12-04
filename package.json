@@ -1,7 +1,7 @@
 {
   "name": "@llvkagami/icons",
   "version": "0.0.0-alpha.1",
-  "description": "Minimal icon library with native DOM and React bindings.",
+  "description": "Minimal SVG icon library for the DOM and React.",
   "license": "MIT",
   "author": "Kk Shinkai <i@shinkai.moe>",
   "repository": {
