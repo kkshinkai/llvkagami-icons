@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "security"
+  ],
+  "tags": [
+    "key",
+    "shield",
+    "auth",
+    "access",
+    "security",
+    "passkey",
+    "credential"
+  ],
+  "description": "Upright classical key enclosed in a shield"
+}

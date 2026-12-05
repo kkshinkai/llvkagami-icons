@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "security"
+  ],
+  "tags": [
+    "lock",
+    "shield",
+    "padlock",
+    "secure",
+    "protected",
+    "security"
+  ],
+  "description": "Minimal padlock enclosed in a shield"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "security"
+  ],
+  "tags": [
+    "key",
+    "slash",
+    "disabled",
+    "revoke",
+    "no-access",
+    "security"
+  ],
+  "description": "Classical diagonal key crossed by a diagonal slash"
+}

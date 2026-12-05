@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions",
+    "files"
+  ],
+  "tags": [
+    "paperclip",
+    "attach",
+    "attachment",
+    "clip",
+    "file",
+    "mail"
+  ],
+  "description": "Diagonal wire paperclip with uniform spacing between nested loops"
+}

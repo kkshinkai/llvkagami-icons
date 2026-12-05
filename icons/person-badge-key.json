@@ -1,0 +1,19 @@
+{
+  "status": "stable",
+  "categories": [
+    "people",
+    "security"
+  ],
+  "tags": [
+    "person",
+    "user",
+    "account",
+    "key",
+    "badge",
+    "auth",
+    "passkey",
+    "admin",
+    "permission"
+  ],
+  "description": "Person silhouette with a classical key badge in the bottom-right corner"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "time"
+  ],
+  "tags": [
+    "clock",
+    "time",
+    "watch",
+    "schedule",
+    "nine",
+    "hour"
+  ],
+  "description": "Minimal circular clock showing nine o'clock sharp"
+}

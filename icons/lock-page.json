@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "files",
+    "security"
+  ],
+  "tags": [
+    "lock",
+    "page",
+    "sheet",
+    "document",
+    "private",
+    "encrypted",
+    "security"
+  ],
+  "description": "Rounded page sheet containing a minimal padlock"
+}

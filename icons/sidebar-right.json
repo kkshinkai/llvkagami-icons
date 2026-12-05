@@ -1,0 +1,18 @@
+{
+  "status": "stable",
+  "categories": [
+    "layout",
+    "navigation"
+  ],
+  "tags": [
+    "sidebar",
+    "right",
+    "panel",
+    "inspector",
+    "drawer",
+    "navigation",
+    "layout",
+    "window"
+  ],
+  "description": "Wide landscape window with a right sidebar panel containing three navigation lines"
+}

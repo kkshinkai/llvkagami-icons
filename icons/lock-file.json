@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "files",
+    "security"
+  ],
+  "tags": [
+    "lock",
+    "file",
+    "document",
+    "private",
+    "encrypted",
+    "security"
+  ],
+  "description": "Folded-corner file containing a minimal padlock"
+}

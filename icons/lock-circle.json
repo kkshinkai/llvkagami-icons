@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "security"
+  ],
+  "tags": [
+    "lock",
+    "circle",
+    "padlock",
+    "secure",
+    "private",
+    "security"
+  ],
+  "description": "Minimal padlock enclosed in a circle"
+}

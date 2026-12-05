@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "security"
+  ],
+  "tags": [
+    "lock",
+    "slash",
+    "unsecured",
+    "unlocked",
+    "disabled",
+    "security"
+  ],
+  "description": "Minimal padlock crossed by a diagonal slash"
+}

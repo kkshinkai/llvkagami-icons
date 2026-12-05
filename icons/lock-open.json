@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "security"
+  ],
+  "tags": [
+    "lock",
+    "open",
+    "unlock",
+    "padlock",
+    "access",
+    "security"
+  ],
+  "description": "Minimal unlocked padlock with its shackle lifted open on the right"
+}

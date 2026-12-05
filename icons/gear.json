@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions",
+    "objects"
+  ],
+  "tags": [
+    "gear",
+    "cog",
+    "settings",
+    "preferences",
+    "configure",
+    "mechanical"
+  ],
+  "description": "Six-tooth mechanical gear with a centered circular hub"
+}

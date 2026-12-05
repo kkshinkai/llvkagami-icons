@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "security"
+  ],
+  "tags": [
+    "lock",
+    "padlock",
+    "secure",
+    "private",
+    "security",
+    "password"
+  ],
+  "description": "Minimal padlock with a rounded rectangular body and U-shaped shackle"
+}
