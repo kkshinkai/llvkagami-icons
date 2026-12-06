@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions",
+    "objects"
+  ],
+  "tags": [
+    "eraser",
+    "slash",
+    "disabled",
+    "no-erase",
+    "protect"
+  ],
+  "description": "Diagonal block eraser crossed by a diagonal slash"
+}

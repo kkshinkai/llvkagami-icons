@@ -1,28 +1,18 @@
 {
   "status": "stable",
   "categories": [
-    "actions"
+    "actions",
+    "communication"
   ],
   "tags": [
-    "save",
-    "export",
-    "import",
+    "tray",
+    "inbox",
     "arrow",
-    "tray"
+    "down",
+    "download",
+    "import",
+    "receive",
+    "archive"
   ],
-  "description": "Downward taut-curved arrow pointing into a clean U-shaped tray",
-  "notes": {
-    "approved": [
-      "Taut inward-swept downward arrowhead inheriting arrow-right geometry with shaft recessed 0.5 units behind tip",
-      "Clean 15-unit wide U-shaped tray with 1.75 bottom corner radius and crisp gap below the arrow tip",
-      "Slightly raised vertical span (y = 4..19.5) to optically balance the heavier bottom tray"
-    ],
-    "rejected": [],
-    "keywords": [
-      "inward-swept arrowhead",
-      "outward sharp point",
-      "receiving tray",
-      "optical vertical balance"
-    ]
-  }
+  "description": "Perspective inbox tray with a downward arrow pointing into its open top"
 }

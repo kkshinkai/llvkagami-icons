@@ -21,15 +21,23 @@ Read this skill before adding, renaming, or editing any icon under `icons/`. For
 2. **Draft as `experimental`**:
    - Create or edit `icons/<name>.svg` and `icons/<name>.json` (`status`, `categories`, `tags`, `description`, optional `notes: { approved, rejected, keywords }`).
    - `tags` drive search and domain discovery; `notes` is validated by `scripts/build-icons.ts` and omitted from `dist/`.
-3. **Validate code and curves**:
+3. **Validate code and curves (on the final serialized SVG)**:
    ```bash
    python3 .agents/skills/draw-icon/scripts/curve-tools.py audit icons/<name>.svg
+   # For organic/freehand/calligraphic strokes, ALSO enforce full-path G1+G2 & radius checks:
+   python3 .agents/skills/draw-icon/scripts/curve-tools.py audit --smooth --path <idx> icons/<name>.svg
+   # For tool + drawn trace icons (*-line, *-and-scribble), ALSO verify tip tangent alignment:
+   python3 .agents/skills/draw-icon/scripts/curve-tools.py audit --smooth --path <idx> --ray-to <tipX,tipY> icons/<name>.svg
    pnpm build && pnpm typecheck && pnpm test
    ```
-   Never hand-edit generated files under `src/nodes/`, `src/icons/`, `src/react/icons/`, or `src/dynamic/imports.ts`.
-4. **Mandatory visual self-check (hostile blind-read)**:
+   Never claim a curve is smooth without passing `curve-tools.py audit` output on the rounded final SVG file, and never hand-edit generated files under `src/nodes/`, `src/icons/`, `src/react/icons/`, or `src/dynamic/imports.ts`.
+4. **Mandatory visual self-check (hostile blind-read & stop-on-defect gate)**:
    - Ensure the Astro review site is running (`pnpm site:dev`, default `http://127.0.0.1:4322/`).
-   - Inspect `http://127.0.0.1:4322/?status=experimental&icon=<name>` (or `?status=all&icon=<name>`) at real 24px/16px size and in the magnified drawer: cover the name and verify 0.1-second blind recognition, verify true 3D projection geometry (e.g. cylinder side walls strictly perpendicular to ellipse major axis), and verify margins, curve flow, and zero clotting. Fix defects before handing off.
+   - Inspect `http://127.0.0.1:4322/?status=experimental&icon=<name>` (or `?status=all&icon=<name>`) at real 24px/16px size and in the magnified drawer:
+     - Cover the name and verify 0.1-second blind recognition.
+     - **Inspect every sub-element in isolation**: mentally mask out the main subject (e.g. cover the pencil) and judge the companion curve alone — reject immediately if it reads as a pinched worm, deformed digit, or bent wire.
+     - Verify true 3D projection geometry (e.g. cylinder side walls strictly perpendicular to ellipse major axis), margins, curve flow, and zero clotting.
+   - **Hard stop rule**: If any mathematical audit flag OR visual flaw remains, redesign the geometry before handing off — never ship a compromised draft.
 5. **Review, promote, and keep this skill lean**:
    - Record human review feedback in `icons/<name>.json` under `notes`.
    - On approval, switch `"status"` to `"stable"` and run `pnpm check:generated`.
@@ -85,9 +93,12 @@ Three qualities define the library's voice:
 
 Apply that voice under five firm rules:
 1. **Identity and instant clarity come first**: Every icon must read unmistakably as itself within 0.1 seconds. Never distort a symbol's defining proportion or crossbar position just to force slenderness (`florin-sign` must read as `ƒ`, not a narrow `f`), and choose plain geometry when tight controls leave no room for stylization (`checkmark`, `x-mark`, `table-cells`, `magnifying-glass`).
-2. **Smooth, curvature-continuous curves**: Never shrink cubic handles below `0.55` to fake sharpness (causes a bent-wire saddle and apex fold), and never splice a straight `H` directly into a single-cubic bowl (causes a visible G1 weld seam). For `P`/`B`-style bowls, keep clean horizontal shoulders (including `B`'s symmetric waist) and use two-segment G2-continuous curves via `scripts/curve-tools.py` — see [references/curve-geometry.md](references/curve-geometry.md).
+2. **Smooth, curvature-continuous curves**: Never shrink cubic handles below `0.55` to fake sharpness (causes a bent-wire saddle and apex fold), never splice a straight `H` directly into a single-cubic bowl (causes a visible G1 weld seam), and **never use mechanical `A -> L -> A` circular-arc + straight-line splices for organic, handwritten, or calligraphic curves** (causes step-function G2 curvature jumps and high `large-arc-flag` kink risk). For `P`/`B`-style bowls, keep clean horizontal shoulders and use `g2-bowl`; for open S-curves and freehand sweeps, use `G2`-matched cubic chains verified with `curve-tools.py audit --smooth` — see [references/curve-geometry.md](references/curve-geometry.md).
 3. **Optical balance over mechanical symmetry**: Compensate acute notches (`bookmark`) with a subtle inward bow (`~0.2 .. 0.4` units) to prevent ink-pooling illusion, and center asymmetric icons by visual mass rather than raw bounding boxes.
-4. **Physical plausibility and selective breathing gaps**: Ground shapes in real structure (`rocket`, `hand-thumbs-up`, `house`), avoid stray overshoots, and open short breathing gaps only where converging strokes would clot (`folder`, `person-2`).
+4. **Physical plausibility, breathing gaps & visual continuity**:
+   - Ground shapes in real structure (`rocket`, `hand-thumbs-up`, `house`), avoid stray overshoots, and omit microscopic interior details (`< 1.5` units, e.g. a tiny lead line inside a diagonal pencil tip) that vanish or clot at 16px–24px.
+   - **Tool-and-trace continuity (`*-line`, `*-and-scribble`)**: A stroke "drawn by" a tip must NOT weld into the tip (clotting); leave a clean breathing gap (`>= 1.5` units) while placing the tip strictly on the forward tangent ray of the stroke's terminal point (`perp <= 0.15`, verified via `--ray-to`).
+   - Open short breathing gaps where converging strokes would clot (`folder`, `person-2`).
 5. **Pure physical form on currency-neutral objects**: Never stamp `$`, `€`, `¥`, `£`, or any other currency glyph onto currency-neutral financial objects (`coin`, `coins`, `banknote`, `wallet-bifold`, `building-classical-columns`, `text-receipt`). When a currency-specific variant is needed, name it explicitly with `<currency>-sign-<container>` (`dollar-sign-receipt`, `euro-sign-receipt`).
 
 ### 2. Canvas, Keylines, Spacing, and Fills
@@ -95,13 +106,18 @@ Apply that voice under five firm rules:
 All icons use a `24 × 24` canvas with centered `stroke-width="1.5"` (`0.75` units per side), `stroke-linecap="round"`, and `stroke-linejoin="round"`:
 
 - **Margins & density**: Visible ink stays inside `2 .. 22` (centerlines `2.75 .. 21.25`); regular live area `18 .. 18.5`; airy ink coverage `~14% .. 21%`.
+- **Diagonal negative space**: When pairing a 45° diagonal subject (such as `pencil`) with a companion curve (`scribble`), never partition the canvas into two rectangular vertical columns (which crushes the companion into a tall, pinched vertical worm). Flow the companion shape into the open triangular negative space beside the diagonal shaft so both elements keep natural, relaxed proportions.
 - **Keyline centerlines**:
   - Circle `16.5 .. 17` (`r = 8.25 .. 8.5`); Square `14.5 .. 15` (`rx = 1.5 .. 1.75`).
   - Landscape frame `16.5 × 13.5` (`table-cells`, `folder`); Portrait frame `11.5 × 16` to `13.5 × 16.5` (`text-file`, `shield`).
   - Pointed/tapered peaks may extend to `y = 3.5 .. 20.5`; flat frames stay in `y = 4 .. 20`; minimal controls span `11 .. 14.5`.
 - **Clearance & knockouts**:
   - Keep adjacent strokes ≥ `1.5` visible white air (centerline ≥ `3`, hard floor `2.5`).
-  - Corner `-badge-*` and diagonal `-slash` (`4,4 -> 20,20`) knockouts leave **`1.8 .. 2.0` visible air** (centerline `3.3 .. 3.5`); `-slash` opens the gap on the upper-right side and trims curves mathematically (de Casteljau).
+  - Corner `-badge-*` knockouts leave **`1.8 .. 2.0` visible air** (centerline `3.3 .. 3.5`).
+  - **Mandatory one-sided `-slash` rule** (canonical reference: `icons/bell-slash.svg`, slash `<line x1="4" y1="4" x2="20" y2="20" />` on `y = x`):
+    - **Lower-left side (`y >= x`) has ZERO gap**: every crossed stroke/curve MUST terminate directly on the slash centerline `y = x` (`x === y`) with no air gap on the lower-left side.
+    - **Upper-right side (`x > y`) opens a one-sided knockout gap**: every crossed stroke/curve is trimmed mathematically (analytic circle/line intersection or de Casteljau curve splitting) at `x - y = 4.8` (perpendicular centerline distance `3.39`, leaving **`~1.9` visible white air** strictly on the upper-right side).
+    - **NEVER** open gaps on both sides of a `-slash`, and **NEVER** erase defining interior details (such as an eraser's sleeve divider or a pin's needle) on the intact side.
   - Layered overlaps (`person-2`, `hand-thumbs-up-hand-thumbs-down`) keep the foreground intact and trim the background by `~1.25 .. 1.4` visible air.
 - **Corners & `-fill` variants**:
   - Radii: outer frames `1.5 .. 1.75`, inner parts `1 .. 1.25`, concentric `max(0, outerRadius - gap)`.

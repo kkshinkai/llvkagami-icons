@@ -2,7 +2,8 @@
 """Zero-dependency curve geometry tools for @llvkagami/icons.
 
 Subcommands:
-  audit <svg...>    Audit cubic Bezier paths for curvature saddles, spikes, and G1 H/V->C jumps.
+  audit <svg...>    Audit SVG paths (C, Q, A, L/H/V) for curvature defects, broken G1 joins,
+                    G2 curvature jumps (--smooth), pinched radii, and tip tangent alignment (--ray-to).
   g2-bowl           Solve an exact two-segment G2-continuous horizontal-to-vertical bowl.
 """
 
@@ -12,124 +13,442 @@ import argparse
 import math
 import re
 import sys
-from typing import Iterable, List, Tuple
+from typing import Iterable, List, Optional, Tuple
 
 Point = Tuple[float, float]
+Segment = Tuple[str, tuple]
+
+
+def svg_arc_to_center(
+    x1: float,
+    y1: float,
+    rx: float,
+    ry: float,
+    phi_deg: float,
+    large_arc: int,
+    sweep: int,
+    x2: float,
+    y2: float,
+) -> Optional[Tuple[float, float, float, float, float, float, float]]:
+    """Convert SVG endpoint arc parameterization to center parameterization (W3C SVG 1.1 F.6.5-6)."""
+    rx, ry = abs(rx), abs(ry)
+    if rx < 1e-9 or ry < 1e-9 or (abs(x1 - x2) < 1e-9 and abs(y1 - y2) < 1e-9):
+        return None
+    phi = math.radians(phi_deg)
+    cp, sp = math.cos(phi), math.sin(phi)
+    dx2, dy2 = (x1 - x2) / 2.0, (y1 - y2) / 2.0
+    x1p = cp * dx2 + sp * dy2
+    y1p = -sp * dx2 + cp * dy2
+
+    lam = (x1p * x1p) / (rx * rx) + (y1p * y1p) / (ry * ry)
+    if lam > 1.0:
+        s = math.sqrt(lam)
+        rx *= s
+        ry *= s
+
+    num = max(0.0, rx * rx * ry * ry - rx * rx * y1p * y1p - ry * ry * x1p * x1p)
+    den = rx * rx * y1p * y1p + ry * ry * x1p * x1p
+    coef = math.sqrt(num / den) if den > 1e-12 else 0.0
+    if bool(large_arc) == bool(sweep):
+        coef = -coef
+    cxp = coef * (rx * y1p / ry)
+    cyp = coef * (-ry * x1p / rx)
+
+    cx = cp * cxp - sp * cyp + (x1 + x2) / 2.0
+    cy = sp * cxp + cp * cyp + (y1 + y2) / 2.0
+
+    def vec_ang(ux: float, uy: float, vx: float, vy: float) -> float:
+        return math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)
+
+    ux, uy = (x1p - cxp) / rx, (y1p - cyp) / ry
+    vx, vy = (-x1p - cxp) / rx, (-y1p - cyp) / ry
+    t1 = vec_ang(1.0, 0.0, ux, uy)
+    dt = vec_ang(ux, uy, vx, vy)
+    if not sweep and dt > 0.0:
+        dt -= 2.0 * math.pi
+    elif sweep and dt < 0.0:
+        dt += 2.0 * math.pi
+    return cx, cy, rx, ry, phi, t1, dt
+
+
+def eval_segment(seg: Segment, t: float) -> Tuple[float, float, float, float, float]:
+    """Return (x, y, tx, ty, signed_kappa) along segment at parameter t in [0, 1]."""
+    kind, data = seg
+    if kind in ("L", "H", "V"):
+        p0, p1 = data
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        length = math.hypot(dx, dy)
+        if length < 1e-9:
+            return p0[0], p0[1], 0.0, 0.0, 0.0
+        return p0[0] + t * dx, p0[1] + t * dy, dx / length, dy / length, 0.0
+
+    if kind == "C":
+        p0, p1, p2, p3 = data
+        u = 1.0 - t
+        x = u**3 * p0[0] + 3 * u**2 * t * p1[0] + 3 * u * t**2 * p2[0] + t**3 * p3[0]
+        y = u**3 * p0[1] + 3 * u**2 * t * p1[1] + 3 * u * t**2 * p2[1] + t**3 * p3[1]
+        dx = 3 * u**2 * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t**2 * (p3[0] - p2[0])
+        dy = 3 * u**2 * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t**2 * (p3[1] - p2[1])
+        ddx = 6 * u * (p2[0] - 2 * p1[0] + p0[0]) + 6 * t * (p3[0] - 2 * p2[0] + p1[0])
+        ddy = 6 * u * (p2[1] - 2 * p1[1] + p0[1]) + 6 * t * (p3[1] - 2 * p2[1] + p1[1])
+        spd = math.hypot(dx, dy)
+        if spd < 1e-9:
+            return x, y, 0.0, 0.0, 0.0
+        k = (dx * ddy - dy * ddx) / (spd**3)
+        return x, y, dx / spd, dy / spd, k
+
+    if kind == "Q":
+        p0, p1, p2 = data
+        u = 1.0 - t
+        x = u**2 * p0[0] + 2 * u * t * p1[0] + t**2 * p2[0]
+        y = u**2 * p0[1] + 2 * u * t * p1[1] + t**2 * p2[1]
+        dx = 2 * u * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0])
+        dy = 2 * u * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1])
+        ddx = 2 * (p2[0] - 2 * p1[0] + p0[0])
+        ddy = 2 * (p2[1] - 2 * p1[1] + p0[1])
+        spd = math.hypot(dx, dy)
+        if spd < 1e-9:
+            return x, y, 0.0, 0.0, 0.0
+        k = (dx * ddy - dy * ddx) / (spd**3)
+        return x, y, dx / spd, dy / spd, k
+
+    if kind == "A":
+        p0, rx, ry, rot, la, sw, p1 = data
+        center = svg_arc_to_center(p0[0], p0[1], rx, ry, rot, la, sw, p1[0], p1[1])
+        if center is None:
+            return p0[0], p0[1], 0.0, 0.0, 0.0
+        cx, cy, rx, ry, phi, t1, dt = center
+        th = t1 + t * dt
+        cp, sp = math.cos(phi), math.sin(phi)
+        ct, st = math.cos(th), math.sin(th)
+        x = cx + cp * rx * ct - sp * ry * st
+        y = cy + sp * rx * ct + cp * ry * st
+        dx = (-cp * rx * st - sp * ry * ct) * dt
+        dy = (-sp * rx * st + cp * ry * ct) * dt
+        ddx = (-cp * rx * ct + sp * ry * st) * (dt * dt)
+        ddy = (-sp * rx * ct - cp * ry * st) * (dt * dt)
+        spd = math.hypot(dx, dy)
+        if spd < 1e-9:
+            return x, y, 0.0, 0.0, 0.0
+        k = (dx * ddy - dy * ddx) / (spd**3)
+        return x, y, dx / spd, dy / spd, k
+
+    return 0.0, 0.0, 0.0, 0.0, 0.0
 
 
 def eval_cubic(p0: Point, p1: Point, p2: Point, p3: Point, t: float) -> Tuple[float, float, float]:
-    u = 1.0 - t
-    x = u**3 * p0[0] + 3 * u**2 * t * p1[0] + 3 * u * t**2 * p2[0] + t**3 * p3[0]
-    y = u**3 * p0[1] + 3 * u**2 * t * p1[1] + 3 * u * t**2 * p2[1] + t**3 * p3[1]
-    dx = 3 * u**2 * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t**2 * (p3[0] - p2[0])
-    dy = 3 * u**2 * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t**2 * (p3[1] - p2[1])
-    ddx = 6 * u * (p2[0] - 2 * p1[0] + p0[0]) + 6 * t * (p3[0] - 2 * p2[0] + p1[0])
-    ddy = 6 * u * (p2[1] - 2 * p1[1] + p0[1]) + 6 * t * (p3[1] - 2 * p2[1] + p1[1])
-    denom = (dx * dx + dy * dy) ** 1.5
-    k = abs(dx * ddy - dy * ddx) / denom if denom > 1e-12 else 0.0
-    return x, y, k
+    """Backwards-compatible helper returning (x, y, |kappa|)."""
+    x, y, _, _, k = eval_segment(("C", (p0, p1, p2, p3)), t)
+    return x, y, abs(k)
 
 
-def parse_path_segments(d: str) -> List[Tuple[str, Tuple[Point, ...]]]:
-    tokens = re.findall(r"[MLHVCSQTAZmlhvcsqtaz]|-?\d*\.?\d+", d)
+def parse_path_segments(d: str) -> List[Segment]:
+    tokens = re.findall(r"[MLHVCSQTAZmlhvcsqtaz]|-?\d*\.?\d+(?:[eE][+-]?\d+)?", d)
     i = 0
     cur: Point = (0.0, 0.0)
     start: Point = (0.0, 0.0)
+    prev_c2: Optional[Point] = None
+    prev_q1: Optional[Point] = None
     cmd = ""
-    segs: List[Tuple[str, Tuple[Point, ...]]] = []
+    segs: List[Segment] = []
+
+    def pt(dx: float, dy: float, rel: bool) -> Point:
+        return (cur[0] + dx, cur[1] + dy) if rel else (dx, dy)
 
     while i < len(tokens):
         if tokens[i].isalpha():
             cmd = tokens[i]
             i += 1
             if cmd in "Zz":
+                if math.hypot(cur[0] - start[0], cur[1] - start[1]) > 1e-4:
+                    segs.append(("L", (cur, start)))
                 cur = start
+                prev_c2 = None
+                prev_q1 = None
                 segs.append(("Z", (cur,)))
                 continue
-        if cmd == "M":
-            cur = (float(tokens[i]), float(tokens[i + 1]))
+
+        rel = cmd.islower()
+        upper = cmd.upper()
+
+        if upper == "M":
+            cur = pt(float(tokens[i]), float(tokens[i + 1]), rel)
             start = cur
             i += 2
-            cmd = "L"
+            cmd = "l" if rel else "L"
+            prev_c2 = None
+            prev_q1 = None
             segs.append(("M", (cur,)))
-        elif cmd == "L":
-            nxt = (float(tokens[i]), float(tokens[i + 1]))
+        elif upper == "L":
+            nxt = pt(float(tokens[i]), float(tokens[i + 1]), rel)
             segs.append(("L", (cur, nxt)))
             cur = nxt
+            prev_c2 = None
+            prev_q1 = None
             i += 2
-        elif cmd == "H":
-            nxt = (float(tokens[i]), cur[1])
+        elif upper == "H":
+            x = cur[0] + float(tokens[i]) if rel else float(tokens[i])
+            nxt = (x, cur[1])
             segs.append(("H", (cur, nxt)))
             cur = nxt
+            prev_c2 = None
+            prev_q1 = None
             i += 1
-        elif cmd == "V":
-            nxt = (cur[0], float(tokens[i]))
+        elif upper == "V":
+            y = cur[1] + float(tokens[i]) if rel else float(tokens[i])
+            nxt = (cur[0], y)
             segs.append(("V", (cur, nxt)))
             cur = nxt
+            prev_c2 = None
+            prev_q1 = None
             i += 1
-        elif cmd == "C":
-            p1 = (float(tokens[i]), float(tokens[i + 1]))
-            p2 = (float(tokens[i + 2]), float(tokens[i + 3]))
-            p3 = (float(tokens[i + 4]), float(tokens[i + 5]))
+        elif upper == "C":
+            p1 = pt(float(tokens[i]), float(tokens[i + 1]), rel)
+            p2 = pt(float(tokens[i + 2]), float(tokens[i + 3]), rel)
+            p3 = pt(float(tokens[i + 4]), float(tokens[i + 5]), rel)
             segs.append(("C", (cur, p1, p2, p3)))
+            prev_c2 = p2
+            prev_q1 = None
             cur = p3
             i += 6
-        elif cmd == "Q":
-            p1 = (float(tokens[i]), float(tokens[i + 1]))
-            p2 = (float(tokens[i + 2]), float(tokens[i + 3]))
+        elif upper == "S":
+            p1 = (2 * cur[0] - prev_c2[0], 2 * cur[1] - prev_c2[1]) if prev_c2 is not None else cur
+            p2 = pt(float(tokens[i]), float(tokens[i + 1]), rel)
+            p3 = pt(float(tokens[i + 2]), float(tokens[i + 3]), rel)
+            segs.append(("C", (cur, p1, p2, p3)))
+            prev_c2 = p2
+            prev_q1 = None
+            cur = p3
+            i += 4
+        elif upper == "Q":
+            p1 = pt(float(tokens[i]), float(tokens[i + 1]), rel)
+            p2 = pt(float(tokens[i + 2]), float(tokens[i + 3]), rel)
             segs.append(("Q", (cur, p1, p2)))
+            prev_q1 = p1
+            prev_c2 = None
             cur = p2
             i += 4
-        elif cmd == "A":
-            nxt = (float(tokens[i + 5]), float(tokens[i + 6]))
-            segs.append(("A", (cur, nxt)))
+        elif upper == "T":
+            p1 = (2 * cur[0] - prev_q1[0], 2 * cur[1] - prev_q1[1]) if prev_q1 is not None else cur
+            p2 = pt(float(tokens[i]), float(tokens[i + 1]), rel)
+            segs.append(("Q", (cur, p1, p2)))
+            prev_q1 = p1
+            prev_c2 = None
+            cur = p2
+            i += 2
+        elif upper == "A":
+            rx = float(tokens[i])
+            ry = float(tokens[i + 1])
+            rot = float(tokens[i + 2])
+            la = int(float(tokens[i + 3]))
+            sw = int(float(tokens[i + 4]))
+            nxt = pt(float(tokens[i + 5]), float(tokens[i + 6]), rel)
+            segs.append(("A", (cur, rx, ry, rot, la, sw, nxt)))
             cur = nxt
+            prev_c2 = None
+            prev_q1 = None
             i += 7
         else:
             i += 1
     return segs
 
 
-def audit_file(path: str, strict_g1: bool = False) -> List[str]:
+def count_sign_changes(values: List[float], eps: float = 1e-3) -> int:
+    signs: List[int] = []
+    for v in values:
+        if v > eps:
+            if not signs or signs[-1] != 1:
+                signs.append(1)
+        elif v < -eps:
+            if not signs or signs[-1] != -1:
+                signs.append(-1)
+    return max(0, len(signs) - 1)
+
+
+def audit_file(
+    path: str,
+    strict_g1: bool = False,
+    smooth: bool = False,
+    path_idx: Optional[int] = None,
+    ray_to: Optional[Point] = None,
+    verbose: bool = False,
+) -> Tuple[List[str], List[str]]:
+    """Return (warnings, info_lines) for an SVG file."""
     text = open(path, encoding="utf-8").read()
     warnings: List[str] = []
-    for p_idx, d in enumerate(re.findall(r'd="([^"]+)"', text)):
-        segs = parse_path_segments(d)
-        c_idx = 0
-        for s_idx, (kind, pts) in enumerate(segs):
-            if kind != "C":
-                continue
-            p0, p1, p2, p3 = pts
-            ks = [eval_cubic(p0, p1, p2, p3, j / 20.0)[2] for j in range(21)]
-            kmin = min(ks[2:19])
-            kends_min = min(ks[0], ks[-1])
-            saddle = (kmin < kends_min * 0.85) and (max(ks) > 0.35)
-            dk0 = abs(ks[1] - ks[0]) / 0.05
-            dk1 = abs(ks[-1] - ks[-2]) / 0.05
-            spike = max(dk0, dk1) > 0.9
+    infos: List[str] = []
+    paths = re.findall(r'd="([^"]+)"', text)
 
-            prev_kind = segs[s_idx - 1][0] if s_idx > 0 else ""
-            g1_jump = strict_g1 and prev_kind in ("H", "V") and ks[0] > 0.02
-            if saddle or spike or g1_jump:
-                flags = []
-                if saddle:
-                    flags.append("saddle")
-                if spike:
-                    flags.append("spike")
-                if g1_jump:
-                    flags.append(f"g1_jump({prev_kind}->C, k0={ks[0]:.3f})")
+    if path_idx is not None and (path_idx < 0 or path_idx >= len(paths)):
+        warnings.append(f"  path[{path_idx}] out of range (file has {len(paths)} <path> element(s))")
+        return warnings, infos
+
+    target_indices = [path_idx] if path_idx is not None else list(range(len(paths)))
+
+    for p_idx in target_indices:
+        d = paths[p_idx]
+        segs = parse_path_segments(d)
+        drawable: List[Tuple[int, Segment]] = [
+            (s_idx, seg) for s_idx, seg in enumerate(segs) if seg[0] not in ("M", "Z")
+        ]
+        if not drawable:
+            continue
+
+        all_signed_k: List[float] = []
+        max_abs_k = 0.0
+        max_join_dtheta = 0.0
+        max_join_dk = 0.0
+        xs: List[float] = []
+        ys: List[float] = []
+
+        # 1. Intra-segment curvature analysis (C, Q, A)
+        for seg_num, (s_idx, seg) in enumerate(drawable):
+            kind = seg[0]
+            samples = [eval_segment(seg, j / 40.0) for j in range(41)]
+            for sx, sy, _, _, _ in samples:
+                xs.append(sx)
+                ys.append(sy)
+            ks = [s[4] for s in samples]
+            abs_ks = [abs(k) for k in ks]
+            all_signed_k.extend(ks)
+            seg_max_k = max(abs_ks)
+            max_abs_k = max(max_abs_k, seg_max_k)
+
+            flags: List[str] = []
+            if kind in ("C", "Q"):
+                inflections = count_sign_changes(ks)
+                if inflections >= 2:
+                    flags.append(f"multi_inflection({inflections})")
+                if inflections == 0:
+                    kmin = min(abs_ks[4:37])
+                    kends_min = min(abs_ks[0], abs_ks[-1])
+                    if (kmin < kends_min * 0.85) and (seg_max_k > 0.35):
+                        flags.append("saddle")
+                dk0 = abs(ks[2] - ks[0]) / 0.05
+                dk1 = abs(ks[-1] - ks[-3]) / 0.05
+                if max(dk0, dk1) > 0.9:
+                    flags.append(f"spike(dk={max(dk0, dk1):.2f})")
+
+                prev_kind = segs[s_idx - 1][0] if s_idx > 0 else ""
+                if strict_g1 and prev_kind in ("H", "V", "L") and abs_ks[0] > 0.02:
+                    flags.append(f"g1_jump({prev_kind}->{kind}, k0={ks[0]:+.3f})")
+
+            if smooth and seg_max_k > 0.625:
+                flags.append(f"pinched_radius(r_min={1.0 / seg_max_k:.2f}<1.60)")
+
+            if flags:
                 warnings.append(
-                    f"  path[{p_idx}] C{c_idx}: k=[{ks[0]:.2f}, mid={ks[10]:.2f}, {ks[-1]:.2f}] "
-                    f"max={max(ks):.2f} dk=({dk0:.2f},{dk1:.2f}) [{', '.join(flags)}]"
+                    f"  path[{p_idx}] seg[{seg_num}]({kind}): "
+                    f"k=[{ks[0]:+.3f}, mid={ks[20]:+.3f}, {ks[-1]:+.3f}] "
+                    f"max|k|={seg_max_k:.3f} [{', '.join(flags)}]"
                 )
-            c_idx += 1
-    return warnings
+            elif smooth or verbose:
+                infos.append(
+                    f"  path[{p_idx}] seg[{seg_num}]({kind}): "
+                    f"k=[{ks[0]:+.3f}, mid={ks[20]:+.3f}, {ks[-1]:+.3f}] max|k|={seg_max_k:.3f}"
+                )
+
+        # 2. Inter-segment join analysis (G1 tangent & G2 signed curvature)
+        for s_idx in range(1, len(segs)):
+            prev_seg = segs[s_idx - 1]
+            curr_seg = segs[s_idx]
+            k1, k2 = prev_seg[0], curr_seg[0]
+            if k1 in ("M", "Z") or k2 in ("M", "Z"):
+                continue
+            involves_curve = k1 in ("C", "Q", "A") or k2 in ("C", "Q", "A")
+            if not involves_curve and not smooth:
+                continue
+
+            x1, y1, tx1, ty1, kv1 = eval_segment(prev_seg, 1.0)
+            _, _, tx2, ty2, kv2 = eval_segment(curr_seg, 0.0)
+            if (tx1 == 0.0 and ty1 == 0.0) or (tx2 == 0.0 and ty2 == 0.0):
+                continue
+
+            dot = max(-1.0, min(1.0, tx1 * tx2 + ty1 * ty2))
+            dtheta = math.degrees(math.acos(dot))
+            dk = abs(kv1 - kv2)
+            max_join_dtheta = max(max_join_dtheta, dtheta)
+            max_join_dk = max(max_join_dk, dk)
+
+            join_flags: List[str] = []
+            if smooth:
+                if dtheta > 1.0:
+                    join_flags.append(f"broken_g1(dtheta={dtheta:.2f}deg)")
+                if dk > 0.08:
+                    join_flags.append(f"g2_jump(k={kv1:+.3f}->{kv2:+.3f}, dk={dk:.3f})")
+            else:
+                if involves_curve and 5.0 < dtheta < 50.0:
+                    join_flags.append(f"broken_g1(dtheta={dtheta:.2f}deg)")
+
+            if join_flags:
+                warnings.append(
+                    f"  path[{p_idx}] join({k1}->{k2} at ({x1:.2f},{y1:.2f})): [{', '.join(join_flags)}]"
+                )
+            elif smooth or verbose:
+                infos.append(
+                    f"  path[{p_idx}] join({k1}->{k2} at ({x1:.2f},{y1:.2f})): "
+                    f"dtheta={dtheta:.2f}deg, k={kv1:+.3f}->{kv2:+.3f} (dk={dk:.3f})"
+                )
+
+        if smooth or verbose:
+            w = max(xs) - min(xs) if xs else 0.0
+            h = max(ys) - min(ys) if ys else 0.0
+            r_min = (1.0 / max_abs_k) if max_abs_k > 1e-6 else float("inf")
+            total_inflections = count_sign_changes(all_signed_k)
+            infos.append(
+                f"  path[{p_idx}] summary: bbox={w:.2f}x{h:.2f}, inflections={total_inflections}, "
+                f"r_min={r_min:.2f}, max_dtheta={max_join_dtheta:.2f}deg, max_dk={max_join_dk:.3f}"
+            )
+
+    # 3. Optional tip tangent-ray alignment check
+    if ray_to is not None and paths:
+        r_idx = path_idx if path_idx is not None else len(paths) - 1
+        segs = parse_path_segments(paths[r_idx])
+        drawable = [seg for seg in segs if seg[0] not in ("M", "Z")]
+        if drawable:
+            ex, ey, tx, ty, _ = eval_segment(drawable[-1], 1.0)
+            vx, vy = ray_to[0] - ex, ray_to[1] - ey
+            proj = vx * tx + vy * ty
+            perp = abs(vx * ty - vy * tx)
+            ray_flags: List[str] = []
+            if proj < 1.2:
+                ray_flags.append(f"gap_too_small({proj:.2f}<1.20)")
+            if perp > 0.15:
+                ray_flags.append(f"ray_misaligned(perp={perp:.3f}>0.15)")
+            msg = (
+                f"  path[{r_idx}] ray_to({ray_to[0]:.2f},{ray_to[1]:.2f}): "
+                f"end=({ex:.2f},{ey:.2f}), gap={proj:.2f}, perp={perp:.3f}"
+            )
+            if ray_flags:
+                warnings.append(f"{msg} [{', '.join(ray_flags)}]")
+            else:
+                infos.append(f"{msg} [OK]")
+
+    return warnings, infos
+
+
+def parse_point_arg(value: str) -> Point:
+    parts = value.split(",")
+    if len(parts) != 2:
+        raise argparse.ArgumentTypeError("Expected 'x,y' coordinate pair")
+    return float(parts[0]), float(parts[1])
 
 
 def cmd_audit(args: argparse.Namespace) -> int:
     total_issues = 0
     for path in args.files:
-        issues = audit_file(path, strict_g1=args.strict_g1)
+        issues, infos = audit_file(
+            path,
+            strict_g1=args.strict_g1,
+            smooth=args.smooth,
+            path_idx=args.path,
+            ray_to=args.ray_to,
+            verbose=args.verbose,
+        )
+        if infos and (args.smooth or args.verbose or args.ray_to is not None):
+            print(f"REPORT {path}:")
+            for line in infos:
+                print(line)
         if issues:
             total_issues += len(issues)
             print(f"FLAGGED {path}:")
@@ -218,9 +537,25 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Curve geometry utilities for @llvkagami/icons")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_audit = sub.add_parser("audit", help="Audit SVG cubic curves for saddles, spikes, and G1 jumps")
+    p_audit = sub.add_parser(
+        "audit",
+        help="Audit SVG paths (C, Q, A, L/H/V) for curvature defects, G1/G2 joins, and tip rays",
+    )
     p_audit.add_argument("files", nargs="+", help="SVG files to inspect")
-    p_audit.add_argument("--strict-g1", action="store_true", help="Flag H/V -> C joins with k(0) > 0.02")
+    p_audit.add_argument("--strict-g1", action="store_true", help="Flag H/V/L -> C joins with |k(0)| > 0.02")
+    p_audit.add_argument(
+        "--smooth",
+        action="store_true",
+        help="Enforce full-path G1 (dtheta<=1deg), G2 (dk<=0.08), and r_min>=1.6 on organic/freehand paths",
+    )
+    p_audit.add_argument("--path", type=int, default=None, help="Audit only <path> index N (0-based)")
+    p_audit.add_argument(
+        "--ray-to",
+        type=parse_point_arg,
+        default=None,
+        help="Verify terminal tangent ray points at target tip 'x,y' with clean gap",
+    )
+    p_audit.add_argument("--verbose", action="store_true", help="Print per-segment and per-join metrics")
     p_audit.set_defaults(func=cmd_audit)
 
     p_bowl = sub.add_parser("g2-bowl", help="Solve a symmetric two-segment G2-continuous bowl")

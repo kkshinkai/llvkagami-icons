@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "communication",
+    "files"
+  ],
+  "tags": [
+    "tray",
+    "badge",
+    "inbox",
+    "unread",
+    "notification",
+    "mail"
+  ],
+  "description": "Inbox tray with a circular notification badge in the top-right corner"
+}

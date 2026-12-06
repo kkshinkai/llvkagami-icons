@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "actions",
+    "objects"
+  ],
+  "tags": [
+    "pin",
+    "slash",
+    "unpin",
+    "detach",
+    "remove"
+  ],
+  "description": "Upright pushpin crossed by a diagonal slash"
+}
