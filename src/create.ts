@@ -4,6 +4,7 @@ import {
   DEFAULT_STROKE_WIDTH,
   SVG_NS,
   resolveStrokeWidth,
+  scalePrimitiveStrokeWidth,
 } from './defaults.js';
 import type { IconConstructor, IconInstance, IconNode, IconOptions } from './types.js';
 
@@ -23,12 +24,24 @@ export function resolveDocument(parent?: ParentNode | null, explicit?: Document)
   throw new Error('Cannot create an SVG icon without a parent node or Document.');
 }
 
+const DOM_ATTR_NAMES: Readonly<Record<string, string>> = {
+  fillRule: 'fill-rule',
+  strokeWidth: 'stroke-width',
+  strokeLinecap: 'stroke-linecap',
+  strokeLinejoin: 'stroke-linejoin',
+  strokeMiterlimit: 'stroke-miterlimit',
+};
+
 export function populateSVGPrimitives(doc: Document, svg: SVGSVGElement, nodes: IconNode): void {
   svg.replaceChildren();
+  const rootStroke = svg.getAttribute('stroke-width');
   for (const [tag, attrs] of nodes) {
     const child = doc.createElementNS(SVG_NS, tag);
     for (const [key, value] of Object.entries(attrs)) {
-      child.setAttribute(key === 'fillRule' ? 'fill-rule' : key, value);
+      const domKey = DOM_ATTR_NAMES[key] ?? key;
+      const resolvedValue =
+        key === 'strokeWidth' ? scalePrimitiveStrokeWidth(value, rootStroke) : value;
+      child.setAttribute(domKey, resolvedValue);
     }
     svg.appendChild(child);
   }

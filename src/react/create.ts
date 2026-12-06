@@ -12,6 +12,7 @@ import {
   DEFAULT_STROKE_WIDTH,
   DEFAULT_SVG_ATTRS,
   resolveStrokeWidth,
+  scalePrimitiveStrokeWidth,
 } from '../defaults.js';
 import type { IconNode } from '../types.js';
 import { useIconContext, type IconContextValue } from './context.js';
@@ -77,7 +78,13 @@ export function renderIconSvg(
       'aria-hidden': ariaHidden,
       ...rest,
     },
-    ...nodes.map(([tag, attrs], index) => createElement(tag, { ...attrs, key: index })),
+    ...nodes.map(([tag, attrs], index) => {
+      const resolvedAttrs =
+        attrs.strokeWidth !== undefined
+          ? { ...attrs, strokeWidth: scalePrimitiveStrokeWidth(attrs.strokeWidth, resolvedStroke) }
+          : attrs;
+      return createElement(tag, { ...resolvedAttrs, key: index });
+    }),
     children,
   );
 }

@@ -135,6 +135,22 @@ export function parseIconSVG(source: string, file: string): IconNode {
           throw new Error(`${file}: fill-rule must be "evenodd" or "nonzero"`);
         }
         cleaned[key] = value;
+      } else if (key === 'strokeWidth' || key === 'strokeMiterlimit') {
+        const numeric = Number(value);
+        if (!Number.isFinite(numeric) || numeric <= 0) {
+          throw new Error(`${file}: ${key} must be a positive finite number`);
+        }
+        cleaned[key] = value;
+      } else if (key === 'strokeLinecap') {
+        if (value !== 'butt' && value !== 'round' && value !== 'square') {
+          throw new Error(`${file}: stroke-linecap must be "butt", "round", or "square"`);
+        }
+        cleaned[key] = value;
+      } else if (key === 'strokeLinejoin') {
+        if (value !== 'miter' && value !== 'round' && value !== 'bevel') {
+          throw new Error(`${file}: stroke-linejoin must be "miter", "round", or "bevel"`);
+        }
+        cleaned[key] = value;
       } else if (!PRIMITIVE_ATTRIBUTES[node.name].includes(key)) {
         throw new Error(`${file}: unsupported <${node.name}> attribute ${key}`);
       } else {

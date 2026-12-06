@@ -20,7 +20,8 @@ export const iconNode: IconNode = [
       "x1": "6.87",
       "y1": "11.26",
       "x2": "12.74",
-      "y2": "17.13"
+      "y2": "17.13",
+      "strokeWidth": "1.25"
     }
   ],
   [

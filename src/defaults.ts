@@ -29,3 +29,16 @@ export function resolveStrokeWidth(
   }
   return (numericStroke * 24) / numericSize;
 }
+
+export function scalePrimitiveStrokeWidth(
+  childStrokeWidth: string,
+  rootStrokeWidth: number | string | null | undefined,
+): string {
+  if (rootStrokeWidth === null || rootStrokeWidth === undefined) return childStrokeWidth;
+  const childNumeric = Number(childStrokeWidth);
+  const rootNumeric = Number(rootStrokeWidth);
+  if (!Number.isFinite(childNumeric) || !Number.isFinite(rootNumeric)) return childStrokeWidth;
+  if (Math.abs(rootNumeric - DEFAULT_STROKE_WIDTH) < 1e-9) return childStrokeWidth;
+  const scaled = (childNumeric * rootNumeric) / DEFAULT_STROKE_WIDTH;
+  return String(Number(scaled.toFixed(3)));
+}

@@ -15,13 +15,15 @@ export const iconNode: IconNode = [
       "y": "11.4",
       "width": "6",
       "height": "4.4",
-      "rx": "1.1"
+      "rx": "1.1",
+      "strokeWidth": "1.25"
     }
   ],
   [
     "path",
     {
-      "d": "M10.35 11.4V9.75a1.65 1.65 0 0 1 3.3 0v1.65"
+      "d": "M10.35 11.4V9.75a1.65 1.65 0 0 1 3.3 0v1.65",
+      "strokeWidth": "1.25"
     }
   ]
 ];

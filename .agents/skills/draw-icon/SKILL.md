@@ -103,8 +103,12 @@ Apply that voice under five firm rules:
 
 ### 2. Canvas, Keylines, Spacing, and Fills
 
-All icons use a `24 × 24` canvas with centered `stroke-width="1.5"` (`0.75` units per side), `stroke-linecap="round"`, and `stroke-linejoin="round"`:
+All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="1.5"` (`0.75` units per side), `stroke-linecap="round"`, and `stroke-linejoin="round"`. `1.5` is only the **default baseline** — any expressive or optical need qualifies to relax stroke weight, caps, or joins: individual primitives may override `stroke-width` (automatically scaled proportionally when callers override `strokeWidth`), `stroke-linecap` (`butt` | `round` | `square`), `stroke-linejoin` (`miter` | `round` | `bevel`), and `stroke-miterlimit`, or use sculpted solid contours (`fill="currentColor" stroke="none"`) whenever expressiveness, typographic weight contrast (e.g. genuinely heavier `bold` `B`, crisp serifs, sharp corners), or small-size legibility benefits from it.
 
+- **Three-tier stroke-weight hierarchy**:
+  - **`1.5` (primary)**: Outer structural silhouettes, structural flaps (`folder`), simple status marks inside containers (`checkmark-*`, `x-mark-*`, `exclamation-mark-*`, `question-mark-*`, `info-*`), and spare expressive symbols inside open containers (`key-*`, `quote-bubble`).
+  - **`1.25` (interior content, structural divisions, nested subjects & multi-part precision instruments)**: Spacious solid interior content and structural lines (`text-file`, `text-page`, `text-receipt`, `text-rectangle`, `pages`, `trash`, `calendar`, `table-cells`, `reagent-bottle`, `envelope*` fold seams, `pencil*` / `eraser*` / `megaphone` structural seams), tightly enclosed multi-stroke subjects inside containers (`*-sign-coin`, `*-sign-banknote`, `*-sign-receipt`, `lock-{circle,shield,file,page}`, `banknote` center circle), and intricate multi-part precision equipment whose silhouette would turn chunky/chibi at `1.5` (`centrifuge`, `analytical-balance`).
+  - **`1.0` (liquid/sand levels, cramped enclosures & fine decorative lines)**: Translucent liquid/sand surfaces and inner glass tubes (`flask-conical`, `flask-round`, `flask-three-neck`, `test-tube`, `funnel-separatory`, `wash-bottle`, `hourglass`, `condenser-*`), scale graduations (`beaker`, `graduated-cylinder`, `flask-volumetric`), surface ornaments (`coin` / `*-sign-coin` reeded rim ridges, `coins` stack seams, `banknote` / `*-sign-banknote` corner filigree), cramped miniature UI lines (`tray-full`, `printer`, `sidebar-*`), micro-details inside `1.25` instruments (`centrifuge`, `analytical-balance`), and purely optical/ornamental wisps & highlights (`magnifying-glass`, `evaporating-dish`, `rocket`, `gavel`).
 - **Margins & density**: Visible ink stays inside `2 .. 22` (centerlines `2.75 .. 21.25`); regular live area `18 .. 18.5`; airy ink coverage `~14% .. 21%`.
 - **Diagonal negative space**: When pairing a 45° diagonal subject (such as `pencil`) with a companion curve (`scribble`), never partition the canvas into two rectangular vertical columns (which crushes the companion into a tall, pinched vertical worm). Flow the companion shape into the open triangular negative space beside the diagonal shaft so both elements keep natural, relaxed proportions.
 - **Keyline centerlines**:
@@ -143,7 +147,7 @@ Root `<svg>` must declare exactly:
 </svg>
 ```
 
-Allowed flat child primitives (optional `fill`/`stroke` of `"none"` or `"currentColor"`):
+Allowed flat child primitives (optional `fill`/`stroke` of `"none"` or `"currentColor"`, plus optional per-primitive `stroke-width`, `stroke-linecap`: `butt` | `round` | `square`, `stroke-linejoin`: `miter` | `round` | `bevel`, `stroke-miterlimit`):
 `path` (`d`, `fill-rule`: `evenodd` | `nonzero`), `line` (`x1..y2`), `polygon`/`polyline` (`points`, `fill-rule` on `polygon`), `circle` (`cx`, `cy`, `r`), `ellipse` (`cx`, `cy`, `rx`, `ry`), `rect` (`x`, `y`, `width`, `height`, `rx`, `ry`).
 
 Never use `<g>`, `<use>`, `<mask>`, `<clipPath>`, `style`, `transform`, `opacity`, filters, gradients, or hardcoded colors. Round coordinates to at most two decimal places.

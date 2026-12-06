@@ -53,6 +53,32 @@ describe('build-icons', () => {
         },
       ],
     ]);
+
+    const variedStrokeSvg = validSvg.replace(
+      '<circle cx="12" cy="12" r="10" />',
+      '<line x1="6" y1="6" x2="18" y2="6" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" />',
+    );
+    expect(parseIconSVG(variedStrokeSvg, 'varied.svg')).toEqual([
+      [
+        'line',
+        {
+          x1: '6',
+          y1: '6',
+          x2: '18',
+          y2: '6',
+          strokeWidth: '2.1',
+          strokeLinecap: 'butt',
+          strokeLinejoin: 'miter',
+          strokeMiterlimit: '4',
+        },
+      ],
+    ]);
+
+    const badCapSvg = validSvg.replace(
+      '<circle cx="12" cy="12" r="10" />',
+      '<line x1="6" y1="6" x2="18" y2="6" stroke-linecap="flat" />',
+    );
+    expect(() => parseIconSVG(badCapSvg, 'bad-cap.svg')).toThrow(/stroke-linecap/);
   });
 
   it('rejects nested groups and inline styles', () => {

@@ -96,6 +96,36 @@ describe('DOM icons', () => {
     expect(cutoutSVG.firstElementChild?.getAttribute('fill-rule')).toBe('evenodd');
     const ReactCutout = createReactIcon('cutout', cutoutNodes);
     expect(renderToStaticMarkup(<ReactCutout />)).toContain('fill-rule="evenodd"');
+
+    const variedNodes: IconNode = [
+      [
+        'line',
+        {
+          x1: '6',
+          y1: '6',
+          x2: '18',
+          y2: '6',
+          strokeWidth: '2.1',
+          strokeLinecap: 'butt',
+          strokeLinejoin: 'miter',
+          strokeMiterlimit: '4',
+        },
+      ],
+    ];
+    const variedDefault = createSVG(variedNodes);
+    expect(variedDefault.firstElementChild?.getAttribute('stroke-width')).toBe('2.1');
+    expect(variedDefault.firstElementChild?.getAttribute('stroke-linecap')).toBe('butt');
+    expect(variedDefault.firstElementChild?.getAttribute('stroke-linejoin')).toBe('miter');
+    expect(variedDefault.firstElementChild?.getAttribute('stroke-miterlimit')).toBe('4');
+
+    const variedScaled = createSVG(variedNodes, { strokeWidth: 3 });
+    expect(variedScaled.firstElementChild?.getAttribute('stroke-width')).toBe('4.2');
+
+    const ReactVaried = createReactIcon('varied', variedNodes);
+    const reactHtml = renderToStaticMarkup(<ReactVaried strokeWidth={3} />);
+    expect(reactHtml).toContain('stroke-width="4.2"');
+    expect(reactHtml).toContain('stroke-linecap="butt"');
+    expect(reactHtml).toContain('stroke-linejoin="miter"');
   });
 });
 

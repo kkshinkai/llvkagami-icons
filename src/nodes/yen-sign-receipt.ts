@@ -11,7 +11,8 @@ export const iconNode: IconNode = [
   [
     "path",
     {
-      "d": "M9.45 8.2L12 11.35L14.55 8.2"
+      "d": "M9.45 8.2L12 11.35L14.55 8.2",
+      "strokeWidth": "1.25"
     }
   ],
   [
@@ -20,7 +21,8 @@ export const iconNode: IconNode = [
       "x1": "12",
       "y1": "11.35",
       "x2": "12",
-      "y2": "15.85"
+      "y2": "15.85",
+      "strokeWidth": "1.25"
     }
   ],
   [
@@ -29,7 +31,8 @@ export const iconNode: IconNode = [
       "x1": "9.55",
       "y1": "12.15",
       "x2": "14.45",
-      "y2": "12.15"
+      "y2": "12.15",
+      "strokeWidth": "1.25"
     }
   ],
   [
@@ -38,7 +41,8 @@ export const iconNode: IconNode = [
       "x1": "9.55",
       "y1": "14.2",
       "x2": "14.45",
-      "y2": "14.2"
+      "y2": "14.2",
+      "strokeWidth": "1.25"
     }
   ]
 ];
