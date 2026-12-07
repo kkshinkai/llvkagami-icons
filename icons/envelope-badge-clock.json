@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "communication",
+    "time"
+  ],
+  "tags": [
+    "envelope",
+    "clock",
+    "schedule",
+    "later",
+    "snooze",
+    "pending",
+    "mail",
+    "email"
+  ]
+}

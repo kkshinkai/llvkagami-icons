@@ -136,6 +136,7 @@ export const ICON_LEXICON: IconLexicon = {
     'conical',
     'dash',
     'decrease',
+    'front',
     'full',
     'grid',
     'horizontal',
@@ -151,6 +152,7 @@ export const ICON_LEXICON: IconLexicon = {
     'separatory',
     'size',
     'smaller',
+    'stack',
     'straight',
     'subscript',
     'superscript',
@@ -228,7 +230,7 @@ export const ICON_LEXICON: IconLexicon = {
     'up',
   ],
   connectors: ['and', 'on'],
-  badgeModifiers: ['key', 'minus', 'plus', 'shield'],
+  badgeModifiers: ['clock', 'key', 'minus', 'plus', 'shield'],
   statesAndStyles: ['badge', 'broken', 'fill', 'open', 'slash'],
 } as const;
 
