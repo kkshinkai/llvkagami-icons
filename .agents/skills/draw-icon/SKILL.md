@@ -52,16 +52,26 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 **Hard build-time enforcement**: `scripts/build-icons.ts` validates every icon name against the closed-world token registry in `scripts/icon-lexicon.ts` and the structural grammar rules below. Never invent unregistered tokens or work around validation errors — if a genuinely new physical object or modifier is needed, register it explicitly in `scripts/icon-lexicon.ts` so it is reviewed in the diff.
 
 ### Core Rules
-- **Closed lexicon and concrete visual forms**: Use only lowercase `kebab-case` tokens registered in `scripts/icon-lexicon.ts`, separating every English word faithfully with `-` (never fusing multi-word terms). Name concrete visual forms, never abstract UI actions (`magnifying-glass`, not `search`; `house`, not `home`; `person`, not `user`; `table-cells`, not `table`; `tray-and-arrow-down`, not `download`). Put functional/domain synonyms in `tags`.
+- **Closed lexicon and concrete visual forms**: Use only lowercase `kebab-case` tokens registered in `scripts/icon-lexicon.ts`, separating distinct English words with `-`. Name concrete visual forms, never abstract UI actions (`magnifying-glass`, not `search`; `house`, not `home`; `person`, not `user`; `table-cells`, not `table`; `tray-and-arrow-down`, not `download`). Put functional/domain synonyms in `tags`.
 - **No permanent name-stability guarantee**: Even in stable releases, prefer clean, consistent renames over keeping legacy aliases or awkward historical names.
-- **Inner content before container (`<content>-<container>`)**: What sits inside comes before the carrier (`text-file`, `text-receipt`, `checkmark-circle`, `x-mark-shield-fill`). Reversed names (`file-text`, `receipt-text`, `circle-checkmark`) are rejected by `scripts/build-icons.ts`.
-- **Root noun before subtype or state (`<subject>-<subtype>`, `<subject>-<state>`)**: Structural sub-types and states follow the base object (`flask-conical`, `condenser-coil`, `funnel-separatory`, `wallet-bifold`, `building-classical-columns`, `folder-open`, `bell-slash`). Standalone natural compound nouns keep natural English order (`evaporating-dish`, `graduated-cylinder`, `wash-bottle`, `crucible-tongs`, `test-tube`).
-- **Paired objects and dual vs. double-headed arrows**: Join distinct side-by-side objects with `and` (`mortar-and-pestle`, `tray-and-arrow-down`). Separate parallel opposite arrows (`arrow-up-arrow-down`, `arrow-right-arrow-left`) from a single shaft with two heads (`arrow-up-and-down`, `arrow-left-and-right`).
-- **Standard corner badges omit `-dot`**: An unadorned corner notification dot uses `-badge` directly (`bell-badge`), never `-badge-dot`. `-badge-<modifier>` applies strictly to detachable corner badges where removing the symbol and restoring the cutout leaves an intact standalone icon (`bell-badge-plus`, `bell-badge-minus`). Never label intrinsic parts (page fold, chimney, sparkles, sound waves, centered emblems) as `badge`.
-- **Canonical slot order (inner to outer)**: `<content>-<subject/container>-<on/and ...>-<open>-<slash>-<badge-*>-<fill>`. `-fill` is always final (`checkmark-circle-fill`, `x-mark-shield-fill`).
-- **Preserved sheet roots**:
-  - Keep `file` (not `document`) for the folded dog-ear sheet root (`file`, `text-file`).
-  - Keep `page` / `pages` for the clean rounded sheet and turning-page stack (`text-page`, `text-pages`).
+- **Four mutually exclusive spatial relationships**:
+  1. **Inside a container (`<content>-<container>`)**: What sits inside comes before the carrier (`text-file`, `arrow-up-file`, `lock-page`, `info-text-page`, `text-receipt`, `checkmark-circle`, `x-mark-shield-fill`). Reversed names (`file-text`, `receipt-text`, `circle-checkmark`) are rejected by `scripts/build-icons.ts`.
+  2. **Corner badge (`<subject>-badge[-<modifier>]`)**: A reduced detachable symbol attached to a corner where removing it and restoring the cutout leaves an intact standalone icon (`bell-badge`, `bell-badge-plus`, `envelope-badge-clock`, `text-page-badge-magnifying-glass`). An unadorned notification dot omits `-dot` (`bell-badge`). Never label intrinsic parts (page fold, chimney, sparkles, sound waves, centered emblems) as `badge`.
+  3. **Layered overlap (`<foreground>-on-<background>`)**: A foreground object physically occluding a background object behind it (`file-on-file`, `file-on-clipboard`, `file-on-trash`, `text-page-on-clipboard`, `square-on-square`). Keep foreground lower-left and background upper-right consistently across `-on-` icons, with a crisp uniform breathing gap (`~1.0 .. 1.25` visible air). Reserve `-on-` strictly for universal physical layering metaphors (duplicate, paste, discard), not arbitrary Cartesian products.
+  4. **Side-by-side / co-equal interaction (`<A>-and-<B>`)**: Two co-equal elements arranged side by side or interacting without corner-badge subordination or layered occlusion (`mortar-and-pestle`, `tray-and-arrow-down`, `pencil-and-scribble`, `bell-and-waves-left-and-right`, `arrow-up-and-down`). Separate parallel opposite arrows (`arrow-up-arrow-down`, `arrow-right-arrow-left`) from a single double-headed shaft (`arrow-up-and-down`, `arrow-left-and-right`).
+- **Three mutually exclusive multiplicity rules (numbers, stacks, plurals)**:
+  1. **Exact countable 2 or 3 instances → trailing digit (`-2`, `-3`)**: Use a trailing count digit rather than an English plural whenever the exact count is visually distinct (`person-2`, `person-3`, `chevron-left-2`, `building-2`, `tray-2`, `line-horizontal-3`, `slider-horizontal-3`). Also use digits for literal heading levels (`heading-1`..`heading-6`) and grid dimensions (`square-grid-1x2`..`3x3`).
+  2. **Neatly stacked planar objects → `-stack`**: Use `-stack` (not plurals) for receding or stacked sheets/cards (`envelope-stack`, `photo-stack`, `square-stack`).
+  3. **English plural (`-s`) → intrinsic groups or pairs only**: Reserve plurals strictly for objects that exist naturally as inseparable pairs or uncounted clusters (`coins`, `text-pages`, `sparkles`, `waves`, `table-cells`, `curly-braces`, `square-brackets`, `scissors`, `tongs`, `building-classical-columns`, `text-format-numbers`). Never pluralize countable roots (`persons`, `folders`, `files`, `envelopes`, `chevrons`, `trays`).
+- **Root noun before subtype or state (`<subject>-<subtype>`, `<subject>-<state>`)**: Structural sub-types and states follow the base object (`flask-conical`, `condenser-coil`, `funnel-separatory`, `wallet-bifold`, `building-classical-columns`, `folder-open`, `bell-slash`, `link-broken`). Standalone natural compound nouns keep natural English order (`evaporating-dish`, `graduated-cylinder`, `wash-bottle`, `crucible-tongs`, `test-tube`).
+- **Fill policy (`-fill`)**:
+  - `-fill` is reserved strictly for icons with a closed outer body (closed containers such as `circle`, `square`, `shield`, `diamond`, `triangle`, `octagon`, `bubble`, and closed physical silhouettes such as `bookmark`, `star`, `heart`, `bell`, `pin`, `house`, `folder`, `envelope`, `trash`, `lock`, `archive-box`, `delete-left`).
+  - Open single-stroke skeletal glyphs (bare arrows, chevrons, bare status marks, typography/formatting letters, lists, text alignment, magnifying glass, bare link, math signs) never take `-fill` unless enclosed in a closed container.
+  - Prioritize `-fill` on active-state / toggle / navigation icons first rather than mechanically duplicating every closed object.
+- **Canonical slot order (inner to outer)**: `<content>-<subject/container>[-<count>]-<on/and ...>-<open>-<slash|broken>-<badge[-mod]>-<fill>`. `-fill` is always final (`checkmark-circle-fill`, `x-mark-shield-fill`).
+- **Preserved sheet and carrier roots**:
+  - Keep `file` (not `document`) for the folded dog-ear file root (`file`, `text-file`, `arrow-up-file`, `lock-file`, `file-on-clipboard`).
+  - Keep `page` / `pages` for an abstract in-app content page / memo / note carrier (never an empty vertical rectangle — bare `page` without content is disallowed; use `text-page`, `lock-page`, `info-text-page`, `text-pages`).
   - Keep `receipt` for the serrated paper slip container (`text-receipt`, `dollar-sign-receipt`, `yen-sign-receipt`, `sterling-sign-receipt`, `euro-sign-receipt`).
 - **Currency signs use `*-sign`**: Name standalone currency glyphs `<currency>-sign` (`dollar-sign`, `euro-sign`, `bitcoin-sign`, `colon-currency-sign`).
 - **Directional arrows**:
@@ -74,10 +84,12 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 
 | Group | Canonical tokens | Do not use |
 |---|---|---|
-| Styles & states | `fill`, `slash`, `badge`, `open` | `off` (`slash`), `badge-dot` (`badge`), `ring` (`waves-left-and-right`) |
-| Marks & symbols | `checkmark`, `x-mark`, `exclamation-mark`, `question-mark`, `plus`, `minus`, `sign`, `text` | `check`, `tick`, `close`, `cross` |
-| Containers | `circle`, `square`, `diamond`, `triangle`, `octagon`, `shield`, `file`, `page`, `pages`, `receipt`, `tray` | `document` (`file`) |
-| Directions & motion | `up`, `down`, `left`, `right`, `clockwise`, `counterclockwise`, `u-turn`, `turn`, `to-line`, `and` | `counter-clockwise` |
+| Styles & states | `fill`, `slash`, `broken`, `badge`, `open`, `stack` | `off` (`slash`), `badge-dot` (`badge`), `ring` (`waves-left-and-right`) |
+| Spatial connectors | `on`, `and` | — |
+| Multiplicity | `-2`, `-3`, `-stack`, `1x2`..`3x3` | `persons`/`people` (`person-2`), `chevrons` (`chevron-*-2`), `files`/`folders`/`envelopes`/`mails`/`trays` |
+| Marks & symbols | `checkmark`, `x-mark`, `exclamation-mark`, `question-mark`, `info`, `plus`, `minus`, `sign`, `text` | `check`, `tick`, `close`, `cross` |
+| Containers | `circle`, `square`, `diamond`, `triangle`, `octagon`, `shield`, `bubble`, `file`, `page`, `pages`, `clipboard`, `receipt`, `rectangle`, `tray` | `document` (`file`), bare `page` |
+| Directions & motion | `up`, `down`, `left`, `right`, `clockwise`, `counterclockwise`, `u-turn`, `turn`, `to-line` | `counter-clockwise` |
 | Physical subjects | `arrow`, `bell`, `bookmark`, `calendar`, `folder`, `house`, `magnifying-glass`, `person`, `rocket`, `sparkles`, `table-cells`, `hand-thumbs-up`, `hand-thumbs-down`, `building-classical-columns`, `wallet-bifold` | `search`, `home`, `user`, `doc`, `bank`, `download`, `upload` |
 
 ---
@@ -122,7 +134,7 @@ All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="
     - **Lower-left side (`y >= x`) has ZERO gap**: every crossed stroke/curve MUST terminate directly on the slash centerline `y = x` (`x === y`) with no air gap on the lower-left side.
     - **Upper-right side (`x > y`) opens a one-sided knockout gap**: every crossed stroke/curve is trimmed mathematically (analytic circle/line intersection or de Casteljau curve splitting) at `x - y = 4.8` (perpendicular centerline distance `3.39`, leaving **`~1.9` visible white air** strictly on the upper-right side).
     - **NEVER** open gaps on both sides of a `-slash`, and **NEVER** erase defining interior details (such as an eraser's sleeve divider or a pin's needle) on the intact side.
-  - Layered overlaps (`person-2`, `hand-thumbs-up-hand-thumbs-down`) keep the foreground intact and trim the background by `~1.25 .. 1.4` visible air.
+  - Layered overlaps (`person-2`, `hand-thumbs-up-and-hand-thumbs-down`) keep the foreground intact and trim the background by `~1.25 .. 1.4` visible air.
 - **Corners & `-fill` variants**:
   - Radii: outer frames `1.5 .. 1.75`, inner parts `1 .. 1.25`, concentric `max(0, outerRadius - gap)`.
   - Outline icons use `stroke="currentColor" fill="none"` (only small `2 .. 2.5` dots may use solid `fill`).

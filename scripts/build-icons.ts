@@ -19,6 +19,8 @@ import {
   BANNED_SYNONYM_TOKENS,
   CONTAINER_TOKENS,
   CONTENT_TOKENS,
+  FILLABLE_CONTAINER_TOKENS,
+  NON_FILLABLE_SKELETAL_ROOTS,
   RESERVED_TOKENS,
 } from './icon-lexicon.js';
 
@@ -360,34 +362,18 @@ export function validateIconName(name: string): void {
     }
   }
 
-  // 4. Enforce connector placement.
-  if (tokens[0] === 'and' || tokens[tokens.length - 1] === 'and') {
-    throw new Error(`${name}.svg: connector "and" cannot be the first or last segment`);
+  // 4. Enforce connector placement ("and" and "on").
+  const CONNECTOR_TOKENS = new Set(['and', 'on']);
+  if (CONNECTOR_TOKENS.has(tokens[0]) || CONNECTOR_TOKENS.has(tokens[tokens.length - 1])) {
+    throw new Error(`${name}.svg: connector "${CONNECTOR_TOKENS.has(tokens[0]) ? tokens[0] : tokens[tokens.length - 1]}" cannot be the first or last segment`);
   }
   for (let i = 1; i < tokens.length; i += 1) {
-    if (tokens[i] === 'and' && tokens[i - 1] === 'and') {
-      throw new Error(`${name}.svg: duplicate consecutive connector "and"`);
+    if (CONNECTOR_TOKENS.has(tokens[i]) && CONNECTOR_TOKENS.has(tokens[i - 1])) {
+      throw new Error(`${name}.svg: consecutive connectors "${tokens[i - 1]}-${tokens[i]}" are not allowed`);
     }
   }
 
-  // 5. Enforce content-before-container order (<content>-<container>).
-  let lastContentIndex = -1;
-  let firstContainerIndex = -1;
-  for (let i = 0; i < tokens.length; i += 1) {
-    if (CONTENT_TOKENS.has(tokens[i])) {
-      lastContentIndex = i;
-    }
-    if (CONTAINER_TOKENS.has(tokens[i]) && firstContainerIndex === -1) {
-      firstContainerIndex = i;
-    }
-  }
-  if (lastContentIndex !== -1 && firstContainerIndex !== -1 && lastContentIndex > firstContainerIndex) {
-    throw new Error(
-      `${name}.svg: content "${tokens[lastContentIndex]}" must precede container "${tokens[firstContainerIndex]}" (<content>-<container>)`,
-    );
-  }
-
-  // 6. Enforce canonical tail slot order: <open> -> <slash> -> <badge(-mod)> -> <fill>.
+  // 5. Enforce canonical tail slot order: <open> -> <slash|broken> -> <badge[-mod]> -> <fill>.
   const fillIndex = tokens.indexOf('fill');
   if (fillIndex !== -1 && fillIndex !== tokens.length - 1) {
     throw new Error(`${name}.svg: "fill" must always be the final segment`);
@@ -396,8 +382,17 @@ export function validateIconName(name: string): void {
   if (slashIndex === 0) {
     throw new Error(`${name}.svg: "slash" must follow a subject`);
   }
-  if (slashIndex !== -1 && badgeIndex !== -1 && slashIndex > badgeIndex) {
-    throw new Error(`${name}.svg: "slash" must precede "badge"`);
+  const brokenIndex = tokens.indexOf('broken');
+  if (brokenIndex === 0) {
+    throw new Error(`${name}.svg: "broken" must follow a subject`);
+  }
+  if (slashIndex !== -1 && brokenIndex !== -1) {
+    throw new Error(`${name}.svg: cannot combine "slash" and "broken" in the same icon name`);
+  }
+  const disruptionIndex = slashIndex !== -1 ? slashIndex : brokenIndex;
+  const disruptionToken = slashIndex !== -1 ? 'slash' : 'broken';
+  if (disruptionIndex !== -1 && badgeIndex !== -1 && disruptionIndex > badgeIndex) {
+    throw new Error(`${name}.svg: "${disruptionToken}" must precede "badge"`);
   }
   const openIndex = tokens.indexOf('open');
   if (openIndex === 0) {
@@ -405,10 +400,10 @@ export function validateIconName(name: string): void {
   }
   if (
     openIndex !== -1 &&
-    ((slashIndex !== -1 && openIndex > slashIndex) ||
+    ((disruptionIndex !== -1 && openIndex > disruptionIndex) ||
       (badgeIndex !== -1 && openIndex > badgeIndex))
   ) {
-    throw new Error(`${name}.svg: "open" must precede "slash" and "badge"`);
+    throw new Error(`${name}.svg: "open" must precede "slash", "broken", and "badge"`);
   }
   if (badgeIndex !== -1) {
     const afterBadge = tokens.slice(badgeIndex + 1, fillIndex === -1 ? tokens.length : fillIndex);
@@ -420,7 +415,87 @@ export function validateIconName(name: string): void {
     }
   }
 
-  // 7. Enforce compound subject integrity.
+  // Extract core tokens before tail slots (<open>, <slash|broken>, <badge>, <fill>).
+  const tailIndices = [openIndex, disruptionIndex, badgeIndex, fillIndex].filter(idx => idx !== -1);
+  const tailStart = tailIndices.length > 0 ? Math.min(...tailIndices) : tokens.length;
+  for (let i = tailStart; i < tokens.length; i += 1) {
+    if (CONNECTOR_TOKENS.has(tokens[i]) && (badgeIndex === -1 || i < badgeIndex)) {
+      throw new Error(`${name}.svg: connector "${tokens[i]}" must precede tail state modifiers`);
+    }
+  }
+  const coreTokens = tokens.slice(0, tailStart);
+
+  // Split core tokens into spatial clauses by "on" / "and" and validate each clause.
+  const clauses: string[][] = [[]];
+  for (const token of coreTokens) {
+    if (CONNECTOR_TOKENS.has(token)) {
+      clauses.push([]);
+    } else {
+      clauses[clauses.length - 1].push(token);
+    }
+  }
+
+  for (const clause of clauses) {
+    // 5a. Disallow bare "page" without content (abstract content carrier rule).
+    if (clause.length === 1 && clause[0] === 'page') {
+      throw new Error(
+        `${name}.svg: bare "page" without content is disallowed; "page" is an abstract content carrier (use e.g. "text-page", "lock-page")`,
+      );
+    }
+
+    // 5b. Enforce content-before-container order (<content>-<container>) within each clause.
+    let lastContentIndex = -1;
+    let firstContainerIndex = -1;
+    for (let i = 0; i < clause.length; i += 1) {
+      if (CONTENT_TOKENS.has(clause[i])) {
+        lastContentIndex = i;
+      }
+      if (CONTAINER_TOKENS.has(clause[i]) && firstContainerIndex === -1) {
+        firstContainerIndex = i;
+      }
+    }
+    if (lastContentIndex !== -1 && firstContainerIndex !== -1 && lastContentIndex > firstContainerIndex) {
+      throw new Error(
+        `${name}.svg: content "${clause[lastContentIndex]}" must precede container "${clause[firstContainerIndex]}" (<content>-<container>)`,
+      );
+    }
+  }
+
+  // 6. Enforce numeric count, heading-level, and grid-dimension placement.
+  const HEADING_ONLY_DIGITS = new Set(['1', '4', '5', '6']);
+  const COUNT_DIGITS = new Set(['2', '3']);
+  for (let i = 0; i < tokens.length; i += 1) {
+    const token = tokens[i];
+    if (HEADING_ONLY_DIGITS.has(token)) {
+      if (i === 0 || tokens[i - 1] !== 'heading') {
+        throw new Error(`${name}.svg: level digit "${token}" must immediately follow "heading"`);
+      }
+    } else if (COUNT_DIGITS.has(token)) {
+      if (i === 0) {
+        throw new Error(`${name}.svg: count digit "${token}" cannot be the first segment`);
+      }
+      if (i >= tailStart) {
+        throw new Error(`${name}.svg: count digit "${token}" must precede tail state modifiers`);
+      }
+    } else if (/^[1-3]x[1-3]$/.test(token)) {
+      if (i === 0 || tokens[i - 1] !== 'grid') {
+        throw new Error(`${name}.svg: grid dimension "${token}" must immediately follow "grid"`);
+      }
+    }
+  }
+
+  // 7. Enforce "-fill" eligibility (reject open single-stroke skeletons unless wrapped in a closed container).
+  if (fillIndex !== -1) {
+    const hasFillableContainer = coreTokens.some(token => FILLABLE_CONTAINER_TOKENS.has(token));
+    const rootToken = coreTokens[0];
+    if (!hasFillableContainer && rootToken && NON_FILLABLE_SKELETAL_ROOTS.has(rootToken)) {
+      throw new Error(
+        `${name}.svg: open skeletal root "${rootToken}" cannot take "-fill" unless wrapped in a closed container`,
+      );
+    }
+  }
+
+  // 8. Enforce compound subject integrity.
   for (let i = 0; i < tokens.length; i += 1) {
     if (tokens[i] === 'thumbs') {
       if (tokens[i - 1] !== 'hand' || (tokens[i + 1] !== 'up' && tokens[i + 1] !== 'down')) {
@@ -429,7 +504,7 @@ export function validateIconName(name: string): void {
     }
   }
 
-  // 8. Enforce arrow direction and pairing grammar.
+  // 9. Enforce arrow direction and pairing grammar.
   validateArrowGrammar(name, tokens);
 }
 

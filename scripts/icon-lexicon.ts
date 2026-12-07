@@ -19,7 +19,7 @@ export const ICON_LEXICON: IconLexicon = {
   subjects: [
     'align',
     'analytical',
-    'archivebox',
+    'archive',
     'arrow',
     'at',
     'balance',
@@ -29,6 +29,7 @@ export const ICON_LEXICON: IconLexicon = {
     'bold',
     'bookmark',
     'bottle',
+    'box',
     'braces',
     'brackets',
     'building',
@@ -53,6 +54,7 @@ export const ICON_LEXICON: IconLexicon = {
     'eye',
     'flask',
     'folder',
+    'format',
     'forward',
     'funnel',
     'gavel',
@@ -77,7 +79,7 @@ export const ICON_LEXICON: IconLexicon = {
     'number',
     'palette',
     'paperclip',
-    'paragraphsign',
+    'paragraph',
     'pencil',
     'person',
     'pestle',
@@ -100,7 +102,6 @@ export const ICON_LEXICON: IconLexicon = {
     'switch',
     'table',
     'test',
-    'textformat',
     'tongs',
     'trash',
     'tube',
@@ -251,21 +252,77 @@ export const CONTENT_TOKENS: ReadonlySet<string> = new Set(ICON_LEXICON.contents
 export const CONTAINER_TOKENS: ReadonlySet<string> = new Set(ICON_LEXICON.containers);
 export const BADGE_MODIFIER_TOKENS: ReadonlySet<string> = new Set(ICON_LEXICON.badgeModifiers);
 
+/** Closed containers that can always take a trailing "-fill" variant. */
+export const FILLABLE_CONTAINER_TOKENS: ReadonlySet<string> = new Set(
+  ICON_LEXICON.containers.filter(token => token !== 'groove'),
+);
+
+/**
+ * Open single-stroke skeletal roots that cannot take "-fill" unless wrapped in
+ * a fillable container (e.g. "checkmark-circle-fill" is valid; "checkmark-fill" is not).
+ */
+export const NON_FILLABLE_SKELETAL_ROOTS: ReadonlySet<string> = new Set([
+  'align',
+  'arrow',
+  'at',
+  'bold',
+  'character',
+  'checklist',
+  'checkmark',
+  'chevron',
+  'curly',
+  'ellipsis',
+  'exclamation',
+  'heading',
+  'highlighter',
+  'indent',
+  'info',
+  'italic',
+  'link',
+  'list',
+  'magnifying',
+  'minus',
+  'number',
+  'paragraph',
+  'plus',
+  'question',
+  'radical',
+  'strikethrough',
+  'sum',
+  'text',
+  'underline',
+  'x',
+]);
+
 export const RESERVED_TOKENS: Readonly<Record<string, string>> = {};
 
 export const BANNED_SYNONYM_TOKENS: Readonly<Record<string, string>> = {
+  archivebox: 'archive-box',
   bank: 'building-classical-columns',
+  buildings: 'building-2',
   check: 'checkmark',
+  chevrons: 'chevron-<direction>-2',
   close: 'x-mark',
   counter: 'counterclockwise',
   cross: 'x-mark',
   doc: 'file',
   document: 'file',
+  envelopes: 'envelope-stack',
+  files: 'file-on-file',
+  folders: 'folder-stack',
+  gears: 'gear-2',
   home: 'house',
+  mails: 'envelope-stack',
   off: 'slash',
+  paragraphsign: 'paragraph-sign',
+  people: 'person-2',
+  persons: 'person-2',
+  photos: 'photo-stack',
   ring: 'waves-left-and-right',
   search: 'magnifying-glass',
+  textformat: 'text-format',
   tick: 'checkmark',
+  trays: 'tray-2',
   user: 'person',
   users: 'person-2',
 };

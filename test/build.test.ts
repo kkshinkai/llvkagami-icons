@@ -186,6 +186,11 @@ describe('build-icons', () => {
     expect(() => validateIconName('text-pages')).not.toThrow();
     expect(() => validateIconName('text-receipt')).not.toThrow();
     expect(() => validateIconName('hand-thumbs-up')).not.toThrow();
+    expect(() => validateIconName('file-badge-key')).not.toThrow();
+    expect(() => validateIconName('bookmark-fill')).not.toThrow();
+    expect(() => validateIconName('chevron-left-2')).not.toThrow();
+    expect(() => validateIconName('link-broken')).not.toThrow();
+    expect(() => validateIconName('file-on-clipboard')).not.toThrow();
 
     // Closed lexicon blocks unregistered tokens
     expect(() => validateIconName('foo-bar')).toThrow(/icon-lexicon/);
@@ -198,20 +203,37 @@ describe('build-icons', () => {
     expect(() => validateIconName('circle-checkmark')).toThrow(/must precede container/);
     expect(() => validateIconName('shield-x-mark')).toThrow(/must precede container/);
 
-    // Banned synonyms and abstract UI actions
+    // Abstract content carrier rule blocks bare "page"
+    expect(() => validateIconName('page')).toThrow(/bare "page"/);
+    expect(() => validateIconName('page-on-clipboard')).toThrow(/bare "page"/);
+
+    // Banned synonyms, non-canonical plurals, and abstract UI actions
     expect(() => validateIconName('bell-off')).toThrow(/slash/);
     expect(() => validateIconName('bell-ring')).toThrow(/waves-left-and-right/);
     expect(() => validateIconName('check')).toThrow(/checkmark/);
     expect(() => validateIconName('bank')).toThrow(/building-classical-columns/);
+    expect(() => validateIconName('persons')).toThrow(/person-2/);
+    expect(() => validateIconName('chevrons-left')).toThrow(/chevron-<direction>-2/);
+    expect(() => validateIconName('envelopes')).toThrow(/envelope-stack/);
     expect(() => validateIconName('download')).toThrow(/abstract UI action/);
     expect(() => validateIconName('upload')).toThrow(/abstract UI action/);
     expect(() => validateIconName('delete')).toThrow(/abstract UI action/);
 
-    // Tail slot order and badge rules
+    // Connectors, tail slot order, badge rules, and fill eligibility
+    expect(() => validateIconName('on-file')).toThrow(/connector "on"/);
+    expect(() => validateIconName('file-on-on-file')).toThrow(/consecutive connectors/);
     expect(() => validateIconName('folder-fill-badge-plus')).toThrow(/final segment/);
     expect(() => validateIconName('bell-badge-slash')).toThrow(/must precede "badge"/);
+    expect(() => validateIconName('link-badge-broken')).toThrow(/must precede "badge"/);
+    expect(() => validateIconName('link-slash-broken')).toThrow(/cannot combine "slash" and "broken"/);
     expect(() => validateIconName('badge-plus')).toThrow(/follow a subject/);
     expect(() => validateIconName('bell-badge-dot')).toThrow(/dot/);
+    expect(() => validateIconName('2-person')).toThrow(/cannot be the first segment/);
+    expect(() => validateIconName('person-badge-2')).toThrow(/approved badge modifier/);
+    expect(() => validateIconName('arrow-up-fill')).toThrow(/open skeletal root/);
+    expect(() => validateIconName('bold-fill')).toThrow(/open skeletal root/);
+    expect(() => validateIconName('magnifying-glass-fill')).toThrow(/open skeletal root/);
+    expect(() => validateIconName('checkmark-fill')).toThrow(/open skeletal root/);
 
     // Compound subject integrity
     expect(() => validateIconName('thumbs-up')).toThrow(/hand-thumbs-up/);
