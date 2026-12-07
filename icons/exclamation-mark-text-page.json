@@ -1,0 +1,16 @@
+{
+  "status": "stable",
+  "categories": [
+    "files",
+    "status"
+  ],
+  "tags": [
+    "exclamation",
+    "warning",
+    "alert",
+    "notice",
+    "page",
+    "text",
+    "document"
+  ]
+}

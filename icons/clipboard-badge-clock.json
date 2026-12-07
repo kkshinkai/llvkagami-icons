@@ -1,0 +1,15 @@
+{
+  "status": "stable",
+  "categories": [
+    "files",
+    "time"
+  ],
+  "tags": [
+    "clipboard",
+    "clock",
+    "history",
+    "recent",
+    "schedule",
+    "pending"
+  ]
+}

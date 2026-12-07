@@ -173,6 +173,7 @@ describe('build-icons', () => {
     expect(() => validateIconName('bell-slash')).not.toThrow();
     expect(() => validateIconName('bell-badge')).not.toThrow();
     expect(() => validateIconName('bell-badge-plus')).not.toThrow();
+    expect(() => validateIconName('text-page-badge-magnifying-glass')).not.toThrow();
     expect(() => validateIconName('checkmark-circle-fill')).not.toThrow();
     expect(() => validateIconName('arrow-up-left')).not.toThrow();
     expect(() => validateIconName('arrow-up-and-down')).not.toThrow();
@@ -182,7 +183,7 @@ describe('build-icons', () => {
     expect(() => validateIconName('file')).not.toThrow();
     expect(() => validateIconName('text-file')).not.toThrow();
     expect(() => validateIconName('text-page')).not.toThrow();
-    expect(() => validateIconName('pages')).not.toThrow();
+    expect(() => validateIconName('text-pages')).not.toThrow();
     expect(() => validateIconName('text-receipt')).not.toThrow();
     expect(() => validateIconName('hand-thumbs-up')).not.toThrow();
 

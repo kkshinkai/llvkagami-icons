@@ -412,7 +412,8 @@ export function validateIconName(name: string): void {
   }
   if (badgeIndex !== -1) {
     const afterBadge = tokens.slice(badgeIndex + 1, fillIndex === -1 ? tokens.length : fillIndex);
-    if (afterBadge.length > 1 || (afterBadge.length === 1 && !BADGE_MODIFIER_TOKENS.has(afterBadge[0]))) {
+    const badgeModifier = afterBadge.join('-');
+    if (afterBadge.length > 0 && !BADGE_MODIFIER_TOKENS.has(badgeModifier)) {
       throw new Error(
         `${name}.svg: "badge" may only be followed by an approved badge modifier (${[...BADGE_MODIFIER_TOKENS].join(', ')}) and optional trailing "fill"`,
       );

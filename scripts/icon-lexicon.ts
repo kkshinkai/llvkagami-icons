@@ -19,6 +19,7 @@ export const ICON_LEXICON: IconLexicon = {
   subjects: [
     'align',
     'analytical',
+    'archivebox',
     'arrow',
     'at',
     'balance',
@@ -230,7 +231,7 @@ export const ICON_LEXICON: IconLexicon = {
     'up',
   ],
   connectors: ['and', 'on'],
-  badgeModifiers: ['clock', 'key', 'minus', 'plus', 'shield'],
+  badgeModifiers: ['clock', 'key', 'magnifying-glass', 'minus', 'plus', 'shield'],
   statesAndStyles: ['badge', 'broken', 'fill', 'open', 'slash'],
 } as const;
 
