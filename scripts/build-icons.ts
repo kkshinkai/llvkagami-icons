@@ -251,6 +251,18 @@ function isPerpendicularCardinal(a: string, b: string): boolean {
   );
 }
 
+function isContainerTokenAt(tokens: readonly string[], index: number): boolean {
+  const token = tokens[index];
+  if (!CONTAINER_TOKENS.has(token)) return false;
+  // "triangle-head" is an arrowhead style modifier, not a triangle container.
+  if (token === 'triangle' && tokens[index + 1] === 'head') return false;
+  // "<shape>-path" (e.g. "rectangle-path", "square-path", "triangle-path") is a motion path, not a container.
+  if ((token === 'rectangle' || token === 'square' || token === 'triangle') && tokens[index + 1] === 'path') {
+    return false;
+  }
+  return true;
+}
+
 function validateArrowGrammar(name: string, tokens: readonly string[]): void {
   if (tokens[0] !== 'arrow') return;
 
@@ -258,12 +270,19 @@ function validateArrowGrammar(name: string, tokens: readonly string[]): void {
   const coreEnd = tokens.findIndex(
     (token, index) =>
       index > 0 &&
-      (CONTAINER_TOKENS.has(token) ||
+      (isContainerTokenAt(tokens, index) ||
         token === 'slash' ||
         token === 'badge' ||
         token === 'fill'),
   );
-  const core = coreEnd === -1 ? tokens : tokens.slice(0, coreEnd);
+  const fullCore = coreEnd === -1 ? tokens : tokens.slice(0, coreEnd);
+  // Strip optional style modifier ("triangle-head" or "shape") immediately after "arrow" when validating directions.
+  let core: readonly string[] = fullCore;
+  if (fullCore[1] === 'triangle' && fullCore[2] === 'head') {
+    core = ['arrow', ...fullCore.slice(3)];
+  } else if (fullCore[1] === 'shape') {
+    core = ['arrow', ...fullCore.slice(2)];
+  }
 
   if (core.length === 3 && CARDINAL_DIRECTIONS.has(core[1]) && CARDINAL_DIRECTIONS.has(core[2])) {
     const [, first, second] = core;
@@ -298,7 +317,8 @@ function validateArrowGrammar(name: string, tokens: readonly string[]): void {
   }
 
   if (core[1] === 'turn') {
-    if (core.length !== 4 || !isPerpendicularCardinal(core[2], core[3])) {
+    const turnCore = core[core.length - 1] === '2' ? core.slice(0, -1) : core;
+    if (turnCore.length !== 4 || !isPerpendicularCardinal(turnCore[2], turnCore[3])) {
       throw new Error(
         `${name}.svg: "arrow-turn" must use two perpendicular cardinal directions (<from>-<to>)`,
       );
@@ -320,6 +340,46 @@ function validateArrowGrammar(name: string, tokens: readonly string[]): void {
   if (core.includes('to') || core.includes('line')) {
     if (core.length !== 4 || !CARDINAL_DIRECTIONS.has(core[1]) || core[2] !== 'to' || core[3] !== 'line') {
       throw new Error(`${name}.svg: boundary arrows must use "arrow-<direction>-to-line"`);
+    }
+  }
+
+  // Validate diagonal direction ordering inside compound arrow clauses (e.g. arrow-up-left-and-arrow-down-right).
+  for (let i = 0; i < core.length - 1; i += 1) {
+    if (HORIZONTAL_DIRECTIONS.has(core[i]) && VERTICAL_DIRECTIONS.has(core[i + 1])) {
+      const prev = i > 0 ? core[i - 1] : '';
+      if (prev === 'arrow' || prev === 'and') {
+        throw new Error(
+          `${name}.svg: diagonal arrows must put vertical before horizontal (use "${core[i + 1]}-${core[i]}")`,
+        );
+      }
+    }
+  }
+}
+
+function validateChevronGrammar(name: string, tokens: readonly string[]): void {
+  if (tokens[0] !== 'chevron') return;
+
+  const coreEnd = tokens.findIndex(
+    (token, index) =>
+      index > 0 &&
+      (CONTAINER_TOKENS.has(token) ||
+        token === 'slash' ||
+        token === 'badge' ||
+        token === 'fill'),
+  );
+  const core = coreEnd === -1 ? tokens : tokens.slice(0, coreEnd);
+
+  if (core.includes('to') || core.includes('line')) {
+    if (core.length !== 4 || !CARDINAL_DIRECTIONS.has(core[1]) || core[2] !== 'to' || core[3] !== 'line') {
+      throw new Error(`${name}.svg: boundary chevrons must use "chevron-<direction>-to-line"`);
+    }
+  }
+
+  if (core.length === 4 && core[2] === 'chevron' && CARDINAL_DIRECTIONS.has(core[1]) && CARDINAL_DIRECTIONS.has(core[3])) {
+    if (!isOppositeCardinal(core[1], core[3])) {
+      throw new Error(
+        `${name}.svg: paired chevrons must use opposite cardinal directions (e.g. "chevron-up-chevron-down")`,
+      );
     }
   }
 }
@@ -450,7 +510,7 @@ export function validateIconName(name: string): void {
       if (CONTENT_TOKENS.has(clause[i])) {
         lastContentIndex = i;
       }
-      if (CONTAINER_TOKENS.has(clause[i]) && firstContainerIndex === -1) {
+      if (isContainerTokenAt(clause, i) && firstContainerIndex === -1) {
         firstContainerIndex = i;
       }
     }
@@ -486,9 +546,12 @@ export function validateIconName(name: string): void {
 
   // 7. Enforce "-fill" eligibility (reject open single-stroke skeletons unless wrapped in a closed container).
   if (fillIndex !== -1) {
-    const hasFillableContainer = coreTokens.some(token => FILLABLE_CONTAINER_TOKENS.has(token));
+    const hasFillableContainer = coreTokens.some(
+      (token, index) => isContainerTokenAt(coreTokens, index) && FILLABLE_CONTAINER_TOKENS.has(token),
+    );
+    const isClosedArrowShape = coreTokens[0] === 'arrow' && coreTokens[1] === 'shape';
     const rootToken = coreTokens[0];
-    if (!hasFillableContainer && rootToken && NON_FILLABLE_SKELETAL_ROOTS.has(rootToken)) {
+    if (!hasFillableContainer && !isClosedArrowShape && rootToken && NON_FILLABLE_SKELETAL_ROOTS.has(rootToken)) {
       throw new Error(
         `${name}.svg: open skeletal root "${rootToken}" cannot take "-fill" unless wrapped in a closed container`,
       );
@@ -502,10 +565,31 @@ export function validateIconName(name: string): void {
         throw new Error(`${name}.svg: "thumbs" must be written as "hand-thumbs-up" or "hand-thumbs-down"`);
       }
     }
+    if (tokens[i] === 'head') {
+      if (tokens[i - 1] !== 'triangle' || tokens[i - 2] !== 'arrow') {
+        throw new Error(`${name}.svg: "head" must be written as "arrow-triangle-head-<direction>"`);
+      }
+    }
+    if (tokens[i] === 'shape') {
+      if (tokens[i - 1] !== 'arrow') {
+        throw new Error(`${name}.svg: "shape" must immediately follow "arrow" (e.g. "arrow-shape-right")`);
+      }
+    }
+    if (tokens[i] === 'rotate') {
+      if (tokens[i + 1] !== '90') {
+        throw new Error(`${name}.svg: "rotate" must be followed by an angle (e.g. "rotate-90")`);
+      }
+    }
+    if (tokens[i] === '90') {
+      if (tokens[i - 1] !== 'rotate') {
+        throw new Error(`${name}.svg: angle "90" must immediately follow "rotate"`);
+      }
+    }
   }
 
-  // 9. Enforce arrow direction and pairing grammar.
+  // 9. Enforce arrow and chevron direction/pairing grammar.
   validateArrowGrammar(name, tokens);
+  validateChevronGrammar(name, tokens);
 }
 
 export function readIconSources(iconsDirectory: string): ParsedIconRecord[] {

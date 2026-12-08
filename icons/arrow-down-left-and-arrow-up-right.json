@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "diagonal",
+    "expand",
+    "fullscreen",
+    "maximize",
+    "enlarge",
+    "resize",
+    "scale"
+  ],
+  "description": "Two collinear diagonal arrows pointing outward toward the bottom-left and top-right corners"
+}

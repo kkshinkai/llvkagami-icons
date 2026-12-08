@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "triangle-head",
+    "counterclockwise",
+    "rotate",
+    "refresh",
+    "reload",
+    "sync",
+    "reverse"
+  ],
+  "description": "Single counterclockwise circular arc rotated 90 degrees with a solid equilateral triangular arrowhead on the left"
+}

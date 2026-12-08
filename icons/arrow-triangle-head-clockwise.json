@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "triangle-head",
+    "clockwise",
+    "refresh",
+    "reload",
+    "rotate",
+    "redo",
+    "cycle"
+  ],
+  "description": "Single clockwise circular arc with a solid equilateral triangular arrowhead at the top"
+}

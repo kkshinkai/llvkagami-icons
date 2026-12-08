@@ -1,0 +1,18 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6.8" y1="6.8" x2="17.2" y2="17.2" />
+  <line x1="17.2" y1="6.8" x2="6.8" y2="17.2" />
+  <path d="M5.05 5.05L8.5 5.05L5.05 8.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" />
+  <path d="M18.95 18.95L15.5 18.95L18.95 15.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" />
+  <path d="M18.95 5.05L18.95 8.5L15.5 5.05Z" fill="currentColor" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" />
+  <path d="M5.05 18.95L5.05 15.5L8.5 18.95Z" fill="currentColor" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" />
+</svg>

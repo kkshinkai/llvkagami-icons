@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "triangle-head",
+    "counterclockwise",
+    "refresh",
+    "reload",
+    "rotate",
+    "undo",
+    "reverse"
+  ],
+  "description": "Single counterclockwise circular arc with a solid equilateral triangular arrowhead at the top"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "move",
+    "drag",
+    "pan",
+    "reposition",
+    "translate",
+    "four-way",
+    "cross"
+  ],
+  "description": "Four-way cardinal cross with open 90-degree arrowheads aligned on a 45-degree diamond"
+}

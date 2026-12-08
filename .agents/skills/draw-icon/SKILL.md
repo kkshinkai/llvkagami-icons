@@ -75,10 +75,20 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
   - Keep `receipt` for the serrated paper slip container (`text-receipt`, `dollar-sign-receipt`, `yen-sign-receipt`, `sterling-sign-receipt`, `euro-sign-receipt`).
 - **Currency signs use `*-sign`**: Name standalone currency glyphs `<currency>-sign` (`dollar-sign`, `euro-sign`, `bitcoin-sign`, `colon-currency-sign`).
 - **Directional arrows**:
+  - Open stroke arrowheads use `arrow-*`; compact solid triangular arrowheads (used on dense loops, topologies, and four-way crosses where open wings would crowd) are named explicitly as `arrow-triangle-head-*` (`arrow-triangle-head-clockwise-2`, `arrow-triangle-head-merge`, `arrow-triangle-head-rectangle-path`).
+  - Solid `triangle-head` geometry follows optical alignment and keyline weight:
+    - Four-way symmetric crosses use exact 45°-45°-90° right isosceles triangles (`stroke-width="1.15"` for sculptural corner rounding), respecting optical keylines: the 45° diamond cross (`arrow-triangle-head-up-and-down-and-arrow-left-and-right`) spans `~17.6` visually, while the corner-filling square cross (`arrow-triangle-head-up-left-and-down-right-and-arrow-up-right-and-down-left` and its open twin) spans `~15.0` visually so it never overpowers neighboring icons.
+    - Standalone/non-four-way arrows (`branch`, `merge`, `pull`, `swap`, `clockwise*`, `rectangle-path`, `shuffle`) use an **optically equilateral `~70°` isosceles triangle** (`W = 1.925, L = 2.70, stroke-width = 1.15` → visual `5.00 × 3.85`), compensating for corner-rounding and axial-length overestimation so heads read punchy and balanced rather than tall pointy cones.
+  - **Exact circular & curved `triangle-head` intersection model (never take the lazy cardinal-base shortcut and never tilt along arc tangent)**:
+    1. Keep the triangle axis strictly `0°` (horizontal) or `90°` (vertical) on circular `clockwise*` / `counterclockwise*` icons — **never** rotate the triangle to follow the circular arc's local tangent.
+    2. Straddle the cardinal axis (`12`/`6`/`3`/`9` o'clock) by placing the triangle's **visual centroid** on the cardinal centerline (`x = 12` or `y = 12`), not its base edge (placing the base edge at `12` o'clock pushes the entire triangle outside the circular envelope).
+    3. At the visual base line `x = x_vis_base` (or `y = y_vis_base`), solve the exact analytical intersections of the stroke's outer circle `R + sw/2` and inner circle `R - sw/2` with that straight base line (`y_out`, `y_in`), and set the triangle's orthogonal center to `y_c = (y_out + y_in) / 2` so both outer and inner visible shoulders are **1:1 equal (`diff = 0`)** while the rounded tip stays tucked inside the outer circle `R + sw/2`.
+    4. Extend the incoming arc/shaft `~0.8 .. 1.0` units past `x_vis_base` into the solid triangle body so its round linecap is completely buried inside the fill and never distorts the base junction.
   - Diagonals put vertical first: `arrow-up-left`, `arrow-down-right`.
   - Right-angle turns follow travel order `<from>-<to>`: `arrow-turn-down-left`.
   - U-turns spell all three segments `<entry>-<bend>-<exit>` across all 8 orientations: `arrow-u-turn-right-up-left`, `arrow-u-turn-down-left-up`.
-  - Boundary arrows use `arrow-<direction>-to-line`.
+  - Boundary arrows and chevrons use `arrow-<direction>-to-line` and `chevron-<direction>-to-line`.
+  - Compact/multi-head open arrows use crisp straight or restrained V-heads rather than exaggerating the wide calligraphic wing flare of large standalone arrows.
 
 ### Canonical Vocabulary Summary (Authoritative List: `scripts/icon-lexicon.ts`)
 

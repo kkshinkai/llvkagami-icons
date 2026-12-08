@@ -1,0 +1,18 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "triangle-head",
+    "clockwise",
+    "rotate",
+    "sync",
+    "refresh",
+    "reload",
+    "flip",
+    "camera"
+  ],
+  "description": "Two symmetrical clockwise circular arcs rotated 90 degrees with solid equilateral triangular arrowheads on left and right"
+}

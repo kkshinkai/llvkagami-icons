@@ -1,0 +1,18 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "triangle-head",
+    "move",
+    "drag",
+    "pan",
+    "reposition",
+    "translate",
+    "four-way",
+    "cross"
+  ],
+  "description": "Four-way cardinal cross with compact solid triangular arrowheads pointing up, down, left, and right"
+}

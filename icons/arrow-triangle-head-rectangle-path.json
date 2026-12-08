@@ -1,0 +1,17 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "triangle-head",
+    "rectangle",
+    "path",
+    "loop",
+    "repeat",
+    "cycle",
+    "continuous"
+  ],
+  "description": "Single clockwise rounded rectangular loop with a compact solid triangular arrowhead"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "stable",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "triangle-head",
+    "diagonal",
+    "expand",
+    "fullscreen",
+    "maximize",
+    "scale",
+    "resize",
+    "four-way"
+  ],
+  "description": "Four-way diagonal cross with compact solid triangular arrowheads pointing outward to all four corners"
+}
