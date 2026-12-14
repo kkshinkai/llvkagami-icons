@@ -51,7 +51,7 @@
   "scripts": {
     "generate": "tsx scripts/build-icons.ts",
     "check:generated": "tsx scripts/build-icons.ts --check",
-    "build": "pnpm generate && tsc -p tsconfig.build.json",
+    "build": "pnpm generate && node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
     "typecheck": "pnpm check:generated && tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "prepack": "pnpm build",

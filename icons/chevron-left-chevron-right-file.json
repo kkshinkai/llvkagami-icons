@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "files"
+  ],
+  "tags": [
+    "file",
+    "code",
+    "source",
+    "document",
+    "developer",
+    "syntax",
+    "markup"
+  ],
+  "description": "Folded file with a pair of opposing angle brackets"
+}

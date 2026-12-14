@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout",
+    "arrows"
+  ],
+  "tags": [
+    "list",
+    "hierarchy",
+    "expand",
+    "unfold",
+    "rows",
+    "chevron"
+  ],
+  "description": "Three equal rows beside a pair of outward-facing vertical chevrons"
+}

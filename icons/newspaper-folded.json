@@ -1,0 +1,21 @@
+{
+  "status": "experimental",
+  "categories": [
+    "files",
+    "communication"
+  ],
+  "tags": [
+    "newspaper",
+    "folded",
+    "news",
+    "article",
+    "feed",
+    "publication"
+  ],
+  "description": "A folded newspaper with a framed photograph above two lines of print",
+  "notes": {
+    "rejected": [
+      "Mismatched strokes and mechanically aligned endpoints left the inner picture optically out of line with the text."
+    ]
+  }
+}

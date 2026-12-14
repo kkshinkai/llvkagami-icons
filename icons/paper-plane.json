@@ -1,0 +1,22 @@
+{
+  "status": "experimental",
+  "categories": [
+    "communication",
+    "objects"
+  ],
+  "tags": [
+    "send",
+    "paper",
+    "plane",
+    "airplane",
+    "message",
+    "submit",
+    "outbox"
+  ],
+  "description": "A folded paper plane with rounded wing tips and a crease tapering toward its nose",
+  "notes": {
+    "rejected": [
+      "A deep V and a blunt center stroke meeting both edges at the nose read as a heavy navigation pointer."
+    ]
+  }
+}

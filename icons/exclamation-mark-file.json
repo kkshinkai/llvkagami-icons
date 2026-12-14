@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "categories": [
+    "files"
+  ],
+  "tags": [
+    "file",
+    "attachment",
+    "error",
+    "warning",
+    "failure",
+    "upload"
+  ],
+  "description": "A folded file with an exclamation mark below the fold"
+}

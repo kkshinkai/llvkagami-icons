@@ -1,0 +1,17 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout",
+    "arrows"
+  ],
+  "tags": [
+    "list",
+    "hierarchy",
+    "collapse",
+    "fold",
+    "rows",
+    "compact",
+    "chevron"
+  ],
+  "description": "Three equal rows beside a pair of inward-facing vertical chevrons"
+}

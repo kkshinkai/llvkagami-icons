@@ -1,0 +1,17 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout",
+    "navigation"
+  ],
+  "tags": [
+    "window",
+    "full",
+    "page",
+    "browser",
+    "web",
+    "tab",
+    "layout"
+  ],
+  "description": "Browser window with two controls in a narrow title bar"
+}

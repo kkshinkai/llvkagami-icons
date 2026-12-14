@@ -4,6 +4,66 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Icon, createSVG, defineIcon, type IconNode } from '../src/index.js';
 import { IconProvider, createReactIcon } from '../src/react/index.js';
+import { iconNode as pin } from '../src/nodes/pin.js';
+import { iconNode as pinFill } from '../src/nodes/pin-fill.js';
+import { iconNode as badgeKey } from '../src/nodes/person-badge-key.js';
+import { iconNode as badgeCheck } from '../src/nodes/person-badge-checkmark.js';
+import { iconNode as badgePlus } from '../src/nodes/person-badge-plus.js';
+import { iconNode as badgeShield } from '../src/nodes/person-badge-shield.js';
+import { iconNode as badgeEnvelope } from '../src/nodes/person-badge-envelope.js';
+import { iconNode as badgePencil } from '../src/nodes/person-badge-pencil.js';
+import { iconNode as people } from '../src/nodes/person-2.js';
+import { iconNode as peopleFill } from '../src/nodes/person-2-fill.js';
+import { iconNode as panelCenter } from '../src/nodes/panel-center-window.js';
+import { iconNode as panelRight } from '../src/nodes/panel-right-window.js';
+import { iconNode as panelFull } from '../src/nodes/panel-full-window.js';
+
+import { iconNode as circle } from '../src/nodes/circle.js';
+import { iconNode as topRight } from '../src/nodes/circle-top-right-quarter-open.js';
+import { iconNode as bottomRight } from '../src/nodes/circle-bottom-right-quarter-open.js';
+import { iconNode as bottomLeft } from '../src/nodes/circle-bottom-left-quarter-open.js';
+import { iconNode as topLeft } from '../src/nodes/circle-top-left-quarter-open.js';
+
+it('leaves the named quadrant open on the same circle in all four orientations', () => {
+  const { cx, cy, r } = circle[0][1];
+  const top = `${cx} ${Number(cy) - Number(r)}`;
+  const right = `${Number(cx) + Number(r)} ${cy}`;
+  const bottom = `${cx} ${Number(cy) + Number(r)}`;
+  const left = `${Number(cx) - Number(r)} ${cy}`;
+  for (const [node, start, end] of [
+    [topRight, right, top], [bottomRight, bottom, right],
+    [bottomLeft, left, bottom], [topLeft, top, left],
+  ] as const) {
+    expect(node).toEqual([['path', { d: `M${start}A${r} ${r} 0 1 1 ${end}` }]]);
+  }
+});
+
+it('keeps the rounded needle without doubling the weight of the solid pin body', () => {
+  expect(pinFill[1]).toEqual(pin[1]);
+  expect(pinFill[0]).toMatchObject(['path', { fill: 'currentColor', stroke: 'none' }]);
+});
+
+it('preserves both open strokes of the rear figure when filling the foreground', () => {
+  const [, { cx, cy, r }] = people[0];
+  expect(peopleFill[0]).toEqual(['circle', {
+    cx, cy, r: String(Number(r) + 0.75), fill: 'currentColor', stroke: 'none',
+  }]);
+  expect(peopleFill.slice(2)).toEqual(people.slice(2));
+});
+
+it('keeps the portrait in place across all single-person badges', () => {
+  for (const badge of [badgeCheck, badgePlus, badgeShield, badgeEnvelope, badgePencil]) {
+    expect(badge[0]).toEqual(badgeKey[0]);
+    expect(badge[1][1].d).toMatch(/^M5\.5 20\.25V17\.5A5 5 0 0 1 /);
+  }
+});
+
+it('uses a common window frame and a solid inset for each presentation', () => {
+  for (const panel of [panelRight, panelCenter, panelFull]) {
+    expect(panel[0]).toEqual(panelFull[0]);
+    expect(panel[1]).toMatchObject(['rect', { fill: 'currentColor', stroke: 'none' }]);
+  }
+});
 
 const dotNodes: IconNode = [['circle', { cx: '12', cy: '12', r: '6' }]];
 const barNodes: IconNode = [

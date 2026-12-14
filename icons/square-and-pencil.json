@@ -1,0 +1,12 @@
+{
+  "status": "experimental",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "compose",
+    "edit",
+    "rename"
+  ],
+  "description": "A pencil crossing the open upper right corner of a square"
+}

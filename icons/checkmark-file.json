@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "files",
+    "status"
+  ],
+  "tags": [
+    "file",
+    "checkmark",
+    "document",
+    "approved",
+    "verified",
+    "complete"
+  ],
+  "description": "Folded file with an inset checkmark"
+}

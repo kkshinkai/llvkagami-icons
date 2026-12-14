@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "message",
+    "chat",
+    "comment",
+    "speech",
+    "bubble",
+    "conversation",
+    "reply"
+  ],
+  "description": "A rectangular speech bubble with a lower-left tail"
+}

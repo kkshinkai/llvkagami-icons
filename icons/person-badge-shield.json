@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "people"
+  ],
+  "tags": [
+    "security",
+    "permissions"
+  ],
+  "description": "A person with a detached shield badge",
+  "notes": {
+    "rejected": [
+      "Do not use the secondary content weight for a shield. A corner badge has its own primary silhouette."
+    ]
+  }
+}

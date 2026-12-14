@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "database",
+    "storage",
+    "records",
+    "cylinder",
+    "server",
+    "collection"
+  ],
+  "description": "Stacked cylindrical disks with an elliptical lid and a curved dividing seam"
+}

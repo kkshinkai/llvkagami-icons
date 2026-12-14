@@ -1,0 +1,10 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "rows"
+  ],
+  "description": "A landscape frame divided into a 1 by 2 grid"
+}

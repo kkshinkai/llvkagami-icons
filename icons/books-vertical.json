@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "library",
+    "books",
+    "reading",
+    "shelf",
+    "archive",
+    "education"
+  ],
+  "description": "Two upright books with a third leaning against them",
+  "notes": {
+    "approved": [
+      "Use the plural for a row of books whose exact count is incidental. Keep the spines plain."
+    ],
+    "rejected": [
+      "A horizontal band across the center spine."
+    ]
+  }
+}

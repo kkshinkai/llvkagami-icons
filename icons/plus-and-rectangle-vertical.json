@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "column",
+    "insert",
+    "plus",
+    "rectangle",
+    "vertical",
+    "table",
+    "left"
+  ],
+  "description": "A plus sign to the left of a tall rounded rectangle"
+}

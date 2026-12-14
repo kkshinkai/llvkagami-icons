@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout",
+    "navigation"
+  ],
+  "tags": [
+    "window",
+    "panel",
+    "full",
+    "page",
+    "preview",
+    "layout"
+  ],
+  "description": "A window with a solid panel occupying the full inset"
+}

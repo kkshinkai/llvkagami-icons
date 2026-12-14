@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "files",
+    "objects"
+  ],
+  "tags": [
+    "floppy",
+    "disk",
+    "save",
+    "write",
+    "storage",
+    "data"
+  ],
+  "description": "A floppy disk with a clipped corner, a shutter and a recessed label"
+}

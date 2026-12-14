@@ -1,0 +1,17 @@
+{
+  "status": "experimental",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "message",
+    "chat",
+    "comment",
+    "speech",
+    "bubble",
+    "text",
+    "conversation",
+    "reply"
+  ],
+  "description": "Two lines of text inside a speech bubble with a lower-left tail"
+}

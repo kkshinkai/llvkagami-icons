@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "people"
+  ],
+  "tags": [
+    "people",
+    "group",
+    "team"
+  ],
+  "description": "A solid foreground figure flanked by the open head and shoulder strokes of person-2",
+  "notes": {
+    "rejected": [
+      "A crescent-shaped cutout distorted the rear head. Both rear contours must remain open strokes.",
+      "Filling only to the centerline made the foreground head and shoulders smaller than the figure behind them."
+    ]
+  }
+}

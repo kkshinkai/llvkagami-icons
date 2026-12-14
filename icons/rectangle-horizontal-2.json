@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "rows",
+    "horizontal",
+    "bands",
+    "stretch",
+    "table",
+    "rectangles"
+  ],
+  "description": "Two equally wide horizontal bands with rounded corners"
+}

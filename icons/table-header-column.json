@@ -1,0 +1,14 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "table",
+    "header",
+    "column",
+    "heading",
+    "grid"
+  ],
+  "description": "A table with a continuous left column beside two rows"
+}

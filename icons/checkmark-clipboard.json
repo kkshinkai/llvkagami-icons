@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "files",
+    "status"
+  ],
+  "tags": [
+    "clipboard",
+    "checkmark",
+    "approved",
+    "tasks",
+    "review",
+    "done"
+  ],
+  "description": "Clipboard with a checkmark below the clip"
+}

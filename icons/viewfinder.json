@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "frame",
+    "fullscreen",
+    "maximize",
+    "fit",
+    "expand",
+    "viewfinder",
+    "focus"
+  ],
+  "description": "Four rounded corners outlining a square viewfinder"
+}

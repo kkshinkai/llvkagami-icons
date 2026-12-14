@@ -1,0 +1,17 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout",
+    "navigation"
+  ],
+  "tags": [
+    "window",
+    "panel",
+    "right",
+    "peek",
+    "preview",
+    "layout",
+    "sidebar"
+  ],
+  "description": "A window with a solid panel aligned to the right"
+}

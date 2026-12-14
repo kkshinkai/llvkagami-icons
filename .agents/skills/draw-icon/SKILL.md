@@ -16,6 +16,7 @@ Read this skill before adding, renaming, or editing any icon under `icons/`. For
 `experimental` and `stable` icons are exported identically in code; `status` is used only for filtering in the Astro review site (`Stable` by default; `Experimental` and `All` in Display settings).
 
 1. **Check sibling icons and `notes` first**:
+   - Start from the actual label, object and interaction. Check the same action across menus, dialogs and navigation. An old library name may be a workaround for a missing drawing.
    - Inspect existing files in `icons/` to avoid duplicates or synonym drift.
    - Read related `.svg` and `.json` files — inherit `notes.approved`, avoid `notes.rejected`, and honor `notes.keywords`.
 2. **Draft as `experimental`**:
@@ -36,7 +37,8 @@ Read this skill before adding, renaming, or editing any icon under `icons/`. For
    - Inspect `http://127.0.0.1:4322/?status=experimental&icon=<name>` (or `?status=all&icon=<name>`) at real 24px/16px size and in the magnified drawer:
      - Cover the name and verify 0.1-second blind recognition.
      - **Inspect every sub-element in isolation**: mentally mask out the main subject (e.g. cover the pencil) and judge the companion curve alone — reject immediately if it reads as a pinched worm, deformed digit, or bent wire.
-     - Verify true 3D projection geometry (e.g. cylinder side walls strictly perpendicular to ellipse major axis), margins, curve flow, and zero clotting.
+     - Compare neighboring drawings at 16, 20 and 24px. Check optical edges: a rounded line end needs slight overshoot to align with a long flat edge. Match ink weight by role across the family. Use the primary weight for each freestanding shape and the outline of an attached badge. Reserve finer strokes for subordinate marks such as print, folds and interior dividers. Create lightness through proportion, taper and negative space.
+   - Verify true 3D projection geometry (e.g. cylinder side walls strictly perpendicular to ellipse major axis), margins, curve flow, and zero clotting.
    - **Hard stop rule**: If any mathematical audit flag OR visual flaw remains, redesign the geometry before handing off — never ship a compromised draft.
 5. **Review, promote, and keep this skill lean**:
    - Record human review feedback in `icons/<name>.json` under `notes`.
@@ -60,10 +62,11 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
   3. **Layered overlap (`<foreground>-on-<background>`)**: A foreground object physically occluding a background object behind it (`file-on-file`, `file-on-clipboard`, `file-on-trash`, `text-page-on-clipboard`, `square-on-square`). Keep foreground lower-left and background upper-right consistently across `-on-` icons, with a crisp uniform breathing gap (`~1.0 .. 1.25` visible air). Reserve `-on-` strictly for universal physical layering metaphors (duplicate, paste, discard), not arbitrary Cartesian products.
   4. **Side-by-side / co-equal interaction (`<A>-and-<B>`)**: Two co-equal elements arranged side by side or interacting without corner-badge subordination or layered occlusion (`mortar-and-pestle`, `tray-and-arrow-down`, `pencil-and-scribble`, `bell-and-waves-left-and-right`, `arrow-up-and-down`). Separate parallel opposite arrows (`arrow-up-arrow-down`, `arrow-right-arrow-left`) from a single double-headed shaft (`arrow-up-and-down`, `arrow-left-and-right`).
 - **Three mutually exclusive multiplicity rules (numbers, stacks, plurals)**:
-  1. **Exact countable 2 or 3 instances → trailing digit (`-2`, `-3`)**: Use a trailing count digit rather than an English plural whenever the exact count is visually distinct (`person-2`, `person-3`, `chevron-left-2`, `building-2`, `tray-2`, `line-horizontal-3`, `slider-horizontal-3`). Also use digits for literal heading levels (`heading-1`..`heading-6`) and grid dimensions (`square-grid-1x2`..`3x3`).
+  1. **Distinct counts of 2 or 3 → trailing digit (`-2`, `-3`)**: Use a trailing count digit rather than an English plural when the exact count distinguishes the symbol (`person-2`, `person-3`, `chevron-left-2`, `building-2`, `tray-2`, `line-horizontal-3`, `slider-horizontal-3`). Also use digits for literal heading levels (`heading-1`..`heading-6`) and grid dimensions (`square-grid-1x2`..`3x3`).
   2. **Neatly stacked planar objects → `-stack`**: Use `-stack` (not plurals) for receding or stacked sheets/cards (`envelope-stack`, `photo-stack`, `square-stack`).
-  3. **English plural (`-s`) → intrinsic groups or pairs only**: Reserve plurals strictly for objects that exist naturally as inseparable pairs or uncounted clusters (`coins`, `text-pages`, `sparkles`, `waves`, `table-cells`, `curly-braces`, `square-brackets`, `scissors`, `tongs`, `building-classical-columns`, `text-format-numbers`). Never pluralize countable roots (`persons`, `folders`, `files`, `envelopes`, `chevrons`, `trays`).
+  3. **English plural (`-s`) → groups and pairs**: Use plurals for natural pairs and groups whose exact count is incidental (`books-vertical`, `coins`, `text-pages`, `sparkles`, `waves`, `table-cells`, `curly-braces`, `square-brackets`, `scissors`, `tongs`, `building-classical-columns`, `text-format-numbers`). Keep the singular root for count variants (`persons`, `folders`, `files`, `envelopes`, `chevrons`, `trays`).
 - **Root noun before subtype or state (`<subject>-<subtype>`, `<subject>-<state>`)**: Structural sub-types and states follow the base object (`flask-conical`, `condenser-coil`, `funnel-separatory`, `wallet-bifold`, `building-classical-columns`, `folder-open`, `bell-slash`, `link-broken`). Standalone natural compound nouns keep natural English order (`evaporating-dish`, `graduated-cylinder`, `wash-bottle`, `crucible-tongs`, `test-tube`).
+- **Quadrant position**: Name the missing quarter of a circle with its vertical and horizontal position before the state, as in `circle-top-right-quarter-open`. Use `top` and `bottom` for position and `up` and `down` for motion.
 - **Fill policy (`-fill`)**:
   - `-fill` is reserved strictly for icons with a closed outer body (closed containers such as `circle`, `square`, `shield`, `diamond`, `triangle`, `octagon`, `bubble`, and closed physical silhouettes such as `bookmark`, `star`, `heart`, `bell`, `pin`, `house`, `folder`, `envelope`, `trash`, `lock`, `archive-box`, `delete-left`).
   - Open single-stroke skeletal glyphs (bare arrows, chevrons, bare status marks, typography/formatting letters, lists, text alignment, magnifying glass, bare link, math signs) never take `-fill` unless enclosed in a closed container.
@@ -148,6 +151,7 @@ All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="
 - **Corners & `-fill` variants**:
   - Radii: outer frames `1.5 .. 1.75`, inner parts `1 .. 1.25`, concentric `max(0, outerRadius - gap)`.
   - Outline icons use `stroke="currentColor" fill="none"` (only small `2 .. 2.5` dots may use solid `fill`).
+  - Keep the construction of a filled sibling. Allow for the added visual weight of the solid area by omitting its outline and optically insetting the mass. Keep exposed strokes unchanged: the needle of `pin-fill` stays round-ended and the rear figure in `person-2-fill` retains both open strokes. Never turn a partial outline into a crescent. Compare both states at control size.
   - Inverted `-fill` variants (`checkmark-circle-fill`, `x-mark-shield-fill`) use a single compound `<path fill="currentColor" stroke="none" fill-rule="evenodd" ... />` matching the outline sibling's outer visual edge (`outline + 0.75`) with a `~1.5`-wide rounded inner punch-out.
 
 ### 3. SVG Source Constraints (Enforced by `scripts/build-icons.ts`)

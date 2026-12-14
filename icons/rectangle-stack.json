@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "gallery",
+    "stack",
+    "cards",
+    "layers",
+    "vertical",
+    "rectangle"
+  ],
+  "description": "Stack of landscape cards receding toward the top"
+}

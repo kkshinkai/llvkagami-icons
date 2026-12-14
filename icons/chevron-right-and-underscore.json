@@ -1,0 +1,17 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "terminal",
+    "command",
+    "prompt",
+    "shell",
+    "console",
+    "code",
+    "underscore",
+    "chevron"
+  ],
+  "description": "A right-pointing chevron followed by a low horizontal cursor"
+}

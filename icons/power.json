@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "power",
+    "button",
+    "switch",
+    "start",
+    "stop",
+    "enable",
+    "disable"
+  ],
+  "description": "A vertical power stroke crossing the open top of a circular outline"
+}

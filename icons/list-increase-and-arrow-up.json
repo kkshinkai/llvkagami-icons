@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout",
+    "arrows"
+  ],
+  "tags": [
+    "sort",
+    "order",
+    "list",
+    "ascending",
+    "increasing",
+    "up",
+    "narrow",
+    "wide"
+  ],
+  "description": "An upward arrow beside three left-aligned lines that get longer toward the bottom"
+}

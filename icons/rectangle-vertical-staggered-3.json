@@ -1,0 +1,13 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "board",
+    "columns",
+    "kanban",
+    "tasks"
+  ],
+  "description": "Three upright columns with a shared top edge and staggered lower edges"
+}

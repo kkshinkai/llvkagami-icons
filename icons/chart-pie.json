@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "pie",
+    "sector",
+    "share",
+    "proportion",
+    "statistics"
+  ],
+  "description": "Circular chart with its upper right quarter pulled away"
+}

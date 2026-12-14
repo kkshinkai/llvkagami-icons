@@ -1,0 +1,19 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "loading",
+    "spinner",
+    "progress",
+    "arc",
+    "quarter"
+  ],
+  "description": "A circle with the bottom-right quarter of its outline open",
+  "notes": {
+    "approved": [
+      "Name the missing quadrant explicitly before the open state."
+    ]
+  }
+}

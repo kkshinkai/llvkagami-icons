@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "fork",
+    "git",
+    "branch",
+    "split",
+    "nodes",
+    "hierarchy",
+    "diagram"
+  ],
+  "description": "One circular node branching up to two other nodes"
+}

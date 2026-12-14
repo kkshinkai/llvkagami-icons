@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data",
+    "time"
+  ],
+  "tags": [
+    "chart",
+    "gantt",
+    "timeline",
+    "schedule",
+    "project",
+    "bars"
+  ],
+  "description": "Three staggered horizontal bars on a pair of perpendicular axes"
+}

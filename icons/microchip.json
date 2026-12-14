@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "cpu",
+    "processor",
+    "chip",
+    "hardware",
+    "silicon",
+    "electronics"
+  ],
+  "description": "Square processor with an inset die and two leads on each side"
+}

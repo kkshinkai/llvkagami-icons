@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "scan",
+    "reader",
+    "document",
+    "line",
+    "viewfinder",
+    "focus",
+    "capture"
+  ],
+  "description": "A horizontal scanning line across the middle of a square viewfinder"
+}

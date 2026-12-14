@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "time",
+    "arrows"
+  ],
+  "tags": [
+    "clock",
+    "history",
+    "versions",
+    "recent",
+    "activity",
+    "restore",
+    "past",
+    "counterclockwise"
+  ],
+  "description": "Clock hands framed by a counterclockwise arrow"
+}

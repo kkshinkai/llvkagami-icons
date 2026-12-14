@@ -1,0 +1,14 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "table",
+    "header",
+    "row",
+    "heading",
+    "grid"
+  ],
+  "description": "A table with a full-width top row above two columns"
+}

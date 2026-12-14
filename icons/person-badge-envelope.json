@@ -1,0 +1,14 @@
+{
+  "status": "experimental",
+  "categories": [
+    "people"
+  ],
+  "tags": [
+    "recipient",
+    "mail",
+    "cc",
+    "notify",
+    "message"
+  ],
+  "description": "An upright person with an envelope at the lower right"
+}

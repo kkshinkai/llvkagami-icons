@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "filter",
+    "refine",
+    "narrow",
+    "list",
+    "query",
+    "lines",
+    "horizontal"
+  ],
+  "description": "Three centered horizontal lines in order of decreasing width"
+}

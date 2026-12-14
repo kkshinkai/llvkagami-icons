@@ -1,0 +1,20 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "tool",
+    "spanner",
+    "repair",
+    "maintenance",
+    "settings"
+  ],
+  "description": "An open-end wrench with offset parallel jaws, a narrow neck and a hanging hole in the grip",
+  "notes": {
+    "rejected": [
+      "A splayed notch without parallel working faces would slip off the flats of a hex nut.",
+      "A straight notch in a circular head and a uniform handle obscure the working jaws and the grip."
+    ]
+  }
+}

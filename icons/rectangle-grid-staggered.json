@@ -1,0 +1,22 @@
+{
+  "status": "experimental",
+  "categories": [
+    "layout",
+    "data"
+  ],
+  "tags": [
+    "dashboard",
+    "tiles",
+    "layout",
+    "grid",
+    "panels",
+    "cards",
+    "widgets"
+  ],
+  "description": "Four rounded panels in two columns of alternating heights",
+  "notes": {
+    "rejected": [
+      "Thin outlines on all four primary tiles broke the weight of the adjacent square grids."
+    ]
+  }
+}

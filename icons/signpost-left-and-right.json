@@ -1,0 +1,17 @@
+{
+  "status": "experimental",
+  "categories": [
+    "navigation",
+    "objects"
+  ],
+  "tags": [
+    "signpost",
+    "road",
+    "directions",
+    "route",
+    "waypoint",
+    "intersection",
+    "fork"
+  ],
+  "description": "Two offset arrows pointing in opposite directions on one post"
+}

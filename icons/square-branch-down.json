@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "network",
+    "hierarchy",
+    "organization",
+    "chart",
+    "tree",
+    "branch",
+    "nodes"
+  ],
+  "description": "One square node branching down to two matching peers"
+}

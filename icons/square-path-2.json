@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "workflow",
+    "process",
+    "steps",
+    "nodes",
+    "path",
+    "connection",
+    "diagram"
+  ],
+  "description": "Two diagonal squares connected by a right-angled path"
+}

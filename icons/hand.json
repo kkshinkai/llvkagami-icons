@@ -1,0 +1,22 @@
+{
+  "status": "experimental",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "hand",
+    "wave",
+    "palm",
+    "goodbye",
+    "leave",
+    "gesture",
+    "greeting"
+  ],
+  "description": "A hand tilted in a parting wave, with four gathered fingers and a thumb to the right",
+  "notes": {
+    "rejected": [
+      "Equally wide, parallel fingers over a round palm read as a mechanical comb rather than a living hand.",
+      "A splayed cartoon palm with a stubby thumb reads as a stop gesture."
+    ]
+  }
+}

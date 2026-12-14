@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "time",
+    "actions"
+  ],
+  "tags": [
+    "calendar",
+    "plus",
+    "date",
+    "add",
+    "schedule",
+    "event"
+  ],
+  "description": "Two-pin calendar with a centered plus sign"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "plane",
+    "flight",
+    "travel",
+    "aviation",
+    "transport",
+    "aircraft"
+  ],
+  "description": "A passenger airplane facing right with swept wings and a shorter pair of swept tailplanes",
+  "notes": {
+    "rejected": [
+      "A heavy wing and tail silhouette lacked the lightness of a slender aircraft.",
+      "A detached fork at the end of a diagonal fuselage does not describe a tailplane.",
+      "A straight bar across the tail flattened both stabilizers into one wedge."
+    ]
+  }
+}
