@@ -10,5 +10,13 @@
     "notify",
     "message"
   ],
-  "description": "An upright person with an envelope at the lower right"
+  "description": "An upright person with an envelope at the lower right",
+  "notes": {
+    "approved": [
+      "Use matching 1.25 strokes for the envelope frame and flap. Let the flap meet the rounded corners without protruding."
+    ],
+    "rejected": [
+      "A 1.5 outline makes the small envelope look heavier than the portrait."
+    ]
+  }
 }

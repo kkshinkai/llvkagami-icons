@@ -5,7 +5,9 @@
   ],
   "tags": [
     "stop",
-    "recording"
+    "recording",
+    "square",
+    "terminate"
   ],
   "description": "A solid stop square inside an outlined circle"
 }

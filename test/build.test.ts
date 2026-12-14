@@ -6,6 +6,7 @@ import {
   buildIcons,
   parseIconMetadata,
   parseIconSVG,
+  readIconSources,
   validateIconName,
 } from '../scripts/build-icons.js';
 
@@ -34,6 +35,30 @@ afterEach(() => {
 });
 
 describe('build-icons', () => {
+  it('keeps objects hollow across the outline catalog, including nested subjects', () => {
+    const sources = readIconSources(join(import.meta.dirname, '../icons'));
+    const triangles = new Set(['list-triangle', 'increase-indent', 'decrease-indent', 'shuffle']);
+    const insets = new Set(['stop-circle', 'panel-center-window', 'panel-right-window', 'panel-full-window']);
+    const pointers = new Set(['arrow-triangle-down-circle', 'arrow-triangle-right-circle']);
+    const unexpected: string[] = [];
+    for (const { name, nodes } of sources) {
+      if (name.endsWith('-fill')) continue;
+      for (const [index, [tag, attrs]] of nodes.entries()) {
+        if (attrs.fill !== 'currentColor') continue;
+        if (tag === 'circle' && Number(attrs.r) <= (name.startsWith('dot-') ? 2.5 : 1.3)) continue;
+        if (tag === 'rect' && index === 1 && insets.has(name)) continue;
+        if (tag === 'path') {
+          if (index === 1 && pointers.has(name)) continue;
+          const commands = attrs.d?.replace(/[^a-z]/gi, '');
+          if (commands === 'MLLZ' && (triangles.has(name) || name.startsWith('arrow-triangle-head-'))) continue;
+          if (commands === 'MLLLZ' && name === 'paper-plane') continue; // Tapered crease.
+        }
+        unexpected.push(`${name}[${index}]`);
+      }
+    }
+    expect(unexpected).toEqual([]);
+  });
+
   it('parses valid flat SVG primitives', () => {
     const nodes = parseIconSVG(validSvg, 'circle.svg');
     expect(nodes).toEqual([['circle', { cx: '12', cy: '12', r: '10' }]]);
@@ -221,6 +246,10 @@ describe('build-icons', () => {
     expect(() => validateIconName('arrow-triangle-head-up-and-down-and-arrow-left-and-right')).not.toThrow();
     expect(() => validateIconName('arrow-triangle-head-up-left-and-down-right-and-arrow-up-right-and-down-left')).not.toThrow();
     expect(() => validateIconName('arrow-up-right-square')).not.toThrow();
+    expect(() => validateIconName('arrow-triangle-down-circle')).not.toThrow();
+    expect(() => validateIconName('stop-circle')).not.toThrow();
+    expect(() => validateIconName('arrowtriangle-right-circle')).toThrow(/arrow-triangle/);
+    expect(() => validateIconName('arrow-triangle-down-right-circle')).toThrow(/one cardinal/);
     expect(() => validateIconName('shuffle')).not.toThrow();
     expect(() => validateIconName('link-broken')).not.toThrow();
     expect(() => validateIconName('file-on-clipboard')).not.toThrow();

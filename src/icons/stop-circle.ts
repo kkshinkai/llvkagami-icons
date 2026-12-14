@@ -1,10 +1,10 @@
 /** Generated from icons/ by scripts/build-icons.ts; do not edit. */
 import { defineIcon } from '../create.js';
-import { iconNode } from '../nodes/square-circle.js';
+import { iconNode } from '../nodes/stop-circle.js';
 import type { IconConstructor } from '../types.js';
 
 export { iconNode };
 
-const SquareCircleIcon: IconConstructor = /* @__PURE__ */ defineIcon("square-circle", iconNode);
+const StopCircleIcon: IconConstructor = /* @__PURE__ */ defineIcon("stop-circle", iconNode);
 
-export default SquareCircleIcon;
+export default StopCircleIcon;

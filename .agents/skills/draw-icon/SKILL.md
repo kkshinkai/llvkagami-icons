@@ -68,6 +68,7 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 - **Root noun before subtype or state (`<subject>-<subtype>`, `<subject>-<state>`)**: Structural sub-types and states follow the base object (`flask-conical`, `condenser-coil`, `funnel-separatory`, `wallet-bifold`, `building-classical-columns`, `folder-open`, `bell-slash`, `link-broken`). Standalone natural compound nouns keep natural English order (`evaporating-dish`, `graduated-cylinder`, `wash-bottle`, `crucible-tongs`, `test-tube`).
 - **Quadrant position**: Name the missing quarter of a circle with its vertical and horizontal position before the state, as in `circle-top-right-quarter-open`. Use `top` and `bottom` for position and `up` and `down` for motion.
 - **Fill policy (`-fill`)**:
+  - For reduced outline subjects, use `person-badge-pencil` and `file-badge-pencil` as references for simplifying the parent drawing.
   - `-fill` is reserved strictly for icons with a closed outer body (closed containers such as `circle`, `square`, `shield`, `diamond`, `triangle`, `octagon`, `bubble`, and closed physical silhouettes such as `bookmark`, `star`, `heart`, `bell`, `pin`, `house`, `folder`, `envelope`, `trash`, `lock`, `archive-box`, `delete-left`).
   - Open single-stroke skeletal glyphs (bare arrows, chevrons, bare status marks, typography/formatting letters, lists, text alignment, magnifying glass, bare link, math signs) never take `-fill` unless enclosed in a closed container.
   - Prioritize `-fill` on active-state / toggle / navigation icons first rather than mechanically duplicating every closed object.
@@ -78,6 +79,7 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
   - Keep `receipt` for the serrated paper slip container (`text-receipt`, `dollar-sign-receipt`, `yen-sign-receipt`, `sterling-sign-receipt`, `euro-sign-receipt`).
 - **Currency signs use `*-sign`**: Name standalone currency glyphs `<currency>-sign` (`dollar-sign`, `euro-sign`, `bitcoin-sign`, `colon-currency-sign`).
 - **Directional arrows**:
+  - A solid, shaftless directional marker inside a ring is `arrow-triangle-<direction>-circle`. The solid stop mark inside a ring is `stop-circle`. Reserve `triangle-<direction>-circle` and `square-circle` for hollow geometric figures.
   - Open stroke arrowheads use `arrow-*`; compact solid triangular arrowheads (used on dense loops, topologies, and four-way crosses where open wings would crowd) are named explicitly as `arrow-triangle-head-*` (`arrow-triangle-head-clockwise-2`, `arrow-triangle-head-merge`, `arrow-triangle-head-rectangle-path`).
   - Solid `triangle-head` geometry follows optical alignment and keyline weight:
     - Four-way symmetric crosses use exact 45°-45°-90° right isosceles triangles (`stroke-width="1.15"` for sculptural corner rounding), respecting optical keylines: the 45° diamond cross (`arrow-triangle-head-up-and-down-and-arrow-left-and-right`) spans `~17.6` visually, while the corner-filling square cross (`arrow-triangle-head-up-left-and-down-right-and-arrow-up-right-and-down-left` and its open twin) spans `~15.0` visually so it never overpowers neighboring icons.
@@ -128,7 +130,7 @@ Apply that voice under five firm rules:
 
 ### 2. Canvas, Keylines, Spacing, and Fills
 
-All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="1.5"` (`0.75` units per side), `stroke-linecap="round"`, and `stroke-linejoin="round"`. `1.5` is only the **default baseline** — any expressive or optical need qualifies to relax stroke weight, caps, or joins: individual primitives may override `stroke-width` (automatically scaled proportionally when callers override `strokeWidth`), `stroke-linecap` (`butt` | `round` | `square`), `stroke-linejoin` (`miter` | `round` | `bevel`), and `stroke-miterlimit`, or use sculpted solid contours (`fill="currentColor" stroke="none"`) whenever expressiveness, typographic weight contrast (e.g. genuinely heavier `bold` `B`, crisp serifs, sharp corners), or small-size legibility benefits from it.
+All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="1.5"` (`0.75` units per side), `stroke-linecap="round"`, and `stroke-linejoin="round"`. `1.5` is only the **default baseline** — any expressive or optical need qualifies to relax stroke weight, caps, or joins: individual primitives may override `stroke-width` (automatically scaled proportionally when callers override `strokeWidth`), `stroke-linecap` (`butt` | `round` | `square`), `stroke-linejoin` (`miter` | `round` | `bevel`), and `stroke-miterlimit`, or use sculpted solid contours (`fill="currentColor" stroke="none"`) whenever expressiveness, typographic weight contrast (e.g. genuinely heavier `bold` `B`, crisp serifs, sharp corners), or a tapered crease calls for a custom stroke silhouette.
 
 - **Three-tier stroke-weight hierarchy**:
   - **`1.5` (primary)**: Outer structural silhouettes, structural flaps (`folder`), simple status marks inside containers (`checkmark-*`, `x-mark-*`, `exclamation-mark-*`, `question-mark-*`, `info-*`), and spare expressive symbols inside open containers (`key-*`, `quote-bubble`).
@@ -150,8 +152,9 @@ All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="
   - Layered overlaps (`person-2`, `hand-thumbs-up-and-hand-thumbs-down`) keep the foreground intact and trim the background by `~1.25 .. 1.4` visible air.
 - **Corners & `-fill` variants**:
   - Radii: outer frames `1.5 .. 1.75`, inner parts `1 .. 1.25`, concentric `max(0, outerRadius - gap)`.
-  - Outline icons use `stroke="currentColor" fill="none"` (only small `2 .. 2.5` dots may use solid `fill`).
-  - Keep the construction of a filled sibling. Allow for the added visual weight of the solid area by omitting its outline and optically insetting the mass. Keep exposed strokes unchanged: the needle of `pin-fill` stays round-ended and the rear figure in `person-2-fill` retains both open strokes. Never turn a partial outline into a crescent. Compare both states at control size.
+  - Keep objects and geometric figures hollow throughout an outline icon, including badges and nested subjects. Preserve the opening at 16, 20 and 24px by adjusting proportions or omitting minor detail. Never fill a subject to make it fit.
+  - Solid marks carry specific meaning: dots, punctuation, directional markers, a stop square or the active inset of a window. A filled path can also describe a tapered stroke. Review new exceptions in the outline catalog test. The `-fill` suffix describes the variant of the main subject or enclosing shape.
+  - For toggles like `pin` and `pin-fill`, preserve the exact body path, stroke and needle. Change only the interior fill. If the solid state looks heavy, refine the shared proportions in both states. Keep exposed strokes unchanged: the rear figure in `person-2-fill` retains both open strokes. Never turn a partial outline into a crescent. Compare both states at control size.
   - Inverted `-fill` variants (`checkmark-circle-fill`, `x-mark-shield-fill`) use a single compound `<path fill="currentColor" stroke="none" fill-rule="evenodd" ... />` matching the outline sibling's outer visual edge (`outline + 0.75`) with a `~1.5`-wide rounded inner punch-out.
 
 ### 3. SVG Source Constraints (Enforced by `scripts/build-icons.ts`)

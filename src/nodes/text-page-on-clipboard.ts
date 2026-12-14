@@ -6,9 +6,9 @@ export const iconNode: IconNode = [
     "rect",
     {
       "x": "11.5",
-      "y": "3",
+      "y": "2.8",
       "width": "5",
-      "height": "2.6",
+      "height": "2.95",
       "rx": "0.85"
     }
   ],

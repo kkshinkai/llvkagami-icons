@@ -6,12 +6,14 @@ import { Icon, createSVG, defineIcon, type IconNode } from '../src/index.js';
 import { IconProvider, createReactIcon } from '../src/react/index.js';
 import { iconNode as pin } from '../src/nodes/pin.js';
 import { iconNode as pinFill } from '../src/nodes/pin-fill.js';
+import { iconNode as pinSlash } from '../src/nodes/pin-slash.js';
 import { iconNode as badgeKey } from '../src/nodes/person-badge-key.js';
 import { iconNode as badgeCheck } from '../src/nodes/person-badge-checkmark.js';
 import { iconNode as badgePlus } from '../src/nodes/person-badge-plus.js';
 import { iconNode as badgeShield } from '../src/nodes/person-badge-shield.js';
 import { iconNode as badgeEnvelope } from '../src/nodes/person-badge-envelope.js';
 import { iconNode as badgePencil } from '../src/nodes/person-badge-pencil.js';
+import { iconNode as fileBadgePencil } from '../src/nodes/file-badge-pencil.js';
 import { iconNode as people } from '../src/nodes/person-2.js';
 import { iconNode as peopleFill } from '../src/nodes/person-2-fill.js';
 import { iconNode as panelCenter } from '../src/nodes/panel-center-window.js';
@@ -38,9 +40,11 @@ it('leaves the named quadrant open on the same circle in all four orientations',
   }
 });
 
-it('keeps the rounded needle without doubling the weight of the solid pin body', () => {
-  expect(pinFill[1]).toEqual(pin[1]);
-  expect(pinFill[0]).toMatchObject(['path', { fill: 'currentColor', stroke: 'none' }]);
+it('changes only the interior fill when pinning and keeps the same needle when unpinning', () => {
+  const [[tag, body], needle] = pin;
+  expect(body.fill ?? 'none').toBe('none');
+  expect(pinFill).toEqual([[tag, { ...body, fill: 'currentColor' }], needle]);
+  expect(pinSlash[2]).toEqual(needle);
 });
 
 it('preserves both open strokes of the rear figure when filling the foreground', () => {
@@ -49,6 +53,16 @@ it('preserves both open strokes of the rear figure when filling the foreground',
     cx, cy, r: String(Number(r) + 0.75), fill: 'currentColor', stroke: 'none',
   }]);
   expect(peopleFill.slice(2)).toEqual(people.slice(2));
+});
+
+it('keeps the pencil hollow on both outline badges', () => {
+  for (const icon of [badgePencil, fileBadgePencil]) {
+    const [tag, attrs] = icon[2];
+    expect(tag).toBe('path');
+    expect(attrs.fill ?? 'none').toBe('none');
+    expect(attrs.stroke ?? 'currentColor').toBe('currentColor');
+    expect(attrs.strokeWidth).toBe('1.25');
+  }
 });
 
 it('keeps the portrait in place across all single-person badges', () => {

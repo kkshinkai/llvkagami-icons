@@ -11,5 +11,8 @@
     "write",
     "process"
   ],
-  "description": "An upright person with a small solid pencil at the lower right"
+  "description": "An upright person with an outlined pencil at the lower right",
+  "notes": {
+    "rejected": ["A solid pencil badge on an outline icon."]
+  }
 }

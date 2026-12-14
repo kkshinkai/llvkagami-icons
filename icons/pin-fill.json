@@ -11,11 +11,11 @@
     "pinned",
     "favorite"
   ],
-  "description": "A solid pushpin with a rounded cap, a narrow waist, a flared collar and the round-ended needle of pin",
+  "description": "The same upright pushpin as pin, with its body filled and its round-ended needle unchanged",
   "notes": {
     "rejected": [
       "Changing the pin silhouette or tapering its round-ended needle to a point on selection is incorrect.",
-      "Adding a full outline to a solid body made the cap, waist and collar too heavy."
+      "The original wide cap, waist and collar looked heavy when filled. Insetting only the solid version made the pin shrink when selected."
     ]
   }
 }

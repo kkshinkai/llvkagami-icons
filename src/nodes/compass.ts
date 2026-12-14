@@ -13,16 +13,15 @@ export const iconNode: IconNode = [
   [
     "path",
     {
-      "d": "M15.68 8.32L13.86 13.86L8.32 15.68L10.14 10.14Z",
+      "d": "M15.85 8.15L13.9 13.9L8.15 15.85L10.1 10.1Z",
       "strokeWidth": "1.25"
     }
   ],
   [
     "path",
     {
-      "d": "M15.68 8.32L13.86 13.86L10.14 10.14Z",
-      "fill": "currentColor",
-      "stroke": "none"
+      "d": "M10.1 10.1L13.9 13.9",
+      "strokeWidth": "1"
     }
   ]
 ];

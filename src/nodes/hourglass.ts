@@ -45,7 +45,7 @@ export const iconNode: IconNode = [
   [
     "path",
     {
-      "d": "M9.15 20.25Q12 15.8 14.85 20.25",
+      "d": "M8.45 20.25Q12 14.3 15.55 20.25",
       "strokeWidth": "1"
     }
   ]

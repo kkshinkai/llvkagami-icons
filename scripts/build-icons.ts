@@ -254,8 +254,11 @@ function isPerpendicularCardinal(a: string, b: string): boolean {
 function isContainerTokenAt(tokens: readonly string[], index: number): boolean {
   const token = tokens[index];
   if (!CONTAINER_TOKENS.has(token)) return false;
-  // "triangle-head" is an arrowhead style modifier, not a triangle container.
-  if (token === 'triangle' && tokens[index + 1] === 'head') return false;
+  // A shaftless arrow triangle and a shaft's triangular head are both content.
+  if (token === 'triangle') {
+    if (tokens[index + 1] === 'head') return false;
+    if (tokens[index - 1] === 'arrow' && CARDINAL_DIRECTIONS.has(tokens[index + 1])) return false;
+  }
   // "<shape>-path" (e.g. "rectangle-path", "square-path", "triangle-path") is a motion path, not a container.
   if ((token === 'rectangle' || token === 'square' || token === 'triangle') && tokens[index + 1] === 'path') {
     return false;
@@ -276,10 +279,12 @@ function validateArrowGrammar(name: string, tokens: readonly string[]): void {
         token === 'fill'),
   );
   const fullCore = coreEnd === -1 ? tokens : tokens.slice(0, coreEnd);
-  // Strip optional style modifier ("triangle-head" or "shape") immediately after "arrow" when validating directions.
+  // Validate directions independently of the arrow style.
   let core: readonly string[] = fullCore;
   if (fullCore[1] === 'triangle' && fullCore[2] === 'head') {
     core = ['arrow', ...fullCore.slice(3)];
+  } else if (fullCore[1] === 'triangle' && CARDINAL_DIRECTIONS.has(fullCore[2])) {
+    if (fullCore.length !== 3) throw new Error(`${name}.svg: arrow triangles take one cardinal direction`);
   } else if (fullCore[1] === 'shape') {
     core = ['arrow', ...fullCore.slice(2)];
   }

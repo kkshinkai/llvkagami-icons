@@ -5,6 +5,7 @@
   ],
   "tags": [
     "hand",
+    "raised",
     "wave",
     "palm",
     "goodbye",
@@ -12,10 +13,11 @@
     "gesture",
     "greeting"
   ],
-  "description": "A hand tilted in a parting wave, with four gathered fingers and a thumb to the right",
+  "description": "An upright open palm with four slender fingers held together and a lower thumb extending to the right",
   "notes": {
     "rejected": [
-      "Equally wide, parallel fingers over a round palm read as a mechanical comb rather than a living hand.",
+      "A diagonal wave and a nearly square silhouette make the hand look too wide.",
+      "Broad fingers with short divisions make the hand look heavy.",
       "A splayed cartoon palm with a stubby thumb reads as a stop gesture."
     ]
   }

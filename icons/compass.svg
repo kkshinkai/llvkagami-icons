@@ -10,6 +10,6 @@
   stroke-linejoin="round"
 >
   <circle cx="12" cy="12" r="8.25" />
-  <path d="M15.68 8.32L13.86 13.86L8.32 15.68L10.14 10.14Z" stroke-width="1.25" />
-  <path d="M15.68 8.32L13.86 13.86L10.14 10.14Z" fill="currentColor" stroke="none" />
+  <path d="M15.85 8.15L13.9 13.9L8.15 15.85L10.1 10.1Z" stroke-width="1.25" />
+  <path d="M10.1 10.1L13.9 13.9" stroke-width="1" />
 </svg>

@@ -239,7 +239,7 @@ export const ICON_LEXICON: IconLexicon = {
     'volumetric',
     'wrap',
   ],
-  contents: ['checkmark', 'exclamation', 'info', 'key', 'lock', 'mark', 'question', 'text', 'x'],
+  contents: ['checkmark', 'exclamation', 'info', 'key', 'lock', 'mark', 'question', 'stop', 'text', 'x'],
   containers: [
     'bubble',
     'circle',
@@ -379,6 +379,7 @@ export const RESERVED_TOKENS: Readonly<Record<string, string>> = {};
 export const BANNED_SYNONYM_TOKENS: Readonly<Record<string, string>> = {
   archivebox: 'archive-box',
   arrowshape: 'arrow-shape',
+  arrowtriangle: 'arrow-triangle',
   bank: 'building-classical-columns',
   buildings: 'building-2',
   check: 'checkmark',
