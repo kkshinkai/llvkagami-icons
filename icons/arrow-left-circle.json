@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "left",
+    "circle",
+    "west",
+    "back",
+    "previous",
+    "return"
+  ],
+  "description": "A leftward arrow with a taut curved head inside a circle",
+  "notes": {
+    "keywords": [
+      "taut curved head",
+      "centered visual extent",
+      "generous inner air",
+      "circle keyline"
+    ]
+  }
+}

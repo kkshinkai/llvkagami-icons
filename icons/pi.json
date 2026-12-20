@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "pi",
+    "constant",
+    "circle-ratio",
+    "math",
+    "greek-letter",
+    "geometry",
+    "formula"
+  ],
+  "description": "Greek letter pi with a flat overhanging top bar, a straight left leg and a right leg that turns into a short foot",
+  "notes": {
+    "keywords": [
+      "flat overhanging bar",
+      "straight vertical legs",
+      "plain hooked right foot"
+    ]
+  }
+}

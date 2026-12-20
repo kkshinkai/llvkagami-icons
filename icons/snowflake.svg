@@ -1,0 +1,24 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="12" y1="12" x2="12" y2="3.5" stroke-width="1.25" />
+  <polyline points="13.77 4.39 12 6.5 10.23 4.39" stroke-width="1.25" />
+  <line x1="12" y1="12" x2="19.36" y2="7.75" stroke-width="1.25" />
+  <polyline points="19.47 9.73 16.76 9.25 17.7 6.67" stroke-width="1.25" />
+  <line x1="12" y1="12" x2="19.36" y2="16.25" stroke-width="1.25" />
+  <polyline points="17.7 17.33 16.76 14.75 19.47 14.27" stroke-width="1.25" />
+  <line x1="12" y1="12" x2="12" y2="20.5" stroke-width="1.25" />
+  <polyline points="10.23 19.61 12 17.5 13.77 19.61" stroke-width="1.25" />
+  <line x1="12" y1="12" x2="4.64" y2="16.25" stroke-width="1.25" />
+  <polyline points="4.53 14.27 7.24 14.75 6.3 17.33" stroke-width="1.25" />
+  <line x1="12" y1="12" x2="4.64" y2="7.75" stroke-width="1.25" />
+  <polyline points="6.3 6.67 7.24 9.25 4.53 9.73" stroke-width="1.25" />
+</svg>

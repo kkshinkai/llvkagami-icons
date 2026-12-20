@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing",
+    "symbols"
+  ],
+  "tags": [
+    "command",
+    "cmd",
+    "keyboard",
+    "shortcut",
+    "modifier",
+    "key",
+    "mac"
+  ],
+  "description": "The looped command key glyph: a small square whose sides continue into four corner loops",
+  "notes": {
+    "keywords": [
+      "standard command key glyph",
+      "single continuous path",
+      "loops slightly larger than the centre square"
+    ]
+  }
+}

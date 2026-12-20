@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "approximately",
+    "approximate",
+    "almost-equal",
+    "estimate",
+    "roughly",
+    "math",
+    "operator",
+    "similar"
+  ],
+  "description": "Two stacked sine-like tildes spanning the width of the equal sign",
+  "notes": {
+    "keywords": [
+      "twin tildes",
+      "sine-smooth waves",
+      "equal-sign spacing"
+    ]
+  }
+}

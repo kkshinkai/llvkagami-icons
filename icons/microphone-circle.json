@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "microphone",
+    "mic",
+    "record",
+    "voice",
+    "dictation",
+    "audio",
+    "input",
+    "button"
+  ],
+  "description": "A small microphone with a capsule head, U-shaped cradle and short stem inside a circle",
+  "notes": {
+    "keywords": [
+      "lock-circle sibling",
+      "nested 1.25 subject",
+      "footless stem",
+      "even ring air"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "wifi",
+    "wireless",
+    "offline",
+    "disconnected",
+    "no-signal",
+    "network",
+    "internet",
+    "disabled"
+  ],
+  "description": "Three concentric wifi arcs over a small solid dot crossed by a diagonal slash",
+  "notes": {
+    "keywords": [
+      "wifi sibling",
+      "diagonal slash",
+      "upper-side knockout gap",
+      "near-tangent inner arc buried in the slash"
+    ]
+  }
+}

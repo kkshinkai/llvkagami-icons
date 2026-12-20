@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "health"
+  ],
+  "tags": [
+    "syringe",
+    "injection",
+    "vaccine",
+    "needle",
+    "shot",
+    "immunization",
+    "medicine",
+    "dose"
+  ],
+  "description": "Syringe tilted at 45 degrees with a finger flange, plunger rod and thumb rest, a fine needle, and two graduation ticks on the barrel",
+  "notes": {
+    "keywords": [
+      "45-degree instrument axis",
+      "finger flange and thumb rest crossbars",
+      "fine needle at 1.25",
+      "two 1.0 graduation ticks"
+    ]
+  }
+}

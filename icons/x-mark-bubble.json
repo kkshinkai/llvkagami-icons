@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status",
+    "communication"
+  ],
+  "tags": [
+    "x",
+    "xmark",
+    "close",
+    "error",
+    "failed",
+    "message",
+    "rejected",
+    "bubble"
+  ],
+  "description": "Right-angle cross mark inside an outline speech bubble with a lower-left tail",
+  "notes": {
+    "keywords": [
+      "plain cross",
+      "bubble chassis",
+      "status mark"
+    ]
+  }
+}

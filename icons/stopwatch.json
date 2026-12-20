@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "time"
+  ],
+  "tags": [
+    "stopwatch",
+    "timer",
+    "countdown",
+    "duration",
+    "lap",
+    "time",
+    "measure",
+    "speed"
+  ],
+  "description": "Round stopwatch face with a crown button on top, a side button and a single hand",
+  "notes": {
+    "keywords": [
+      "t-shaped crown",
+      "radial side button on the rim",
+      "single one o'clock hand"
+    ]
+  }
+}

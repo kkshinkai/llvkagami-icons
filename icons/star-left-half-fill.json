@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "rating",
+    "half star",
+    "half rating",
+    "review",
+    "score",
+    "favorite",
+    "partial"
+  ],
+  "description": "A star outline whose left half is solid",
+  "notes": {
+    "keywords": [
+      "star sibling",
+      "circle-left-half-fill construction",
+      "vertical split at x = 12"
+    ]
+  }
+}

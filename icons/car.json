@@ -1,0 +1,28 @@
+{
+  "status": "experimental",
+  "categories": [
+    "travel"
+  ],
+  "tags": [
+    "automobile",
+    "vehicle",
+    "drive",
+    "transport",
+    "road",
+    "taxi",
+    "parking"
+  ],
+  "description": "Front view of a car with a sloped windshield cabin, a low body, two headlight dashes and short wheel stubs",
+  "notes": {
+    "keywords": [
+      "front view",
+      "geometric cabin and body",
+      "short wheel stubs",
+      "headlight dashes"
+    ],
+    "rejected": [
+      "A cartoon side view with doughnut wheels read like a kindergarten drawing.",
+      "Long wheel stubs read as table legs; tire blocks clotted at 16px."
+    ]
+  }
+}

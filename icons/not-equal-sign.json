@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "not-equal",
+    "inequality",
+    "different",
+    "unequal",
+    "compare",
+    "math",
+    "operator",
+    "mismatch"
+  ],
+  "description": "Two equal-length horizontal bars crossed by a steep diagonal stroke",
+  "notes": {
+    "keywords": [
+      "equal-sign bars",
+      "steep through-slash",
+      "plain geometric mark"
+    ]
+  }
+}

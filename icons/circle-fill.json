@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "shape",
+    "solid",
+    "fill",
+    "dot",
+    "selected",
+    "radio",
+    "record"
+  ],
+  "description": "A solid filled circle"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "shape",
+    "polygon",
+    "outline",
+    "delta",
+    "warning",
+    "caution",
+    "select"
+  ],
+  "description": "Upward-pointing triangle outline with softly rounded corners",
+  "notes": {
+    "keywords": [
+      "equilateral warning triangle",
+      "softly rounded vertices",
+      "flat base on the baseline"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "play pause",
+    "toggle",
+    "playback",
+    "resume",
+    "pause",
+    "media",
+    "player",
+    "audio"
+  ],
+  "description": "A small outlined play triangle beside two slim vertical bars, the play and pause toggle",
+  "notes": {
+    "keywords": [
+      "forward-family triangle",
+      "slim stroke bars",
+      "tip clearance gap",
+      "even 4..20 span"
+    ]
+  }
+}

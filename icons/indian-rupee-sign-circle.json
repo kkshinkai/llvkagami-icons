@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "rupee",
+    "inr",
+    "india",
+    "money",
+    "price",
+    "finance",
+    "circle"
+  ],
+  "description": "Indian rupee sign inside an outline circle",
+  "notes": {
+    "keywords": [
+      "two-segment G2 bowl",
+      "bar gap opened for small size",
+      "1.25 nested glyph weight"
+    ]
+  }
+}

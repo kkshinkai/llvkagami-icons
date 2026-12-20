@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "wifi",
+    "wireless",
+    "network",
+    "internet",
+    "signal",
+    "connection",
+    "hotspot",
+    "wlan"
+  ],
+  "description": "Three concentric arcs fanning upward over a small solid dot",
+  "notes": {
+    "keywords": [
+      "concentric quarter fan",
+      "90-degree sweep",
+      "even 4-unit ring spacing",
+      "small solid source dot"
+    ]
+  }
+}

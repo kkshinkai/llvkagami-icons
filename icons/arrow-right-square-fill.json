@@ -1,0 +1,19 @@
+{
+  "status": "experimental",
+  "categories": [
+    "actions",
+    "arrows"
+  ],
+  "tags": [
+    "exit",
+    "logout",
+    "signout",
+    "leave",
+    "arrow",
+    "right",
+    "square",
+    "solid",
+    "fill"
+  ],
+  "description": "A rightward arrow whose shaft is cut out of a solid rounded square and leaves through its right side"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["editing"],
+  "tags": ["crop", "trim", "cut", "resize", "frame", "image", "photo", "aspect ratio"],
+  "description": "Two interlocking right-angle crop marks whose ends overshoot each other",
+  "notes": {
+    "keywords": ["clean right angles", "interlocking corners", "overshooting ends"]
+  }
+}

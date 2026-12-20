@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "equal",
+    "equals",
+    "math",
+    "result",
+    "same",
+    "sum",
+    "operator",
+    "calculate"
+  ],
+  "description": "Two equal horizontal bars matching the length of the plus sign arms",
+  "notes": {
+    "keywords": [
+      "twin plus-length bars",
+      "open even spacing",
+      "plain geometric mark"
+    ]
+  }
+}

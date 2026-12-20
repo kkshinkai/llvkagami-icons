@@ -1,0 +1,27 @@
+{
+  "status": "experimental",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "dollar",
+    "usd",
+    "currency",
+    "money",
+    "price",
+    "payment",
+    "cost",
+    "finance",
+    "fill"
+  ],
+  "description": "Dollar sign cut out of a solid circle",
+  "notes": {
+    "keywords": [
+      "checkmark-circle chassis",
+      "receipt and coin S with top and bottom stubs",
+      "1.25 nested sign at shared cap height",
+      "one evenodd path at outline + 0.75",
+      "1.5-wide punched sign"
+    ]
+  }
+}

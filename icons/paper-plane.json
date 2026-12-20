@@ -13,10 +13,15 @@
     "submit",
     "outbox"
   ],
-  "description": "A folded paper plane with rounded wing tips and a crease tapering toward its nose",
+  "description": "A folded paper plane with rounded wing tips and a uniform-weight crease that stops well short of the nose",
   "notes": {
     "rejected": [
-      "A deep V and a blunt center stroke meeting both edges at the nose read as a heavy navigation pointer."
+      "A deep V and a blunt center stroke meeting both edges at the nose read as a heavy navigation pointer.",
+      "A tapered solid crease introduced uneven line weight; the library uses uniform strokes."
+    ],
+    "keywords": [
+      "uniform stroke weight",
+      "crease stops short of the nose"
     ]
   }
 }

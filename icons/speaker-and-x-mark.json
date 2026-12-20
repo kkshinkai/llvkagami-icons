@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "mute",
+    "muted",
+    "sound off",
+    "silent",
+    "volume off",
+    "audio",
+    "speaker"
+  ],
+  "description": "A loudspeaker with a small x mark to its right",
+  "notes": {
+    "keywords": [
+      "speaker sibling",
+      "small right-side mark",
+      "straight 90-degree cross"
+    ]
+  }
+}

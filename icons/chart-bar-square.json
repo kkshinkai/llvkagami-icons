@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "bar",
+    "column",
+    "square",
+    "statistics",
+    "analytics",
+    "report",
+    "dashboard",
+    "graph",
+    "data"
+  ],
+  "description": "Three vertical bars of different heights inside a rounded square",
+  "notes": {
+    "keywords": [
+      "square keyline from plus-square",
+      "chart-bar height rhythm",
+      "bottom-aligned bars"
+    ]
+  }
+}

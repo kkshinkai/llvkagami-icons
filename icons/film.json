@@ -1,0 +1,27 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "film",
+    "movie",
+    "cinema",
+    "video",
+    "reel",
+    "filmstrip",
+    "footage"
+  ],
+  "description": "Film strip frame with narrow perforated side lanes and a wide picture area split into two frames",
+  "notes": {
+    "keywords": [
+      "narrow side lanes",
+      "wide picture area",
+      "full-width frame divider"
+    ],
+    "rejected": [
+      "Wide side lanes and a narrow centre distorted the strip.",
+      "Dense ladder rungs clotted into grey at 16px."
+    ]
+  }
+}

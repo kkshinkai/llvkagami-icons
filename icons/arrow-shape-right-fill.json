@@ -1,0 +1,17 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "arrow-shape",
+    "right",
+    "forward",
+    "next",
+    "block",
+    "direction",
+    "solid"
+  ],
+  "description": "The same right-pointing block arrow as arrow-shape-right, with its body filled solid"
+}

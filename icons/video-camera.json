@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "video",
+    "camcorder",
+    "record",
+    "movie",
+    "meeting",
+    "call",
+    "webcam",
+    "stream"
+  ],
+  "description": "Video camera with a rounded landscape body and a flaring trapezoid lens hood attached to its right side",
+  "notes": {
+    "keywords": [
+      "open-sided lens hood",
+      "landscape body",
+      "rounded hood corners",
+      "left-weighted mass"
+    ]
+  }
+}

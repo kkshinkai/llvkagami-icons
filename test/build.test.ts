@@ -39,7 +39,17 @@ describe('build-icons', () => {
     const sources = readIconSources(join(import.meta.dirname, '../icons'));
     const triangles = new Set(['list-triangle', 'increase-indent', 'decrease-indent', 'shuffle']);
     const insets = new Set(['stop-circle', 'panel-center-window', 'panel-right-window', 'panel-full-window']);
-    const pointers = new Set(['arrow-triangle-down-circle', 'arrow-triangle-right-circle']);
+    // Solid pause bars and battery charge levels are active insets, like the stop square.
+    const multiInsets = new Map([['pause-circle', [1, 2]], ['battery-100', [2]]]);
+    // Hubs that anchor a needle are allowed to read slightly larger than a dot.
+    const hubs = new Set(['gauge']);
+    const pointers = new Set([
+      'arrow-triangle-down-circle',
+      'arrow-triangle-left-circle',
+      'arrow-triangle-right-circle',
+      'arrow-triangle-up-circle',
+      'play-rectangle',
+    ]);
     const unexpected: string[] = [];
     for (const { name, nodes } of sources) {
       if (name.endsWith('-fill')) continue;
@@ -47,11 +57,12 @@ describe('build-icons', () => {
         if (attrs.fill !== 'currentColor') continue;
         if (tag === 'circle' && Number(attrs.r) <= (name.startsWith('dot-') ? 2.5 : 1.3)) continue;
         if (tag === 'rect' && index === 1 && insets.has(name)) continue;
+        if (tag === 'rect' && multiInsets.get(name)?.includes(index)) continue;
+        if (tag === 'circle' && hubs.has(name) && Number(attrs.r) <= 1.5) continue;
         if (tag === 'path') {
           if (index === 1 && pointers.has(name)) continue;
           const commands = attrs.d?.replace(/[^a-z]/gi, '');
           if (commands === 'MLLZ' && (triangles.has(name) || name.startsWith('arrow-triangle-head-'))) continue;
-          if (commands === 'MLLLZ' && name === 'paper-plane') continue; // Tapered crease.
         }
         unexpected.push(`${name}[${index}]`);
       }

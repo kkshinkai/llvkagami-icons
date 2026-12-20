@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "pound",
+    "gbp",
+    "sterling",
+    "money",
+    "price",
+    "finance",
+    "circle"
+  ],
+  "description": "Pound sterling sign inside an outline circle",
+  "notes": {
+    "keywords": [
+      "sterling-sign-receipt glyph enlarged into the circle",
+      "1.25 nested glyph weight"
+    ]
+  }
+}

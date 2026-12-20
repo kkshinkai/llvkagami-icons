@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "bitcoin",
+    "btc",
+    "crypto",
+    "cryptocurrency",
+    "money",
+    "finance",
+    "circle",
+    "solid",
+    "fill"
+  ],
+  "description": "Bitcoin sign cut out of a solid circle",
+  "notes": {
+    "keywords": [
+      "standalone bitcoin-sign scaled into the circle",
+      "ticks offset clear of the stem and spaced 2.5 apart",
+      "single evenodd disc at r 9 with 1.5-wide punched glyph"
+    ]
+  }
+}

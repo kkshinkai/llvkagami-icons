@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing",
+    "symbols"
+  ],
+  "tags": [
+    "escape",
+    "esc",
+    "exit",
+    "cancel",
+    "keyboard",
+    "key",
+    "interrupt"
+  ],
+  "description": "The escape key glyph: a circle broken at the upper left with an arrow pointing up-left out of the gap",
+  "notes": {
+    "keywords": [
+      "standard broken circle with northwest arrow",
+      "straight right-angle head like return",
+      "head corner just outside the ring"
+    ]
+  }
+}

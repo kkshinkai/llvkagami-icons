@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "webcam",
+    "web camera",
+    "video call",
+    "meeting",
+    "camera",
+    "stream",
+    "conference",
+    "facetime"
+  ],
+  "description": "Round webcam head with a central lens standing on a short neck and a domed base",
+  "notes": {
+    "keywords": [
+      "spherical head",
+      "centred lens",
+      "domed foot",
+      "short neck"
+    ]
+  }
+}

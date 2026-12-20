@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "weather"
+  ],
+  "tags": [
+    "temperature",
+    "thermometer",
+    "heat",
+    "cold",
+    "weather",
+    "climate",
+    "fever"
+  ],
+  "description": "Slender thermometer tube with a rounded top, a round bulb and a fine level line inside",
+  "notes": {
+    "keywords": [
+      "slender tube",
+      "round bulb",
+      "crisp neck notch",
+      "fine 1.0 level line"
+    ]
+  }
+}

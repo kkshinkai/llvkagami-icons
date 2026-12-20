@@ -1,0 +1,19 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status",
+    "actions"
+  ],
+  "tags": [
+    "ellipsis",
+    "more",
+    "options",
+    "menu",
+    "overflow",
+    "dots",
+    "circle",
+    "solid",
+    "fill"
+  ],
+  "description": "Three horizontal dots punched out of a solid circular container"
+}

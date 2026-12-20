@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "arrow-shape",
+    "up",
+    "upvote",
+    "shift",
+    "upload",
+    "block",
+    "direction",
+    "solid"
+  ],
+  "description": "The same up-pointing block arrow as arrow-shape-up, with its body filled solid"
+}

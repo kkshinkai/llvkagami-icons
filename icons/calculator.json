@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math",
+    "objects"
+  ],
+  "tags": [
+    "calculator",
+    "calculate",
+    "math",
+    "arithmetic",
+    "accounting",
+    "compute",
+    "numbers",
+    "device"
+  ],
+  "description": "Rounded portrait calculator body with an inset display window above a three-by-three grid of key dots",
+  "notes": {
+    "keywords": [
+      "tablet-width portrait body",
+      "inset display window",
+      "three-by-three key dots",
+      "device keyline"
+    ]
+  }
+}

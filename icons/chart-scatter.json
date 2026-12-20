@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "scatter",
+    "plot",
+    "dots",
+    "correlation",
+    "distribution",
+    "statistics",
+    "analytics",
+    "data"
+  ],
+  "description": "Scattered dots rising across a pair of perpendicular axes",
+  "notes": {
+    "keywords": [
+      "chart-gantt axis chassis",
+      "solid dots at ellipsis weight",
+      "irregular rising cloud, not two dotted rows",
+      "at least 1.5 visible air between dots"
+    ]
+  }
+}

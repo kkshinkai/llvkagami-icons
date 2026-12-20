@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "mute",
+    "microphone off",
+    "mic off",
+    "muted",
+    "unmute",
+    "silence",
+    "disabled",
+    "voice"
+  ],
+  "description": "A microphone with a solid capsule head crossed by a diagonal slash that cuts a clean gap through the head and cradle",
+  "notes": {
+    "keywords": [
+      "microphone-slash sibling",
+      "solid capsule head",
+      "straight parallel knockout",
+      "open cradle stays stroked"
+    ]
+  }
+}

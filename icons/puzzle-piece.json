@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "puzzle",
+    "jigsaw",
+    "plugin",
+    "extension",
+    "add-on",
+    "integration",
+    "module",
+    "piece"
+  ],
+  "description": "Square jigsaw puzzle piece with a round knob on the top edge and another on the right edge",
+  "notes": {
+    "keywords": [
+      "square body",
+      "filleted round knobs",
+      "flat socket edges"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "weather"
+  ],
+  "tags": [
+    "wind",
+    "breeze",
+    "air",
+    "gust",
+    "weather",
+    "blow",
+    "ventilation",
+    "fan"
+  ],
+  "description": "Three horizontal gust lines, the top one curling upward and the bottom one curling downward",
+  "notes": {
+    "keywords": [
+      "staggered gust lines",
+      "G2 spiral curls",
+      "mirrored top and bottom hooks",
+      "airy spacing"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "feed",
+    "rss",
+    "subscribe",
+    "syndication",
+    "podcast",
+    "news",
+    "atom"
+  ],
+  "description": "Small solid dot in the lower left with two concentric quarter arcs sweeping from top to right",
+  "notes": {
+    "keywords": [
+      "wifi arc sibling",
+      "concentric quarter fan",
+      "even ring spacing",
+      "solid source dot"
+    ]
+  }
+}

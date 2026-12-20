@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "volume down",
+    "decrease volume",
+    "quieter",
+    "lower volume",
+    "sound",
+    "audio",
+    "speaker",
+    "minus"
+  ],
+  "description": "A loudspeaker with a short horizontal minus bar to the right of its cone",
+  "notes": {
+    "keywords": [
+      "speaker sibling",
+      "exact speaker chassis",
+      "minus in wave space",
+      "minus matches speaker-and-plus bar"
+    ]
+  }
+}

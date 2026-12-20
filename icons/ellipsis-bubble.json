@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status",
+    "communication"
+  ],
+  "tags": [
+    "ellipsis",
+    "typing",
+    "message",
+    "chat",
+    "pending",
+    "dots",
+    "bubble"
+  ],
+  "description": "Three horizontal dots inside an outline speech bubble with a lower-left tail",
+  "notes": {
+    "keywords": [
+      "typing indicator",
+      "bubble chassis",
+      "three dots"
+    ]
+  }
+}

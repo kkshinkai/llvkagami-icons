@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["home"],
+  "tags": ["door", "entrance", "exit", "entry", "room", "doorway", "closed"],
+  "description": "Closed portrait door with rounded top corners standing on a floor line, with a round doorknob dot",
+  "notes": {
+    "keywords": ["portrait panel open at the floor", "wider floor line", "solid doorknob dot", "chassis for door-open"]
+  }
+}

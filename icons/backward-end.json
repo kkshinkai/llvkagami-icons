@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "previous track",
+    "skip back",
+    "previous",
+    "backward",
+    "start",
+    "media",
+    "player",
+    "track",
+    "chapter"
+  ],
+  "description": "A vertical bar followed by an outlined rounded triangle pointing left, the previous-track control",
+  "notes": {
+    "keywords": [
+      "mirrored forward-end",
+      "1.5-unit air after the bar",
+      "bar matches triangle height"
+    ]
+  }
+}

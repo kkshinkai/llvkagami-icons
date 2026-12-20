@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "play",
+    "start",
+    "resume",
+    "media",
+    "video",
+    "audio",
+    "player",
+    "triangle"
+  ],
+  "description": "An outlined rounded triangle pointing to the right, the play control",
+  "notes": {
+    "keywords": [
+      "optically right-shifted",
+      "rounded outline triangle",
+      "near-equilateral 62deg apex",
+      "shares triangle-right-fill bounding box"
+    ]
+  }
+}

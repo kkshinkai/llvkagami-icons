@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "search",
+    "find",
+    "query",
+    "lookup",
+    "magnifier",
+    "lens",
+    "circle"
+  ],
+  "description": "Small magnifying glass centered inside an outline circle",
+  "notes": {
+    "keywords": [
+      "semantic clarity",
+      "container family",
+      "optical centering"
+    ]
+  }
+}

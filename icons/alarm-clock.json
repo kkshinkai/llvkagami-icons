@@ -1,0 +1,27 @@
+{
+  "status": "experimental",
+  "categories": [
+    "time"
+  ],
+  "tags": [
+    "alarm",
+    "clock",
+    "wake",
+    "reminder",
+    "morning",
+    "time",
+    "snooze",
+    "schedule"
+  ],
+  "description": "Round clock face with two short concentric bell arcs at the upper corners, two short feet and clock hands",
+  "notes": {
+    "keywords": [
+      "concentric bell arcs",
+      "3-unit air between bells and face",
+      "calm geometric construction"
+    ],
+    "rejected": [
+      "Detached oversized bell domes perched above the face read as Mickey Mouse ears."
+    ]
+  }
+}

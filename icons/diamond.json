@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "shape",
+    "rhombus",
+    "lozenge",
+    "outline",
+    "polygon",
+    "decision",
+    "select"
+  ],
+  "description": "Rounded diamond outline standing on one corner",
+  "notes": {
+    "keywords": [
+      "square turned 45 degrees",
+      "softened corner points",
+      "full-canvas diamond keyline"
+    ]
+  }
+}

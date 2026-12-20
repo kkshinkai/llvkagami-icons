@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "pause",
+    "hold",
+    "suspend",
+    "media",
+    "player",
+    "video",
+    "audio",
+    "circle"
+  ],
+  "description": "Two solid vertical pause bars inside an outlined circle",
+  "notes": {
+    "keywords": [
+      "stop-circle 6.6 footprint",
+      "solid twin bars",
+      "bars slightly wider than gap",
+      "r 8.25 ring"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "battery",
+    "full",
+    "charged",
+    "power",
+    "energy",
+    "level",
+    "status"
+  ],
+  "description": "Landscape battery with a solid level bar filling its whole interior",
+  "notes": {
+    "keywords": [
+      "shared battery chassis",
+      "solid level bar as active-inset exception",
+      "even 1.25 inset air"
+    ]
+  }
+}

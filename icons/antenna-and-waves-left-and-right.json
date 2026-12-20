@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "antenna",
+    "broadcast",
+    "radio",
+    "signal",
+    "transmit",
+    "wireless",
+    "podcast",
+    "station"
+  ],
+  "description": "Vertical antenna mast with a solid dot head and two concentric wave arcs on each side",
+  "notes": {
+    "keywords": [
+      "dot-headed mast",
+      "concentric wave arcs",
+      "bell waves sibling",
+      "mirrored symmetry"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "commerce",
+    "finance"
+  ],
+  "tags": [
+    "payment",
+    "card",
+    "debit",
+    "bank",
+    "checkout",
+    "pay",
+    "purchase",
+    "billing"
+  ],
+  "description": "Landscape payment card with a magnetic stripe near the top and a short number line",
+  "notes": {
+    "keywords": [
+      "landscape card",
+      "magnetic stripe",
+      "short number line",
+      "currency-neutral"
+    ]
+  }
+}

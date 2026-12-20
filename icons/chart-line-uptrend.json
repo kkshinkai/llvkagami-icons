@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "line",
+    "trend",
+    "uptrend",
+    "growth",
+    "increase",
+    "rise",
+    "profit",
+    "analytics",
+    "statistics"
+  ],
+  "description": "Zigzag line rising to an arrowhead across a pair of perpendicular axes",
+  "notes": {
+    "keywords": [
+      "chart-gantt axis chassis",
+      "45 degree final run",
+      "square corner arrowhead like arrow-up-right-square"
+    ]
+  }
+}

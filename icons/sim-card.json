@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "devices"
+  ],
+  "tags": [
+    "sim",
+    "sim card",
+    "cellular",
+    "mobile network",
+    "carrier",
+    "esim",
+    "chip"
+  ],
+  "description": "Portrait SIM card with a clipped top-right corner and a contact chip"
+}

@@ -1,0 +1,30 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "hammer",
+    "tool",
+    "build",
+    "construction",
+    "repair",
+    "fix",
+    "diy",
+    "maintenance"
+  ],
+  "description": "Diagonal claw hammer: a separate head with a flat square face and a tapered claw curving toward the handle, on a rounded handle that enters the head from below",
+  "notes": {
+    "keywords": [
+      "45-degree diagonal",
+      "head and handle as separate parts",
+      "flat square face",
+      "tapered claw curving toward the handle",
+      "rounded grip end"
+    ],
+    "rejected": [
+      "Head and handle drawn as one continuous outline with a thin double-line handle and a flat swoosh for a claw: read as a T or a pickaxe, not a hammer, and the handle clotted at 16px.",
+      "Handle about as long as the head reads stubby, like a mallet or a stamp; the handle should clearly outrun the head."
+    ]
+  }
+}

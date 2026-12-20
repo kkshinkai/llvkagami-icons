@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "travel"
+  ],
+  "tags": [
+    "transit",
+    "public transport",
+    "coach",
+    "vehicle",
+    "commute",
+    "bus stop"
+  ],
+  "description": "The front of a bus with a destination band, a wide windshield, two headlights, and two wheel stubs",
+  "notes": {
+    "keywords": [
+      "tall front view",
+      "full-width bands",
+      "headlight dots",
+      "wheel stubs"
+    ]
+  }
+}

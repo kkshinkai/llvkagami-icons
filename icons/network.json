@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "network",
+    "nodes",
+    "graph",
+    "mesh",
+    "topology",
+    "connections",
+    "peers",
+    "cluster"
+  ],
+  "description": "Three hollow round nodes joined into a triangle by straight lines",
+  "notes": {
+    "keywords": [
+      "hollow ring nodes",
+      "closed triangle of links",
+      "even node size"
+    ]
+  }
+}

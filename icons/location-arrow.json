@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "travel"
+  ],
+  "tags": [
+    "location",
+    "navigation",
+    "current location",
+    "gps",
+    "direction",
+    "pointer",
+    "locate"
+  ],
+  "description": "An outlined navigation arrowhead pointing up and to the right with a notched base",
+  "notes": {
+    "keywords": [
+      "diagonal symmetry",
+      "crisp tip",
+      "shallow notch",
+      "no center crease"
+    ]
+  }
+}

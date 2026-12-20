@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "next track",
+    "skip forward",
+    "next",
+    "forward",
+    "end",
+    "media",
+    "player",
+    "track",
+    "chapter"
+  ],
+  "description": "An outlined rounded triangle pointing right followed by a vertical bar, the next-track control",
+  "notes": {
+    "keywords": [
+      "play-slope triangle",
+      "1.5-unit air before the bar",
+      "bar matches triangle height",
+      "centered 14-unit stance"
+    ]
+  }
+}

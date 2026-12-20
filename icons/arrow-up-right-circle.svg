@@ -1,0 +1,15 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="8.25" />
+  <line x1="8.99" y1="15.01" x2="14.65" y2="9.35" />
+  <path d="M10.27 8.92Q12.73 9.83 15.01 8.99Q14.17 11.27 15.08 13.73" />
+</svg>

@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["actions"],
+  "tags": ["save", "save to", "download", "import", "receive", "store", "arrow", "down", "square"],
+  "description": "A downward arrow dropping through a gap in the top edge of a rounded square box",
+  "notes": {
+    "keywords": ["open-top box chassis shared exactly with arrow-up-square", "arrow-up-square arrowhead mirrored", "head lands inside the box", "plain conventional form"]
+  }
+}

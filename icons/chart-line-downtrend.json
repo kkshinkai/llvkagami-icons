@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "line",
+    "trend",
+    "downtrend",
+    "decline",
+    "decrease",
+    "fall",
+    "loss",
+    "analytics",
+    "statistics"
+  ],
+  "description": "Zigzag line falling to an arrowhead across a pair of perpendicular axes",
+  "notes": {
+    "keywords": [
+      "chart-line-uptrend mirrored about the plot center",
+      "square corner arrowhead"
+    ]
+  }
+}

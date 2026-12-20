@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status",
+    "actions"
+  ],
+  "tags": [
+    "ellipsis",
+    "more",
+    "options",
+    "menu",
+    "overflow",
+    "dots",
+    "circle"
+  ],
+  "description": "Three horizontal dots inside an outline circular container",
+  "notes": {
+    "keywords": [
+      "three dots",
+      "overflow menu",
+      "even rhythm"
+    ]
+  }
+}

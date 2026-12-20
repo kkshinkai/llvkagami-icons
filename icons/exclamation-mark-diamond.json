@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "exclamationmark",
+    "warning",
+    "alert",
+    "caution",
+    "important",
+    "error",
+    "diamond"
+  ],
+  "description": "Exclamation mark inside an outline softened diamond container",
+  "notes": {
+    "keywords": [
+      "road-sign diamond",
+      "status mark",
+      "compact exclamation"
+    ]
+  }
+}

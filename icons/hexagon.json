@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "hexagon",
+    "shape",
+    "polygon",
+    "outline",
+    "cell",
+    "node",
+    "select"
+  ],
+  "description": "Regular pointy-top hexagon outline with softly rounded corners",
+  "notes": {
+    "keywords": [
+      "regular pointy-top hexagon",
+      "softly rounded vertices",
+      "between circle and square keylines"
+    ]
+  }
+}

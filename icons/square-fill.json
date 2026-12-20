@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "shape",
+    "solid",
+    "fill",
+    "block",
+    "selected",
+    "checkbox",
+    "stop"
+  ],
+  "description": "A solid filled rounded square"
+}

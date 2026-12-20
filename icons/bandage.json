@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "health"
+  ],
+  "tags": [
+    "bandage",
+    "band-aid",
+    "plaster",
+    "adhesive",
+    "first aid",
+    "injury",
+    "wound",
+    "heal"
+  ],
+  "description": "Adhesive bandage tilted at 45 degrees with a square central pad between two seams",
+  "notes": {
+    "keywords": [
+      "45-degree rounded band",
+      "square central pad between full-width seams",
+      "no perforation dots (they clot at 16px)"
+    ]
+  }
+}

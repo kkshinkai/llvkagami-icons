@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "wifi",
+    "wireless",
+    "network",
+    "warning",
+    "error",
+    "no-internet",
+    "limited",
+    "connection-problem",
+    "alert"
+  ],
+  "description": "Wifi arcs over a small solid dot with a small exclamation mark in the top-right corner",
+  "notes": {
+    "keywords": [
+      "wifi sibling",
+      "top-right exclamation badge",
+      "trimmed right arc ends",
+      "generous 2-unit air"
+    ]
+  }
+}

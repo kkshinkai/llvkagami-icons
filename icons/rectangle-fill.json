@@ -1,0 +1,21 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "rectangle",
+    "landscape",
+    "shape",
+    "solid",
+    "card",
+    "selected",
+    "aspect ratio"
+  ],
+  "description": "A solid landscape rectangle with rounded corners",
+  "notes": {
+    "keywords": [
+      "outline silhouette plus half stroke"
+    ]
+  }
+}

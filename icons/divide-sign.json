@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "divide",
+    "division",
+    "obelus",
+    "quotient",
+    "calculate",
+    "math",
+    "operator",
+    "split"
+  ],
+  "description": "A horizontal bar with a solid dot centered above and below it",
+  "notes": {
+    "keywords": [
+      "minus-length bar",
+      "punctuation-size solid dots",
+      "even vertical rhythm"
+    ]
+  }
+}

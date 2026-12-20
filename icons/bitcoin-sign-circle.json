@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "currency",
+    "bitcoin",
+    "btc",
+    "crypto",
+    "cryptocurrency",
+    "money",
+    "price",
+    "finance",
+    "circle"
+  ],
+  "description": "Bitcoin sign inside an outline circle",
+  "notes": {
+    "keywords": [
+      "standalone bitcoin-sign scaled into the circle",
+      "ticks offset clear of the stem and spaced 2.5 apart",
+      "1.25 nested glyph weight"
+    ]
+  }
+}

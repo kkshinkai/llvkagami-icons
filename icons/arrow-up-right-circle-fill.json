@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "circle",
+    "northeast",
+    "diagonal",
+    "external",
+    "open",
+    "launch",
+    "outlink",
+    "solid"
+  ],
+  "description": "A diagonal arrow pointing up and to the right cut out of a solid circle"
+}

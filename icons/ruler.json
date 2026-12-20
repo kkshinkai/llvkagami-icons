@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["editing"],
+  "tags": ["ruler", "measure", "measurement", "length", "scale", "dimensions", "units"],
+  "description": "A diagonal rounded ruler with long and short tick marks along one edge",
+  "notes": {
+    "keywords": ["diagonal body", "alternating ticks", "fine graduations"]
+  }
+}

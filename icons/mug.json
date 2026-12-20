@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["home"],
+  "tags": ["mug", "coffee", "tea", "drink", "beverage", "cafe", "break", "cup"],
+  "description": "Straight-sided mug with rounded bottom corners and a D-shaped handle on the right",
+  "notes": {
+    "keywords": ["straight walls", "square rim corners", "rounded base", "D handle"]
+  }
+}

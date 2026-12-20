@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["actions"],
+  "tags": ["sign in", "login", "log in", "enter", "check in", "arrow", "right", "rectangle"],
+  "description": "A rightward arrow entering through an opening in the left side of a tall rounded rectangle",
+  "notes": {
+    "keywords": ["sign-in counterpart of arrow-right-square", "frame shared exactly with arrow-left-square", "arrowhead shared with arrow-right-square", "plain conventional form"]
+  }
+}

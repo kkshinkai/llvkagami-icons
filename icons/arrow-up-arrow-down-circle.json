@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "circle",
+    "swap",
+    "sort",
+    "order",
+    "exchange",
+    "vertical",
+    "transfer"
+  ],
+  "description": "A downward arrow and an upward arrow side by side inside a circle",
+  "notes": {
+    "keywords": [
+      "scaled arrow-up-arrow-down pair",
+      "1.25 nested subject weight",
+      "taut curved heads",
+      "circle keyline"
+    ]
+  }
+}

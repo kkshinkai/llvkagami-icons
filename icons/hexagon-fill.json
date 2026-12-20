@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "shape",
+    "polygon",
+    "solid",
+    "fill",
+    "cell",
+    "node",
+    "selected"
+  ],
+  "description": "A solid regular pointy-top hexagon with softly rounded corners"
+}

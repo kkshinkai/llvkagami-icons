@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "required",
+    "mandatory",
+    "footnote",
+    "wildcard",
+    "note",
+    "special",
+    "circle"
+  ],
+  "description": "A six-spoke asterisk centered inside an outline circle",
+  "notes": {
+    "keywords": [
+      "circle container",
+      "asterisk sibling",
+      "1.25 three-spoke mark lightened for hub density",
+      "x-mark-circle-matched reach"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "infinity",
+    "infinite",
+    "unlimited",
+    "endless",
+    "forever",
+    "loop",
+    "math",
+    "lemniscate"
+  ],
+  "description": "A smooth figure-eight lemniscate lying on its side with lobes crossing at the center",
+  "notes": {
+    "keywords": [
+      "G2 lemniscate",
+      "inflection crossing",
+      "rounded lobes"
+    ]
+  }
+}

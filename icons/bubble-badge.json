@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status",
+    "communication"
+  ],
+  "tags": [
+    "unread",
+    "new message",
+    "notification",
+    "chat",
+    "comment",
+    "badge",
+    "alert"
+  ],
+  "description": "A speech bubble with an outlined circular notification badge in a trimmed top-right cutout",
+  "notes": {
+    "keywords": [
+      "bubble sibling",
+      "bell-badge slot",
+      "outlined notification dot",
+      "generous 2-unit air"
+    ]
+  }
+}

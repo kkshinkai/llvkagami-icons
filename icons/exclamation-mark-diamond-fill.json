@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "exclamationmark",
+    "warning",
+    "alert",
+    "caution",
+    "important",
+    "error",
+    "diamond",
+    "solid",
+    "fill"
+  ],
+  "description": "Inverted cutout exclamation mark inside a solid softened diamond container"
+}

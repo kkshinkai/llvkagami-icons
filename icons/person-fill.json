@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "people"
+  ],
+  "tags": [
+    "person",
+    "account",
+    "profile",
+    "user",
+    "member",
+    "avatar",
+    "contact",
+    "selected"
+  ],
+  "description": "A solid human bust with a round head above a closed semicircular shoulder body",
+  "notes": {
+    "keywords": [
+      "person sibling",
+      "person-2-fill foreground",
+      "outline plus 0.75 edge",
+      "closed rounded base"
+    ]
+  }
+}

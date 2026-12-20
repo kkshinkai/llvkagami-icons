@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "travel"
+  ],
+  "tags": [
+    "location",
+    "map",
+    "place",
+    "marker",
+    "address",
+    "destination",
+    "gps",
+    "poi"
+  ],
+  "description": "A teardrop map marker with a round head, a sharp bottom tip, and a small inner circle",
+  "notes": {
+    "keywords": [
+      "taut teardrop",
+      "G2 head-to-side join",
+      "sharp tip",
+      "open inner ring"
+    ]
+  }
+}

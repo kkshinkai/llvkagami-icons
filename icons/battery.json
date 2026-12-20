@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "battery",
+    "power",
+    "charge",
+    "energy",
+    "empty",
+    "level",
+    "status"
+  ],
+  "description": "Empty landscape battery body with a small rounded terminal nub on the right",
+  "notes": {
+    "keywords": [
+      "landscape chassis",
+      "rx 1.75 corners",
+      "attached rounded terminal nub",
+      "open interior for level and marks"
+    ]
+  }
+}

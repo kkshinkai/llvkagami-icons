@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing",
+    "symbols"
+  ],
+  "tags": [
+    "option",
+    "alt",
+    "alternate",
+    "keyboard",
+    "shortcut",
+    "modifier",
+    "key",
+    "mac"
+  ],
+  "description": "The option key glyph: a top bar stepping down a diagonal to a bottom bar, with a separate top-right bar",
+  "notes": {
+    "keywords": [
+      "standard option key glyph",
+      "plain round joins"
+    ]
+  }
+}

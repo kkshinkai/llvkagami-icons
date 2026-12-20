@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status",
+    "communication"
+  ],
+  "tags": [
+    "like",
+    "love",
+    "favorite",
+    "reaction",
+    "message",
+    "comment",
+    "chat",
+    "bubble"
+  ],
+  "description": "A small heart centered inside a rectangular speech bubble with a lower-left tail",
+  "notes": {
+    "keywords": [
+      "shared bubble chassis",
+      "heart-circle heart scaled",
+      "1.25 nested subject",
+      "optically lowered heart"
+    ]
+  }
+}

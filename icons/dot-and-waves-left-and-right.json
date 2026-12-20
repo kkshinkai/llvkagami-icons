@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "broadcast",
+    "radio",
+    "signal",
+    "transmit",
+    "live",
+    "airdrop",
+    "wireless",
+    "stream"
+  ],
+  "description": "Small solid dot flanked by two concentric wave arcs on each side",
+  "notes": {
+    "keywords": [
+      "antenna wave sibling",
+      "concentric 40-degree arcs",
+      "radii 4 and 7.5",
+      "solid source dot"
+    ]
+  }
+}

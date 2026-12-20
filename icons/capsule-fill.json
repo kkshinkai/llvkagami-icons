@@ -1,0 +1,19 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "capsule",
+    "pill",
+    "stadium",
+    "rounded rectangle",
+    "shape",
+    "solid",
+    "fill",
+    "button",
+    "tag",
+    "toggle"
+  ],
+  "description": "Solid horizontal capsule with fully rounded ends matching the capsule outline"
+}

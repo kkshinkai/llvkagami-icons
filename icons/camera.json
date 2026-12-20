@@ -1,0 +1,27 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "camera",
+    "photo",
+    "photography",
+    "capture",
+    "snapshot",
+    "picture",
+    "shoot",
+    "lens"
+  ],
+  "description": "Wide camera body with a centred viewfinder hump and a round lens",
+  "notes": {
+    "keywords": [
+      "wide 3:2 body",
+      "modest centred hump",
+      "lens with legal air"
+    ],
+    "rejected": [
+      "A near-square body with a large hump and a small lens looked bulky and unrefined."
+    ]
+  }
+}

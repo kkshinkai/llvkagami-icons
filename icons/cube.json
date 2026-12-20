@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "cube",
+    "box",
+    "3d",
+    "model",
+    "object",
+    "block",
+    "shape",
+    "geometry"
+  ],
+  "description": "Isometric cube outline with its three visible faces divided by a central Y of edges",
+  "notes": {
+    "keywords": [
+      "true isometric",
+      "regular hexagon",
+      "lighter inner edges",
+      "parcel chassis"
+    ]
+  }
+}

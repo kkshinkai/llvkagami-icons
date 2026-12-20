@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "commerce"
+  ],
+  "tags": [
+    "ticket",
+    "admission",
+    "event",
+    "pass",
+    "coupon",
+    "voucher",
+    "entry",
+    "booking"
+  ],
+  "description": "Landscape ticket with semicircular side notches and a dashed perforation near the right end",
+  "notes": {
+    "keywords": [
+      "semicircular side notches",
+      "dashed perforation",
+      "landscape stub"
+    ]
+  }
+}

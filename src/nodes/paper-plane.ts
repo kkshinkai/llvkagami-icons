@@ -9,11 +9,12 @@ export const iconNode: IconNode = [
     }
   ],
   [
-    "path",
+    "line",
     {
-      "fill": "currentColor",
-      "stroke": "none",
-      "d": "M10.95 11.99L20.02 3.71L20.29 3.98L12.01 13.05Z"
+      "x1": "11.48",
+      "y1": "12.52",
+      "x2": "15.84",
+      "y2": "8.16"
     }
   ]
 ];

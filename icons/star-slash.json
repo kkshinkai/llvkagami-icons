@@ -1,0 +1,21 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "unfavorite",
+    "remove favorite",
+    "unstar",
+    "no rating",
+    "disabled"
+  ],
+  "description": "The five-pointed star crossed by a diagonal slash with a one-sided knockout gap",
+  "notes": {
+    "keywords": [
+      "star sibling",
+      "bell-slash rule",
+      "upper-side knockout gap"
+    ]
+  }
+}

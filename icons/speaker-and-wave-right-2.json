@@ -1,0 +1,22 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "volume medium",
+    "sound",
+    "audio",
+    "speaker",
+    "volume",
+    "sound on"
+  ],
+  "description": "A loudspeaker with two concentric sound wave arcs to its right",
+  "notes": {
+    "keywords": [
+      "speaker sibling",
+      "shared wave slots",
+      "concentric arcs"
+    ]
+  }
+}

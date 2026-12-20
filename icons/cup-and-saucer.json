@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "home"
+  ],
+  "tags": [
+    "cup",
+    "saucer",
+    "coffee",
+    "tea",
+    "cafe",
+    "drink",
+    "break",
+    "beverage"
+  ],
+  "description": "Teacup with a rounded bowl and a loop handle above a flat saucer line",
+  "notes": {
+    "keywords": [
+      "short straight walls into a G2 bowl",
+      "small loop handle",
+      "flat saucer line",
+      "no steam"
+    ]
+  }
+}

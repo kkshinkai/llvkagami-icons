@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "health"
+  ],
+  "tags": [
+    "pill",
+    "capsule",
+    "medicine",
+    "medication",
+    "drug",
+    "tablet",
+    "pharmacy",
+    "prescription"
+  ],
+  "description": "Capsule pill tilted at 45 degrees with a line dividing its two halves",
+  "notes": {
+    "keywords": [
+      "slender 45-degree capsule",
+      "full semicircular caps",
+      "single centered seam"
+    ]
+  }
+}

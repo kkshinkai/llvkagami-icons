@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "yen",
+    "jpy",
+    "yuan",
+    "cny",
+    "currency",
+    "money",
+    "price",
+    "payment",
+    "finance"
+  ],
+  "description": "Yen and yuan sign inside an outline circle",
+  "notes": {
+    "keywords": [
+      "checkmark-circle chassis",
+      "straight V with upper bar flush on the vertex",
+      "1.25 nested sign at shared cap height"
+    ]
+  }
+}

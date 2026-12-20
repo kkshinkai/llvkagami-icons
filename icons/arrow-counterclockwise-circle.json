@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "circle",
+    "rotate",
+    "undo",
+    "reset",
+    "revert",
+    "counterclockwise",
+    "history"
+  ],
+  "description": "An open circular counterclockwise arrow with a curved head inside a circle",
+  "notes": {
+    "keywords": [
+      "mirror of arrow-clockwise-circle",
+      "head turned outward 15 degrees to keep the inner arm clear of the loop",
+      "1.25 nested subject weight",
+      "centered visual extent"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "rectangle",
+    "portrait",
+    "vertical",
+    "shape",
+    "solid",
+    "card",
+    "selected",
+    "aspect ratio"
+  ],
+  "description": "A solid portrait rectangle with rounded corners",
+  "notes": {
+    "keywords": [
+      "outline silhouette plus half stroke"
+    ]
+  }
+}

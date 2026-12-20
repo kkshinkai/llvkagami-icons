@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "play",
+    "start",
+    "resume",
+    "media",
+    "video",
+    "audio",
+    "player",
+    "triangle",
+    "active"
+  ],
+  "description": "A solid rounded triangle pointing to the right, the active play control",
+  "notes": {
+    "keywords": [
+      "filled play outline",
+      "exact play silhouette",
+      "optically right-shifted"
+    ]
+  }
+}

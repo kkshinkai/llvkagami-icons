@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "eject",
+    "eject disc",
+    "remove media",
+    "drive",
+    "unmount",
+    "media",
+    "player",
+    "triangle"
+  ],
+  "description": "An outlined upward rounded triangle above an outlined rounded bar, the eject control",
+  "notes": {
+    "keywords": [
+      "flat wide triangle",
+      "hollow bar below",
+      "play-family 0.7 corners",
+      "equal visual widths"
+    ]
+  }
+}

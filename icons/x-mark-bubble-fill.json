@@ -1,0 +1,20 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status",
+    "communication"
+  ],
+  "tags": [
+    "x",
+    "xmark",
+    "close",
+    "error",
+    "failed",
+    "message",
+    "rejected",
+    "bubble",
+    "solid",
+    "fill"
+  ],
+  "description": "Inverted cutout right-angle cross mark inside a solid speech bubble with a lower-left tail"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "plug",
+    "power",
+    "electricity",
+    "outlet",
+    "connect",
+    "charger",
+    "cable",
+    "adapter"
+  ],
+  "description": "Electrical plug with two prongs on top, a rounded body and a cable curving away below",
+  "notes": {
+    "keywords": [
+      "two parallel prongs",
+      "flat top plate",
+      "rounded tapered housing",
+      "single soft-bend cable"
+    ]
+  }
+}

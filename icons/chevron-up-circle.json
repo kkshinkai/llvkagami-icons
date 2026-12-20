@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "chevron",
+    "up",
+    "circle",
+    "collapse",
+    "scroll-to-top",
+    "button",
+    "disclosure"
+  ],
+  "description": "A chevron pointing up inside a circle"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media",
+    "objects"
+  ],
+  "tags": [
+    "speaker",
+    "sound",
+    "audio",
+    "volume",
+    "loudspeaker",
+    "media"
+  ],
+  "description": "A loudspeaker drawn as a small rounded driver box joined to a cone flaring open to the right",
+  "notes": {
+    "keywords": [
+      "left-anchored loudspeaker",
+      "crisp box-to-cone corner",
+      "straight flared cone",
+      "right third left empty for waves"
+    ]
+  }
+}

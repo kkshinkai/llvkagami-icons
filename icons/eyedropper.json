@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing"
+  ],
+  "tags": [
+    "eyedropper",
+    "pipette",
+    "color picker",
+    "pick color",
+    "sample",
+    "dropper",
+    "color"
+  ],
+  "description": "Diagonal eyedropper with a single-line glass stem, a wide collar and a round-ended squeeze bulb",
+  "notes": {
+    "keywords": [
+      "single-line glass stem",
+      "collar wider than the bulb",
+      "round-ended bulb"
+    ],
+    "rejected": [
+      "A wide hollow tube with a pointed cone tip and a cap-like bulb read as a marker pen."
+    ]
+  }
+}

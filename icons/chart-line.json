@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "line",
+    "graph",
+    "trend",
+    "analytics",
+    "statistics",
+    "report",
+    "data"
+  ],
+  "description": "Zigzag line rising across a pair of perpendicular axes",
+  "notes": {
+    "keywords": [
+      "chart-gantt axis chassis",
+      "rising zigzag",
+      "open upper-left air"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "ampersand",
+    "and",
+    "logical-and",
+    "conjunction",
+    "concatenate",
+    "symbol",
+    "typography"
+  ],
+  "description": "A plain sans-serif ampersand with a small upper loop, a larger lower bowl, a straight diagonal leg and a short rising arm.",
+  "notes": {
+    "keywords": [
+      "neo-grotesque ampersand",
+      "small narrow upper loop over a larger lower bowl",
+      "straight leg to the bottom-right terminal",
+      "short arm rising at the right",
+      "G2-continuous single stroke"
+    ],
+    "rejected": [
+      "A calligraphic ampersand with an oversized top loop and a trailing tail gave up balance and legibility for personality.",
+      "A construction of circular arcs joined by straight tangent lines looked mechanical, as if it could not be written by hand."
+    ]
+  }
+}

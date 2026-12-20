@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing",
+    "symbols"
+  ],
+  "tags": [
+    "delete",
+    "forward delete",
+    "delete right",
+    "erase",
+    "remove",
+    "clear",
+    "keyboard",
+    "solid"
+  ],
+  "description": "A right-pointing forward delete silhouette with a punched-out cross",
+  "notes": {
+    "keywords": [
+      "exact mirror of x-mark-pentagon-left-fill",
+      "evenodd punched cross"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "volume low",
+    "sound",
+    "audio",
+    "speaker",
+    "quiet",
+    "volume"
+  ],
+  "description": "A loudspeaker with one short sound wave arc to its right",
+  "notes": {
+    "keywords": [
+      "speaker sibling",
+      "shared wave slots",
+      "short first arc"
+    ]
+  }
+}

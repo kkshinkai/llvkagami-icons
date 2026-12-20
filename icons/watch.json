@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects",
+    "time"
+  ],
+  "tags": [
+    "watch",
+    "wristwatch",
+    "smartwatch",
+    "time",
+    "wearable",
+    "clock"
+  ],
+  "description": "Round wristwatch with short strap stubs above and below and two clock hands",
+  "notes": {
+    "keywords": [
+      "round case",
+      "open bracket straps meeting the case",
+      "clock-matched hands"
+    ]
+  }
+}

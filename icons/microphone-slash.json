@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "mute",
+    "microphone off",
+    "mic off",
+    "muted",
+    "unmute",
+    "silence",
+    "disabled",
+    "voice"
+  ],
+  "description": "A microphone crossed by a diagonal slash with clear knockout gaps along the upper side of the slash",
+  "notes": {
+    "keywords": [
+      "microphone sibling",
+      "bell-slash rule",
+      "upper-side knockout gap",
+      "exact microphone chassis"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "circle",
+    "northeast",
+    "diagonal",
+    "external",
+    "open",
+    "launch",
+    "outlink"
+  ],
+  "description": "A diagonal arrow with a taut curved head pointing up and to the right inside a circle",
+  "notes": {
+    "keywords": [
+      "taut curved head",
+      "exact 45-degree rotation of the cardinal arrow",
+      "centered visual extent",
+      "circle keyline"
+    ]
+  }
+}

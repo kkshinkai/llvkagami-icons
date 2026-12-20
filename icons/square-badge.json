@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "app",
+    "badge",
+    "notification",
+    "unread",
+    "alert",
+    "new",
+    "application"
+  ],
+  "description": "Rounded square with an outlined circular notification badge in a trimmed top-right cutout",
+  "notes": {
+    "keywords": [
+      "square sibling",
+      "bell-badge slot",
+      "outlined notification dot",
+      "generous 2-unit air"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "favorite",
+    "rating",
+    "review",
+    "featured",
+    "circle"
+  ],
+  "description": "A small five-pointed star centered inside an outline circle",
+  "notes": {
+    "keywords": [
+      "circle container",
+      "star sibling",
+      "1.25 nested subject"
+    ]
+  }
+}

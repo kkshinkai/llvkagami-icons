@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "circle",
+    "down-left",
+    "southwest",
+    "diagonal",
+    "bottom-left",
+    "collapse",
+    "move"
+  ],
+  "description": "A diagonal arrow pointing down and to the left inside a circle",
+  "notes": {
+    "keywords": [
+      "taut curved arrowhead",
+      "45-degree rotation of the cardinal circle arrow",
+      "centered diagonal",
+      "even ring air"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "commerce"
+  ],
+  "tags": [
+    "shopping",
+    "cart",
+    "trolley",
+    "checkout",
+    "basket",
+    "buy",
+    "store",
+    "ecommerce"
+  ],
+  "description": "Shopping cart in side view with a handle at the top left, a slanted basket and two wheels",
+  "notes": {
+    "keywords": [
+      "side-view trolley",
+      "slanted basket",
+      "hollow wheels",
+      "top-right room for badges"
+    ]
+  }
+}

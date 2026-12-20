@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "weather"
+  ],
+  "tags": [
+    "snow",
+    "winter",
+    "cold",
+    "freeze",
+    "frost",
+    "ice",
+    "weather",
+    "cooling"
+  ],
+  "description": "Six-spoked snowflake with a small V-shaped branch near the tip of each spoke",
+  "notes": {
+    "keywords": [
+      "six straight spokes",
+      "V branches near tips",
+      "light 1.25 weight",
+      "hexagonal symmetry"
+    ]
+  }
+}

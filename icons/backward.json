@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "rewind",
+    "backward",
+    "back",
+    "previous",
+    "media",
+    "player",
+    "seek",
+    "reverse"
+  ],
+  "description": "Two outlined rounded triangles pointing left, the first tip touching the base of the second",
+  "notes": {
+    "keywords": [
+      "mirrored forward",
+      "tip-to-base contact",
+      "play-family 0.6 slopes",
+      "wide 17-unit stance"
+    ]
+  }
+}

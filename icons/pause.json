@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "pause",
+    "hold",
+    "suspend",
+    "media",
+    "video",
+    "audio",
+    "player",
+    "bars"
+  ],
+  "description": "Two outlined rounded vertical bars side by side with a generous gap, the pause control",
+  "notes": {
+    "keywords": [
+      "twin outline bars",
+      "generous center gap",
+      "play-height bars",
+      "soft 1-unit corners"
+    ]
+  }
+}

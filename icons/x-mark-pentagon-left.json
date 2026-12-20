@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["editing", "symbols"],
+  "tags": ["backspace", "delete", "erase", "remove", "clear", "keyboard"],
+  "description": "A left-pointing backspace key outline with a cross inside",
+  "notes": {
+    "keywords": ["backspace key", "pointed left edge", "shared fill silhouette"]
+  }
+}

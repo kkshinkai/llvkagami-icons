@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "grid",
+    "apps",
+    "launcher",
+    "menu",
+    "more",
+    "dots",
+    "waffle"
+  ],
+  "description": "Nine round solid dots arranged in an even three-by-three grid",
+  "notes": {
+    "keywords": [
+      "dot-grid-2x3 sibling",
+      "even 7-unit pitch",
+      "solid round dots"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "zoom out",
+    "magnify",
+    "shrink",
+    "scale down",
+    "decrease",
+    "search",
+    "lens"
+  ],
+  "description": "Magnifying glass with a minus sign centered inside the lens",
+  "notes": {
+    "keywords": [
+      "semantic clarity",
+      "family reuse",
+      "centered emblem"
+    ]
+  }
+}

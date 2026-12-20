@@ -61,6 +61,7 @@
     "site:typecheck": "pnpm --dir site typecheck"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",

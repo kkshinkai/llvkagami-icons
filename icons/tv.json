@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "television",
+    "tv",
+    "screen",
+    "display",
+    "watch",
+    "streaming",
+    "broadcast"
+  ],
+  "description": "Television screen with a V-shaped antenna on top",
+  "notes": {
+    "keywords": [
+      "landscape screen",
+      "rabbit-ear antenna",
+      "distinct from monitor"
+    ]
+  }
+}

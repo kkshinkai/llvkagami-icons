@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "candlestick",
+    "stock",
+    "trading",
+    "market",
+    "finance",
+    "price",
+    "ohlc",
+    "analytics"
+  ],
+  "description": "Two candlesticks with hollow bodies and wicks above a pair of perpendicular axes",
+  "notes": {
+    "keywords": [
+      "chart-gantt axis chassis",
+      "hollow candle bodies",
+      "short wicks"
+    ]
+  }
+}

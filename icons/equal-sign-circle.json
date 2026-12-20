@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "equal",
+    "equals",
+    "result",
+    "calculate",
+    "math",
+    "operator",
+    "same",
+    "total"
+  ],
+  "description": "Two horizontal equal-sign bars centered inside a circle.",
+  "notes": {
+    "keywords": [
+      "plus-circle chassis",
+      "bars match the minus-circle and plus-circle arm length",
+      "open bar spacing that survives 16px",
+      "plain geometric mark"
+    ]
+  }
+}

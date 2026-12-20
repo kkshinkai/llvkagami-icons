@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "tablet",
+    "e-reader",
+    "device",
+    "mobile",
+    "touch",
+    "screen",
+    "portrait"
+  ],
+  "description": "Portrait tablet with rounded corners and a short gesture bar",
+  "notes": {
+    "keywords": [
+      "smartphone height, wider body",
+      "tighter corner radius than smartphone",
+      "shared gesture bar"
+    ]
+  }
+}

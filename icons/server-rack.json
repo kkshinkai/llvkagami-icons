@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects",
+    "data"
+  ],
+  "tags": [
+    "server",
+    "rack",
+    "hosting",
+    "storage",
+    "datacenter",
+    "infrastructure",
+    "backend",
+    "hardware"
+  ],
+  "description": "Tall server rack divided into three bays, each with a status light and a drive slot",
+  "notes": {
+    "keywords": [
+      "three equal bays",
+      "dot light left, slot right",
+      "fine interior dividers",
+      "portrait-keyline width"
+    ]
+  }
+}

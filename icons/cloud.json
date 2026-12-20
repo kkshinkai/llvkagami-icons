@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "weather"
+  ],
+  "tags": [
+    "cloud",
+    "weather",
+    "cloudy",
+    "overcast",
+    "sky",
+    "storage",
+    "sync",
+    "online"
+  ],
+  "description": "Slender cloud with a flat base, a large dome right of centre and a smaller left lobe",
+  "notes": {
+    "keywords": [
+      "flat base",
+      "dominant right-of-centre dome",
+      "small left lobe",
+      "crisp lobe notches",
+      "airy landscape silhouette"
+    ]
+  }
+}

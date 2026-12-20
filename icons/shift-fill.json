@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing",
+    "symbols"
+  ],
+  "tags": [
+    "shift",
+    "caps lock",
+    "uppercase",
+    "keyboard",
+    "modifier",
+    "key",
+    "arrow",
+    "up",
+    "solid"
+  ],
+  "description": "The shift key glyph with its body filled solid",
+  "notes": {
+    "keywords": [
+      "same path as shift",
+      "active or locked state"
+    ]
+  }
+}

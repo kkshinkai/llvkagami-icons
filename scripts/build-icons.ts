@@ -393,13 +393,14 @@ export function validateIconName(name: string): void {
   const tokens = name.split('-');
 
   // 1. Check reserved tokens, banned synonyms, and abstract UI action words first.
-  for (const token of tokens) {
+  for (const [index, token] of tokens.entries()) {
     const reservedReason = RESERVED_TOKENS[token];
     if (reservedReason) {
       throw new Error(`${name}.svg: ${reservedReason}`);
     }
     const preferred = BANNED_SYNONYM_TOKENS[token];
-    if (preferred) {
+    // "piggy-bank" is a coin box, not the building that "bank" otherwise names.
+    if (preferred && !(token === 'bank' && tokens[index - 1] === 'piggy')) {
       throw new Error(`${name}.svg: disallowed token "${token}"; use "${preferred}" instead`);
     }
     if (BANNED_ABSTRACT_UI_TOKENS.has(token)) {

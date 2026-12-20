@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "bar",
+    "column",
+    "histogram",
+    "statistics",
+    "analytics",
+    "report",
+    "graph",
+    "data"
+  ],
+  "description": "Three vertical bars of different heights standing above a pair of perpendicular axes",
+  "notes": {
+    "keywords": [
+      "chart-gantt axis chassis",
+      "gantt bars rotated upright",
+      "mixed bar heights",
+      "plain column chart"
+    ]
+  }
+}

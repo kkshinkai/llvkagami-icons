@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "video",
+    "play video",
+    "movie",
+    "clip",
+    "stream",
+    "media",
+    "player",
+    "rectangle"
+  ],
+  "description": "A solid right-pointing play triangle inside an outlined landscape rounded rectangle, a video tile",
+  "notes": {
+    "keywords": [
+      "video tile",
+      "reduced arrow-triangle pointer",
+      "rectangle keyline frame",
+      "optically right-shifted pointer"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "previous track",
+    "skip back",
+    "previous",
+    "backward",
+    "start",
+    "media",
+    "player",
+    "track",
+    "chapter"
+  ],
+  "description": "A vertical bar followed by a solid rounded triangle pointing left, the previous-track control",
+  "notes": {
+    "keywords": [
+      "filled triangle",
+      "stroked bar unchanged",
+      "exact backward-end silhouette"
+    ]
+  }
+}

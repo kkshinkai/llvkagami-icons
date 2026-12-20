@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "categories": [
+    "devices"
+  ],
+  "tags": [
+    "sd card",
+    "memory card",
+    "storage",
+    "flash",
+    "camera card",
+    "removable"
+  ],
+  "description": "Portrait memory card with a clipped top-right corner and a row of contacts along the top"
+}

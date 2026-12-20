@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "cellular",
+    "signal",
+    "reception",
+    "network",
+    "mobile",
+    "strength",
+    "bars",
+    "coverage"
+  ],
+  "description": "Four bottom-aligned vertical bars ascending in height from left to right",
+  "notes": {
+    "keywords": [
+      "ascending staircase",
+      "bottom-aligned round-cap bars",
+      "even rhythm"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "degree",
+    "degrees",
+    "temperature",
+    "angle",
+    "celsius",
+    "fahrenheit",
+    "weather",
+    "math"
+  ],
+  "description": "A small hollow ring set high in the frame like a superscript degree mark",
+  "notes": {
+    "keywords": [
+      "small raised ring",
+      "superscript position",
+      "half the plus height"
+    ]
+  }
+}

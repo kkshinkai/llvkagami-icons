@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "dashed",
+    "placeholder",
+    "selection",
+    "marquee",
+    "empty",
+    "draft",
+    "outline",
+    "square"
+  ],
+  "description": "Twelve evenly spaced dashes tracing a rounded square, with one dash bending around each corner",
+  "notes": {
+    "keywords": [
+      "uniform dash rhythm",
+      "1.5 visible gaps like circle-dashed",
+      "corner-centered dashes"
+    ]
+  }
+}

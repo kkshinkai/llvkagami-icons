@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "status"
+  ],
+  "tags": [
+    "required",
+    "mandatory",
+    "footnote",
+    "wildcard",
+    "star",
+    "multiply",
+    "symbol"
+  ],
+  "description": "A six-spoke asterisk of three straight strokes crossing at the center",
+  "notes": {
+    "keywords": [
+      "six straight spokes",
+      "vertical spoke on axis",
+      "plus-matched 13.5 span",
+      "joined central hub"
+    ]
+  }
+}

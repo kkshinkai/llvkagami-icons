@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "objects",
+    "media"
+  ],
+  "tags": [
+    "gamepad",
+    "game",
+    "gaming",
+    "controller",
+    "joystick",
+    "console",
+    "play"
+  ],
+  "description": "Landscape gamepad with two rounded grips, a plus-shaped direction pad and two buttons",
+  "notes": {
+    "keywords": [
+      "curvature-continuous silhouette",
+      "flat top with soft shoulders",
+      "mirrored d-pad and button pair",
+      "room to punch out in the fill state"
+    ]
+  }
+}

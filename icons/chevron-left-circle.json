@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "chevron",
+    "left",
+    "circle",
+    "back",
+    "previous",
+    "collapse",
+    "button"
+  ],
+  "description": "A chevron pointing left inside a circle"
+}

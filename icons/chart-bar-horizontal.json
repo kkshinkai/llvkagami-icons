@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "chart",
+    "bar",
+    "horizontal",
+    "ranking",
+    "comparison",
+    "statistics",
+    "analytics",
+    "report",
+    "graph",
+    "data"
+  ],
+  "description": "Three horizontal bars of different lengths extending from the vertical axis of a pair of perpendicular axes",
+  "notes": {
+    "keywords": [
+      "chart-bar transposed",
+      "bars start on the axis",
+      "distinct from staggered chart-gantt"
+    ]
+  }
+}

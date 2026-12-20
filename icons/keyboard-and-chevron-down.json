@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "devices"
+  ],
+  "tags": [
+    "keyboard",
+    "hide keyboard",
+    "dismiss",
+    "collapse",
+    "close keyboard",
+    "typing",
+    "input"
+  ],
+  "description": "Landscape keyboard above a small flat chevron pointing down"
+}

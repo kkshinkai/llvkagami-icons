@@ -1,0 +1,16 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "chevron",
+    "down",
+    "square",
+    "expand",
+    "dropdown",
+    "disclosure",
+    "button"
+  ],
+  "description": "A chevron pointing down inside a rounded square"
+}

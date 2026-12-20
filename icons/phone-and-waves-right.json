@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "communication"
+  ],
+  "tags": [
+    "call",
+    "ringing",
+    "incoming call",
+    "phone",
+    "telephone",
+    "handset",
+    "active call",
+    "contact"
+  ],
+  "description": "A telephone handset with two concentric sound wave arcs radiating to the upper right",
+  "notes": {
+    "keywords": [
+      "phone sibling",
+      "concentric wave arcs",
+      "diagonal symmetry",
+      "reduced handset for wave room"
+    ]
+  }
+}

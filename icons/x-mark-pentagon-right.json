@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing",
+    "symbols"
+  ],
+  "tags": [
+    "delete",
+    "forward delete",
+    "delete right",
+    "erase",
+    "remove",
+    "clear",
+    "keyboard"
+  ],
+  "description": "A right-pointing forward delete key outline with a cross inside",
+  "notes": {
+    "keywords": [
+      "forward delete key",
+      "exact mirror of x-mark-pentagon-left",
+      "pointed right edge"
+    ]
+  }
+}

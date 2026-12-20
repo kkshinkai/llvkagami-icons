@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing",
+    "symbols"
+  ],
+  "tags": [
+    "slider",
+    "vertical",
+    "adjust",
+    "mixer",
+    "equalizer",
+    "settings",
+    "controls",
+    "tune",
+    "options"
+  ],
+  "description": "Three vertical tracks with staggered circular slider knobs",
+  "notes": {
+    "keywords": [
+      "exact 90-degree rotation of slider-horizontal-3"
+    ]
+  }
+}

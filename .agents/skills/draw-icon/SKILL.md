@@ -33,11 +33,17 @@ Read this skill before adding, renaming, or editing any icon under `icons/`. For
    ```
    Never claim a curve is smooth without passing `curve-tools.py audit` output on the rounded final SVG file, and never hand-edit generated files under `src/nodes/`, `src/icons/`, `src/react/icons/`, or `src/dynamic/imports.ts`.
 4. **Mandatory visual self-check (hostile blind-read & stop-on-defect gate)**:
-   - Ensure the Astro review site is running (`pnpm site:dev`, default `http://127.0.0.1:4322/`).
+   - Validate drafts in isolation (safe while others edit `icons/` in parallel) and render a review sheet, then look at the PNG:
+     ```bash
+     pnpm exec tsx .agents/skills/draw-icon/scripts/check-icons.ts <name>...
+     node .agents/skills/draw-icon/scripts/render-sheet.mjs --out <sheet.png> <name>... --ref <sibling>...
+     ```
+     The sheet shows 16/20/24px pixels and a large keyline view per icon, plus a 24px strip of subjects next to references. Walk through [references/review-checklist.md](references/review-checklist.md), the condensed review history, for every drawing.
+   - Alternatively, ensure the Astro review site is running (`pnpm site:dev`, default `http://127.0.0.1:4322/`).
    - Inspect `http://127.0.0.1:4322/?status=experimental&icon=<name>` (or `?status=all&icon=<name>`) at real 24px/16px size and in the magnified drawer:
      - Cover the name and verify 0.1-second blind recognition.
      - **Inspect every sub-element in isolation**: mentally mask out the main subject (e.g. cover the pencil) and judge the companion curve alone — reject immediately if it reads as a pinched worm, deformed digit, or bent wire.
-     - Compare neighboring drawings at 16, 20 and 24px. Check optical edges: a rounded line end needs slight overshoot to align with a long flat edge. Match ink weight by role across the family. Use the primary weight for each freestanding shape and the outline of an attached badge. Reserve finer strokes for subordinate marks such as print, folds and interior dividers. Create lightness through proportion, taper and negative space.
+     - Compare neighboring drawings at 16, 20 and 24px. Check optical edges: a rounded line end needs slight overshoot to align with a long flat edge. Match ink weight by role across the family. Use the primary weight for each freestanding shape and the outline of an attached badge. Reserve finer strokes for subordinate marks such as print, folds and interior dividers. Create lightness through proportion and negative space.
    - Verify true 3D projection geometry (e.g. cylinder side walls strictly perpendicular to ellipse major axis), margins, curve flow, and zero clotting.
    - **Hard stop rule**: If any mathematical audit flag OR visual flaw remains, redesign the geometry before handing off — never ship a compromised draft.
 5. **Review, promote, and keep this skill lean**:
@@ -69,7 +75,7 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 - **Quadrant position**: Name the missing quarter of a circle with its vertical and horizontal position before the state, as in `circle-top-right-quarter-open`. Use `top` and `bottom` for position and `up` and `down` for motion.
 - **Fill policy (`-fill`)**:
   - For reduced outline subjects, use `person-badge-pencil` and `file-badge-pencil` as references for simplifying the parent drawing.
-  - `-fill` is reserved strictly for icons with a closed outer body (closed containers such as `circle`, `square`, `shield`, `diamond`, `triangle`, `octagon`, `bubble`, and closed physical silhouettes such as `bookmark`, `star`, `heart`, `bell`, `pin`, `house`, `folder`, `envelope`, `trash`, `lock`, `archive-box`, `delete-left`).
+  - `-fill` is reserved strictly for icons with a closed outer body (closed containers such as `circle`, `square`, `shield`, `diamond`, `triangle`, `octagon`, `bubble`, and closed physical silhouettes such as `bookmark`, `star`, `heart`, `bell`, `pin`, `house`, `folder`, `envelope`, `trash`, `lock`, `archive-box`, `x-mark-pentagon-left`).
   - Open single-stroke skeletal glyphs (bare arrows, chevrons, bare status marks, typography/formatting letters, lists, text alignment, magnifying glass, bare link, math signs) never take `-fill` unless enclosed in a closed container.
   - Prioritize `-fill` on active-state / toggle / navigation icons first rather than mechanically duplicating every closed object.
 - **Canonical slot order (inner to outer)**: `<content>-<subject/container>[-<count>]-<on/and ...>-<open>-<slash|broken>-<badge[-mod]>-<fill>`. `-fill` is always final (`checkmark-circle-fill`, `x-mark-shield-fill`).
@@ -113,6 +119,11 @@ Every name must be **bijective with what is visibly drawn**: given a name, you c
 
 ### 1. Aesthetic Voice & Five Design Principles
 
+**Decide where personality belongs before drawing anything.**
+- **Forms with no room for personality.** These are glyphs (`&`, `%`, `=`, `π`), universal symbols, geometric shapes, arrows, status marks and standard UI controls. Draw them in their plain, well-proportioned conventional form, as a carefully made sans-serif typeface or a mature system icon set would. Never bend them for style. Any character comes only from optical refinement: balance, consistent family weight, terminal and corner quality.
+- **Forms with room for personality.** These are physical objects. Start from a correct, mature silhouette from the object's most telling view. Express the voice below through refined details: curve tension, crisp points, optical correction. Never escape a difficult silhouette by switching to a cruder view, stripping parts until the semantics are gone, or drawing a toy-like caricature.
+- **Optical correctness beats geometric purity.** Exact concentricity, tangency, symmetry and equal spacing are construction tools, not goals. Adjust curvature, position and size until the form *looks* right at 16–24px.
+
 Three qualities define the library's voice:
 - **Living, nuanced curvature**: Prefer organic, calligraphic curves over mechanical circles or blunt pestle ends (`hand-thumbs-up`, `dollar-sign`, `sterling-sign`, `bell`). Remember that *nuanced* is not *timid* — calligraphic waves need bold, confident sweeps.
 - **Deliberate sharpness amidst curves**: Taut curves meeting crisp outward points, clean right angles, or restrained structural overhangs (`arrow-right`, `house`, `bookmark`, `sparkles`, `rocket`, `shield`).
@@ -130,7 +141,7 @@ Apply that voice under five firm rules:
 
 ### 2. Canvas, Keylines, Spacing, and Fills
 
-All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="1.5"` (`0.75` units per side), `stroke-linecap="round"`, and `stroke-linejoin="round"`. `1.5` is only the **default baseline** — any expressive or optical need qualifies to relax stroke weight, caps, or joins: individual primitives may override `stroke-width` (automatically scaled proportionally when callers override `strokeWidth`), `stroke-linecap` (`butt` | `round` | `square`), `stroke-linejoin` (`miter` | `round` | `bevel`), and `stroke-miterlimit`, or use sculpted solid contours (`fill="currentColor" stroke="none"`) whenever expressiveness, typographic weight contrast (e.g. genuinely heavier `bold` `B`, crisp serifs, sharp corners), or a tapered crease calls for a custom stroke silhouette.
+All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="1.5"` (`0.75` units per side), `stroke-linecap="round"`, and `stroke-linejoin="round"`. `1.5` is only the **default baseline** — any expressive or optical need qualifies to relax stroke weight, caps, or joins: individual primitives may override `stroke-width` (automatically scaled proportionally when callers override `strokeWidth`), `stroke-linecap` (`butt` | `round` | `square`), `stroke-linejoin` (`miter` | `round` | `bevel`), and and `stroke-miterlimit`. Each stroke keeps a **uniform weight along its length**. Never fake a tapered or swelling line with a filled contour: the library does not use uneven-thickness lines (a tapered paper-plane crease was rejected). Solid contours (`fill="currentColor" stroke="none"`) are reserved for genuine solid shapes, such as `-fill` variants, dots and typographic weight contrast (a heavier `bold` `B`).
 
 - **Three-tier stroke-weight hierarchy**:
   - **`1.5` (primary)**: Outer structural silhouettes, structural flaps (`folder`), simple status marks inside containers (`checkmark-*`, `x-mark-*`, `exclamation-mark-*`, `question-mark-*`, `info-*`), and spare expressive symbols inside open containers (`key-*`, `quote-bubble`).
@@ -153,7 +164,7 @@ All icons use a `24 × 24` canvas with root inheritance defaults `stroke-width="
 - **Corners & `-fill` variants**:
   - Radii: outer frames `1.5 .. 1.75`, inner parts `1 .. 1.25`, concentric `max(0, outerRadius - gap)`.
   - Keep objects and geometric figures hollow throughout an outline icon, including badges and nested subjects. Preserve the opening at 16, 20 and 24px by adjusting proportions or omitting minor detail. Never fill a subject to make it fit.
-  - Solid marks carry specific meaning: dots, punctuation, directional markers, a stop square or the active inset of a window. A filled path can also describe a tapered stroke. Review new exceptions in the outline catalog test. The `-fill` suffix describes the variant of the main subject or enclosing shape.
+  - Solid marks carry specific meaning: dots, punctuation, directional markers, a stop square or the active inset of a window. Review new exceptions in the outline catalog test. The `-fill` suffix describes the variant of the main subject or enclosing shape.
   - For toggles like `pin` and `pin-fill`, preserve the exact body path, stroke and needle. Change only the interior fill. If the solid state looks heavy, refine the shared proportions in both states. Keep exposed strokes unchanged: the rear figure in `person-2-fill` retains both open strokes. Never turn a partial outline into a crescent. Compare both states at control size.
   - Inverted `-fill` variants (`checkmark-circle-fill`, `x-mark-shield-fill`) use a single compound `<path fill="currentColor" stroke="none" fill-rule="evenodd" ... />` matching the outline sibling's outer visual edge (`outline + 0.75`) with a `~1.5`-wide rounded inner punch-out.
 

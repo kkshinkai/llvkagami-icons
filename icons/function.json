@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "function",
+    "fx",
+    "formula",
+    "math",
+    "equation",
+    "expression",
+    "calculate",
+    "spreadsheet"
+  ],
+  "description": "An italic letter f with open hooked terminals beside an italic x, the spreadsheet function mark.",
+  "notes": {
+    "keywords": [
+      "calm italic slant shared by f and x",
+      "open G2 hook terminals",
+      "crossbar on the x-height",
+      "airy fx pairing"
+    ]
+  }
+}

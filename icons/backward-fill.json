@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "rewind",
+    "backward",
+    "back",
+    "previous",
+    "media",
+    "player",
+    "seek",
+    "reverse"
+  ],
+  "description": "Two solid rounded triangles pointing left, the first tip touching the base of the second",
+  "notes": {
+    "keywords": [
+      "filled twin triangles",
+      "mirrored forward-fill",
+      "exact backward silhouette"
+    ]
+  }
+}

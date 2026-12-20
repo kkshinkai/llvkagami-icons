@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "chevron",
+    "right",
+    "square",
+    "forward",
+    "next",
+    "disclosure",
+    "button",
+    "direction"
+  ],
+  "description": "A chevron pointing right inside a rounded square",
+  "notes": {
+    "keywords": [
+      "shared square chassis",
+      "chevron geometry shared with chevron-right-circle",
+      "generous inner air"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "arrow-shape",
+    "reply-all",
+    "reply",
+    "respond",
+    "turn",
+    "left",
+    "mail",
+    "solid"
+  ],
+  "description": "The same reply-all block arrow as arrow-shape-turn-up-left-2, with the front block arrow filled solid and the rear open chevron left as a stroke"
+}

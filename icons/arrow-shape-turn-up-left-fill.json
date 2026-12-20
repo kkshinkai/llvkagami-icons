@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "arrow-shape",
+    "reply",
+    "respond",
+    "back",
+    "turn",
+    "left",
+    "mail",
+    "solid"
+  ],
+  "description": "The same curved reply block arrow as arrow-shape-turn-up-left, with its body filled solid"
+}

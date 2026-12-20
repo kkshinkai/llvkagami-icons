@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["editing"],
+  "tags": ["cursor", "pointer", "mouse", "select", "click", "arrow", "selection tool"],
+  "description": "A tilted classic mouse pointer arrow with a sharp tip and a short tail stem",
+  "notes": {
+    "keywords": ["classic pointer", "taut straight edges", "sharp tip", "short tail stem"]
+  }
+}

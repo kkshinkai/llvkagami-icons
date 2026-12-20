@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "editing",
+    "symbols"
+  ],
+  "tags": [
+    "shift",
+    "caps",
+    "uppercase",
+    "keyboard",
+    "modifier",
+    "key",
+    "arrow",
+    "up"
+  ],
+  "description": "The outlined shift key glyph: a wide up arrow with a flat roof-like head and a broad stem",
+  "notes": {
+    "keywords": [
+      "standard shift key glyph",
+      "wider and flatter than arrow-shape-up",
+      "bottom corners match arrow-shape-up"
+    ]
+  }
+}

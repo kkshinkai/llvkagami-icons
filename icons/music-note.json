@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media",
+    "symbols"
+  ],
+  "tags": [
+    "music",
+    "note",
+    "song",
+    "audio",
+    "sound",
+    "melody",
+    "eighth note",
+    "media"
+  ],
+  "description": "A single eighth note with a tilted oval head, a stem on the right and a flag sweeping right and down",
+  "notes": {
+    "keywords": [
+      "tilted oval head",
+      "calligraphic S flag",
+      "G2 flag curve",
+      "hollow note head"
+    ]
+  }
+}

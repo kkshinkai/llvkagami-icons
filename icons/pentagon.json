@@ -1,0 +1,23 @@
+{
+  "status": "experimental",
+  "categories": [
+    "symbols"
+  ],
+  "tags": [
+    "pentagon",
+    "shape",
+    "polygon",
+    "outline",
+    "badge",
+    "select"
+  ],
+  "description": "Regular point-up pentagon outline with softly rounded corners",
+  "notes": {
+    "keywords": [
+      "regular point-up pentagon",
+      "softly rounded vertices",
+      "flat base on frame keyline",
+      "hexagon corner radius"
+    ]
+  }
+}

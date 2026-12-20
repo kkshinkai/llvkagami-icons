@@ -1,0 +1,18 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "chevron",
+    "up",
+    "circle",
+    "collapse",
+    "scroll-to-top",
+    "button",
+    "disclosure",
+    "solid",
+    "fill"
+  ],
+  "description": "Inverted cutout chevron pointing up inside a solid circular container"
+}

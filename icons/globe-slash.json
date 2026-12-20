@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "connectivity"
+  ],
+  "tags": [
+    "offline",
+    "no internet",
+    "disconnected",
+    "web off",
+    "network off",
+    "world",
+    "globe"
+  ],
+  "description": "Round globe with meridian and equator crossed by a diagonal slash",
+  "notes": {
+    "keywords": [
+      "globe sibling",
+      "bell-slash diagonal",
+      "upper-side knockout gap",
+      "meridian resumes at the top pole instead of leaving a fused stub beside the circle end"
+    ]
+  }
+}

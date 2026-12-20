@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "categories": ["actions", "home"],
+  "tags": ["door", "open", "exit", "entrance", "leave", "enter", "doorway", "sign out"],
+  "description": "A door leaf swung open toward the viewer inside its frame on a floor line, with a round knob dot",
+  "notes": {
+    "keywords": ["door chassis reused", "taller free edge for perspective", "visible doorway slot", "solid knob dot"]
+  }
+}

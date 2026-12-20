@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "categories": [
+    "data"
+  ],
+  "tags": [
+    "gauge",
+    "dial",
+    "speedometer",
+    "meter",
+    "performance",
+    "speed",
+    "dashboard",
+    "level"
+  ],
+  "description": "Open dial arc with five rim ticks and a needle rising from a hub",
+  "notes": {
+    "keywords": [
+      "240-degree open dial",
+      "rim-attached ticks",
+      "hub dot needle"
+    ]
+  }
+}

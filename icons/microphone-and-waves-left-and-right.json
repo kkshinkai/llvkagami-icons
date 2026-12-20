@@ -1,0 +1,26 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "microphone",
+    "mic",
+    "live",
+    "recording",
+    "voice input",
+    "listening",
+    "dictation",
+    "audio",
+    "broadcast"
+  ],
+  "description": "A microphone with a concentric sound wave arc on each side of its capsule head",
+  "notes": {
+    "keywords": [
+      "microphone sibling",
+      "bell waves sibling",
+      "arcs centered on capsule",
+      "mirrored symmetry"
+    ]
+  }
+}

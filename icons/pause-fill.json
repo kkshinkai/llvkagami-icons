@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "pause",
+    "hold",
+    "suspend",
+    "media",
+    "video",
+    "audio",
+    "player",
+    "bars",
+    "active"
+  ],
+  "description": "Two solid rounded vertical bars side by side with a generous gap, the active pause control",
+  "notes": {
+    "keywords": [
+      "solid twin bars",
+      "exact pause silhouette",
+      "generous center gap"
+    ]
+  }
+}

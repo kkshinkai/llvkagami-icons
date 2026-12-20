@@ -1,0 +1,25 @@
+{
+  "status": "experimental",
+  "categories": [
+    "arrows"
+  ],
+  "tags": [
+    "arrow",
+    "circle",
+    "rotate",
+    "refresh",
+    "reload",
+    "redo",
+    "clockwise",
+    "sync"
+  ],
+  "description": "An open circular clockwise arrow with a curved head inside a circle",
+  "notes": {
+    "keywords": [
+      "arrow-clockwise loop and curved head at circle scale",
+      "head turned outward 15 degrees to keep the inner arm clear of the loop",
+      "1.25 nested subject weight",
+      "centered visual extent"
+    ]
+  }
+}
